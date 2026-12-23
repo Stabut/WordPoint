@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPoint — Вход</title>
+<style>
+  :root{--orange:#e44d26;--text:#1a1f36;--muted:#6b7280;--border:#e8eaf0;--bg:#f7f8fc}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+       color:var(--text);min-height:100vh;display:flex;align-items:center;
+       justify-content:center;padding:20px;
+       background:
+         radial-gradient(circle at 30% 30%,rgba(255,138,80,.15),transparent 50%),
+         radial-gradient(circle at 70% 70%,rgba(74,144,217,.13),transparent 50%),
+         var(--bg)}
+  .card{background:#fff;border-radius:20px;padding:36px 32px;width:100%;max-width:420px;
+        box-shadow:0 20px 60px rgba(20,30,60,.12);border:1px solid var(--border)}
+  .logo{display:flex;align-items:center;gap:10px;justify-content:center;
+        font-weight:700;font-size:19px;margin-bottom:6px}
+  .logo-mark{width:36px;height:36px;border-radius:10px;
+             background:linear-gradient(135deg,#ff8a50,#e44d26);color:#fff;
+             display:grid;place-items:center;font-weight:800;font-size:18px}
+  .subtitle{text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px}
+  .tabs{display:flex;background:#f7f8fc;border-radius:11px;padding:4px;margin-bottom:20px}
+  .tab{flex:1;padding:9px;border:none;background:transparent;font-size:13.5px;
+       font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;
+       border-radius:8px;transition:.15s}
+  .tab.active{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .field input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
+               font-size:14px;font-family:inherit;background:#fff;color:var(--text);
+               outline:none;transition:.15s}
+  .field input:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
+  .btn{width:100%;padding:12px;border-radius:10px;border:none;font-size:14.5px;
+       font-weight:600;font-family:inherit;cursor:pointer;transition:.18s;margin-top:6px}
+  .btn-primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;
+               box-shadow:0 6px 20px rgba(228,77,38,.35)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(228,77,38,.42)}
+  .btn-secondary{background:#fff;border:1px solid var(--border);color:var(--text)}
+  .btn-secondary:hover{background:#f7f8fc}
+  .msg{padding:10px 14px;border-radius:9px;font-size:13px;margin-top:12px;display:none;text-align:center}
+  .msg.error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;display:block}
+  .msg.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;display:block}
+  .logged-in{text-align:center;padding:8px 0}
+  .logged-in .avatar{font-size:54px;line-height:1}
+  .logged-in .name{font-size:17px;font-weight:700;margin:10px 0 4px}
+  .logged-in .meta{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .link-row{text-align:center;margin-top:16px;font-size:13px}
+  .link-row a{color:var(--orange);text-decoration:none;font-weight:600}
+  .link-row a:hover{text-decoration:underline}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <span class="logo-mark">W</span>
+    <span>WordPoint</span>
+  </div>
+  <div class="subtitle">Войдите или создайте аккаунт</div>
+
+  <!-- Уже вошли -->
+  <div id="loggedInView" class="hidden">
+    <div class="logged-in">
+      <div class="avatar">👤</div>
+      <div class="name" id="liName"></div>
+      <div class="meta" id="liMeta"></div>
+      <a class="btn btn-primary" href="index.html"
+         style="display:block;text-decoration:none;text-align:center">Перейти к файлам</a>
+      <button class="btn btn-secondary" style="margin-top:10px"
+              onclick="logout()">Выйти</button>
+    </div>
+  </div>
+
+  <!-- Формы входа/регистрации -->
+  <div id="authView">
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Вход</button>
+      <button class="tab" id="tabRegister" onclick="switchTab('register')">Регистрация</button>
+    </div>
+
+    <form id="loginForm" onsubmit="event.preventDefault();handleLogin()">
+      <div class="field">
+        <label>Имя пользователя</label>
+        <input id="loginUser" placeholder="Введите имя пользователя" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input id="loginPass" type="password" placeholder="••••••" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+
+    <form id="registerForm" class="hidden" onsubmit="event.preventDefault();handleRegister()">
+      <div class="field">
+        <label>Имя пользователя</label>
+        <input id="regUser" placeholder="Минимум 3 символа" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input id="regPass" type="password" placeholder="Минимум 4 символа" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label>Повторите пароль</label>
+        <input id="regPass2" type="password" placeholder="••••••" autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn btn-primary">Создать аккаунт</button>
+    </form>
+
+    <div id="msg" class="msg"></div>
+  </div>
+
+  <div class="link-row">
+    <a href="index.html">← Продолжить без входа (гость)</a>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DEFAULT_ACCOUNTS — аккаунты «в коде» этого файла.
+   Пароли в открытом виде, но при проверке хэшируются.
+   Новые регистрации добавляются в localStorage.
+   ============================================================ */
+const DEFAULT_ACCOUNTS = [
+  {
+    username: 'Иван Богатырев',
+    password: 'vanya160615',
+    displayName: 'Иван Богатырев',
+  },
+];
+
+const LS_ACCOUNTS = 'wp_accounts';
+const LS_SESSION  = 'wp_session';
+
+/* ---------- ОДНОРАЗОВАЯ ОЧИСТКА СТАРЫХ АККАУНТОВ ---------- */
+const ACCOUNTS_VERSION = '2';
+(function cleanupOldAccounts() {
+  if (localStorage.getItem('wp_accounts_version') !== ACCOUNTS_VERSION) {
+    localStorage.removeItem(LS_ACCOUNTS);
+    localStorage.removeItem(LS_SESSION);
+    localStorage.setItem('wp_accounts_version', ACCOUNTS_VERSION);
+  }
+})();
+
+/* ---------- ХЭШ ПАРОЛЯ ---------- */
+async function hashPassword(password) {
+  try {
+    const data = new TextEncoder().encode(password + '::wordpoint-salt');
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf))
+      .map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (e) {
+    let h = 0;
+    for (let i = 0; i < password.length; i++) {
+      h = ((h << 5) - h) + password.charCodeAt(i);
+      h |= 0;
+    }
+    return 'weak:' + Math.abs(h).toString(16);
+  }
+}
+
+/* ---------- ХРАНИЛИЩЕ АККАУНТОВ ---------- */
+function getStoredAccounts() {
+  try { return JSON.parse(localStorage.getItem(LS_ACCOUNTS)) || []; }
+  catch (e) { return []; }
+}
+function saveStoredAccounts(list) {
+  localStorage.setItem(LS_ACCOUNTS, JSON.stringify(list));
+}
+
+async function loadAllAccounts() {
+  const stored = getStoredAccounts();
+  const defaults = [];
+  for (const d of DEFAULT_ACCOUNTS) {
+    defaults.push({
+      username: d.username,
+      passwordHash: await hashPassword(d.password),
+      displayName: d.displayName,
+      isDefault: true,
+    });
+  }
+  const merged = [...defaults];
+  for (const s of stored) {
+    if (!defaults.some(d => d.username.toLowerCase() === s.username.toLowerCase())) {
+      merged.push(s);
+    }
+  }
+  return merged;
+}
+
+/* ---------- СЕССИЯ ---------- */
+function getSession() {
+  try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
+  catch (e) { return null; }
+}
+function setSession(session) {
+  localStorage.setItem(LS_SESSION, JSON.stringify(session));
+}
+function logout() {
+  localStorage.removeItem(LS_SESSION);
+  location.reload();
+}
+
+/* ---------- UI ---------- */
+function switchTab(name) {
+  const isLogin = name === 'login';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+  document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+  showMsg('');
+}
+
+function showMsg(text, type) {
+  const el = document.getElementById('msg');
+  if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+  el.textContent = text;
+  el.className = 'msg ' + (type === 'ok' ? 'ok' : 'error');
+}
+
+/* ---------- ВХОД ---------- */
+async function handleLogin() {
+  const username = document.getElementById('loginUser').value.trim();
+  const password = document.getElementById('loginPass').value;
+  if (!username || !password) { showMsg('Заполните все поля'); return; }
+
+  showMsg('');
+  const accounts = await loadAllAccounts();
+  const found = accounts.find(a => a.username.toLowerCase() === username.toLowerCase());
+  if (!found) { showMsg('Пользователь не найден'); return; }
+
+  const hash = await hashPassword(password);
+  if (found.passwordHash !== hash) { showMsg('Неверный пароль'); return; }
+
+  setSession({
+    username: found.username,
+    displayName: found.displayName || found.username,
+    loginTime: Date.now(),
+  });
+  showMsg('Вход выполнен, перенаправление…', 'ok');
+  setTimeout(() => location.href = 'index.html', 500);
+}
+
+/* ---------- РЕГИСТРАЦИЯ ---------- */
+async function handleRegister() {
+  const username = document.getElementById('regUser').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+
+  if (username.length < 3) { showMsg('Имя пользователя — минимум 3 символа'); return; }
+  if (pass.length < 4) { showMsg('Пароль — минимум 4 символа'); return; }
+  if (pass !== pass2) { showMsg('Пароли не совпадают'); return; }
+
+  const accounts = await loadAllAccounts();
+  if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
+    showMsg('Это имя уже занято'); return;
+  }
+
+  const passwordHash = await hashPassword(pass);
+  const newAcc = { username, passwordHash, displayName: username };
+  const stored = getStoredAccounts();
+  stored.push(newAcc);
+  saveStoredAccounts(stored);
+
+  setSession({ username, displayName: username, loginTime: Date.now() });
+  showMsg('Аккаунт создан, перенаправление…', 'ok');
+  setTimeout(() => location.href = 'index.html', 600);
+}
+
+/* ---------- СТАРТ ---------- */
+function render() {
+  const session = getSession();
+  if (session) {
+    document.getElementById('loggedInView').classList.remove('hidden');
+    document.getElementById('authView').classList.add('hidden');
+    document.getElementById('liName').textContent = session.displayName;
+    const dt = new Date(session.loginTime).toLocaleString('ru-RU');
+    document.getElementById('liMeta').textContent = 'Вы вошли ' + dt;
+  } else {
+    document.getElementById('loggedInView').classList.add('hidden');
+    document.getElementById('authView').classList.remove('hidden');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', render);
+</script>
+</body>
+</html>

@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPoint — офис в браузере</title>
+<style>
+  :root{
+    --orange:#e44d26;
+    --orange-light:#ff8a50;
+    --text:#1a1f36;
+    --muted:#6b7280;
+    --border:#e8eaf0;
+    --bg:#f7f8fc;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);background:var(--bg);line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    max-width:1180px;margin:0 auto;padding:0 24px;height:64px;
+    display:flex;align-items:center;gap:28px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-weight:700;font-size:18px;text-decoration:none;color:var(--text);
+    letter-spacing:-.3px;
+  }
+  .logo-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,#ff8a50,#e44d26);
+    color:#fff;display:grid;place-items:center;
+    font-weight:800;font-size:17px;
+    box-shadow:0 4px 12px rgba(228,77,38,.3);
+  }
+  .header-right{display:flex;align-items:center;gap:16px;margin-left:auto}
+  .nav-links{display:flex;gap:4px}
+  .nav-links a{
+    padding:8px 14px;border-radius:9px;text-decoration:none;
+    color:var(--muted);font-size:14px;font-weight:500;transition:.15s;
+  }
+  .nav-links a:hover{background:#f0f2f8;color:var(--text)}
+
+  /* ---------- USER BOX ---------- */
+  .user-box{display:flex;align-items:center;gap:8px}
+  .user-name{
+    font-size:13.5px;font-weight:600;color:var(--text);
+    padding:6px 12px;background:#f7f8fc;border-radius:8px;
+    max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .user-btn{
+    padding:8px 14px;border-radius:9px;border:1px solid var(--border);
+    background:#fff;color:var(--text);font-size:13px;font-weight:600;
+    cursor:pointer;font-family:inherit;text-decoration:none;
+    display:inline-flex;align-items:center;transition:.15s;
+  }
+  .user-btn:hover{background:#f0f2f8;border-color:#cfd4e0}
+  .user-btn.primary{
+    background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none;
+    box-shadow:0 4px 12px rgba(228,77,38,.3);
+  }
+  .user-btn.primary:hover{transform:translateY(-1px)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;padding:88px 24px 96px;text-align:center;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+    width:900px;height:540px;border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(255,138,80,.24), transparent 60%),
+      radial-gradient(circle at 70% 60%, rgba(74,144,217,.20), transparent 60%);
+    filter:blur(24px);pointer-events:none;
+  }
+  .hero h1{
+    position:relative;
+    font-size:clamp(34px,5.2vw,56px);
+    line-height:1.08;letter-spacing:-1.6px;font-weight:800;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(120deg,#e44d26,#f59e0b 45%,#2b579a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{
+    position:relative;max-width:600px;margin:18px auto 0;
+    color:var(--muted);font-size:clamp(15px,2vw,18px);
+  }
+  .hero-actions{
+    position:relative;display:flex;gap:12px;justify-content:center;
+    margin-top:34px;flex-wrap:wrap;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:11px;
+    font-size:15px;font-weight:600;border:none;cursor:pointer;
+    font-family:inherit;transition:.18s;text-decoration:none;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#ff7a45,#e44d26);
+    color:#fff;box-shadow:0 6px 20px rgba(228,77,38,.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(228,77,38,.42)}
+  .btn-ghost{background:#fff;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:#cfd4e0}
+
+  /* ---------- SECTIONS ---------- */
+  .section{max-width:1180px;margin:0 auto;padding:8px 24px 56px}
+  .section-head{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:16px;margin-bottom:20px;flex-wrap:wrap;
+  }
+  .section-head h2{font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .section-head .sub{color:var(--muted);font-size:13.5px}
+  .search{
+    padding:9px 14px;border-radius:10px;border:1px solid var(--border);
+    font-size:14px;font-family:inherit;background:#fff;width:230px;
+    outline:none;transition:.15s;color:var(--text);
+  }
+  .search:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
+
+  /* ---------- APP CARDS ---------- */
+  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .app-card{
+    position:relative;background:#fff;border:1px solid var(--border);
+    border-radius:var(--radius);padding:24px;cursor:pointer;
+    transition:.2s;text-align:left;font-family:inherit;color:inherit;
+  }
+  .app-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 34px rgba(20,30,60,.10);
+    border-color:#dfe3ee;
+  }
+  .app-icon{
+    width:50px;height:50px;border-radius:13px;
+    display:grid;place-items:center;font-size:21px;color:#fff;
+    font-weight:800;margin-bottom:16px;
+  }
+  .app-card h3{font-size:16.5px;font-weight:700;margin-bottom:6px}
+  .app-card p{font-size:13.5px;color:var(--muted)}
+  .badge{
+    position:absolute;top:16px;right:16px;font-size:11px;font-weight:600;
+    padding:4px 9px;border-radius:20px;background:#eef1f7;color:var(--muted);
+  }
+
+  /* ---------- FILE / TEMPLATE CARDS ---------- */
+  .recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .file-card,.tpl{
+    position:relative;background:#fff;border:1px solid var(--border);
+    border-radius:13px;overflow:hidden;cursor:pointer;transition:.18s;
+  }
+  .file-card:hover,.tpl:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(20,30,60,.10);
+  }
+  .thumb{
+    aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;
+    gap:7px;padding:14px 16px;background:#fff;
+    border-bottom:1px solid var(--border);
+  }
+  .thumb .bar{height:9px;width:62%;border-radius:4px}
+  .thumb .line{height:6px;border-radius:3px;background:#e9ecf3}
+  .thumb .line.short{width:45%}
+  .file-meta{padding:12px 14px}
+  .file-meta h4{
+    font-size:13.5px;font-weight:600;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .file-meta span{font-size:12px;color:var(--muted)}
+  .file-del{
+    position:absolute;top:8px;right:8px;width:26px;height:26px;
+    border-radius:8px;border:none;background:rgba(255,255,255,.92);
+    cursor:pointer;opacity:0;transition:.15s;display:grid;place-items:center;
+    font-size:13px;color:#b91c1c;box-shadow:0 2px 6px rgba(0,0,0,.08);
+  }
+  .file-link{
+    position:absolute;top:8px;right:38px;width:26px;height:26px;
+    border-radius:8px;border:none;background:rgba(255,255,255,.92);
+    cursor:pointer;opacity:0;transition:.15s;display:grid;place-items:center;
+    font-size:13px;color:#2b579a;box-shadow:0 2px 6px rgba(0,0,0,.08);
+  }
+  .file-rename{
+    position:absolute;top:8px;right:68px;width:26px;height:26px;
+    border-radius:8px;border:none;background:rgba(255,255,255,.92);
+    cursor:pointer;opacity:0;transition:.15s;display:grid;place-items:center;
+    font-size:12px;color:#d97706;box-shadow:0 2px 6px rgba(0,0,0,.08);
+  }
+  .file-card:hover .file-del,
+  .file-card:hover .file-link,
+  .file-card:hover .file-rename{opacity:1}
+  .file-link:hover{background:#eef4ff}
+  .file-rename:hover{background:#fffbeb}
+
+  /* ---------- EMPTY ---------- */
+  .empty{
+    grid-column:1/-1;text-align:center;padding:48px 20px;
+    border:2px dashed var(--border);border-radius:var(--radius);
+    color:var(--muted);background:#fff;
+  }
+  .empty .ico{font-size:34px;margin-bottom:10px}
+  .empty .t{font-weight:600;color:var(--text);margin-bottom:4px}
+
+  /* ---------- MODALS ---------- */
+  .link-modal-overlay{
+    position:fixed;inset:0;background:rgba(20,30,60,.45);
+    display:none;align-items:center;justify-content:center;z-index:150;padding:20px;
+  }
+  .link-modal-overlay.open{display:flex}
+  .link-modal{
+    background:#fff;border-radius:16px;width:100%;max-width:480px;
+    box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden;
+  }
+  .link-modal-head{
+    padding:16px 20px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .link-modal-head h3{font-size:16px;font-weight:700}
+  .link-modal-close{
+    width:30px;height:30px;border-radius:8px;border:none;background:#f0f2f8;
+    cursor:pointer;font-size:14px;color:var(--muted);display:grid;place-items:center;
+  }
+  .link-modal-close:hover{background:#e2e5ee}
+  .link-modal-body{padding:18px 20px}
+  .link-modal-body p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  #linkInput,#renameInput{
+    width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
+    font-size:14px;font-family:inherit;color:var(--text);
+    background:#f7f8fc;outline:none;transition:.15s;
+  }
+  #linkInput{font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+  #renameInput{background:#fff}
+  #renameInput:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
+  .link-modal-actions{display:flex;gap:10px;margin-top:14px}
+  .lm-btn{
+    flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);
+    background:#fff;font-size:13.5px;font-weight:600;font-family:inherit;
+    cursor:pointer;text-decoration:none;color:var(--text);
+    text-align:center;display:inline-flex;align-items:center;justify-content:center;
+    transition:.15s;
+  }
+  .lm-btn.primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none}
+  .lm-btn:hover{transform:translateY(-1px)}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--border);background:#fff;padding:32px 24px;margin-top:20px}
+  .footer-inner{
+    max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;
+    gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;
+  }
+  .footer-inner a{color:var(--orange);text-decoration:none;font-weight:600}
+  .footer-inner a:hover{text-decoration:underline}
+
+  /* ---------- TOAST ---------- */
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
+    background:#1a1f36;color:#fff;padding:13px 22px;border-radius:11px;
+    font-size:14px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);
+    opacity:0;transition:.3s;z-index:200;pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:720px){
+    .nav-links{display:none}
+    .user-name{max-width:100px}
+  }
+  @media (max-width:640px){
+    .hero{padding:60px 20px 70px}
+    .section{padding:8px 20px 44px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-mark">W</span>
+      <span>WordPoint</span>
+    </a>
+    <div class="header-right">
+      <nav class="nav-links">
+        <a href="#apps">Приложения</a>
+        <a href="#recent">Файлы</a>
+        <a href="#templates">Шаблоны</a>
+      </nav>
+      <div class="user-box" id="userBox"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Твой офис <span class="grad">прямо в браузере</span></h1>
+    <p>WordPoint — это презентации, документы и таблицы без установки.
+       Создавай, редактируй и сохраняй всё в один клик.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="createFile('slides')">＋ Создать презентацию</button>
+      <a class="btn btn-ghost" href="#templates">Смотреть шаблоны</a>
+    </div>
+  </section>
+
+  <!-- APPS -->
+  <section class="section" id="apps">
+    <div class="section-head">
+      <h2>Приложения</h2>
+      <span class="sub">Выбери, с чем работать</span>
+    </div>
+    <div class="apps">
+      <button class="app-card" onclick="createFile('slides')">
+        <div class="app-icon" style="background:linear-gradient(135deg,#ff8a50,#e44d26)">P</div>
+        <h3>Презентации</h3>
+        <p>Слайды, текст, картинки и экспорт — как в PowerPoint.</p>
+      </button>
+
+      <button class="app-card" onclick="createFile('docs')">
+        <span class="badge">Скоро</span>
+        <div class="app-icon" style="background:linear-gradient(135deg,#4a90d9,#2b579a)">W</div>
+        <h3>Документы</h3>
+        <p>Текстовый редактор с форматированием и таблицами.</p>
+      </button>
+
+      <button class="app-card" onclick="createFile('sheets')">
+        <span class="badge">Скоро</span>
+        <div class="app-icon" style="background:linear-gradient(135deg,#34d399,#059669)">X</div>
+        <h3>Таблицы</h3>
+        <p>Формулы, диаграммы и совместная работа над данными.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- RECENT -->
+  <section class="section" id="recent">
+    <div class="section-head">
+      <h2>Недавние файлы</h2>
+      <input id="search" class="search" type="text" placeholder="Поиск по названию…">
+    </div>
+    <div id="recentGrid" class="recent-grid">
+      <div class="empty">
+        <div class="ico">⏳</div>
+        <div class="t">Загрузка…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="section" id="templates">
+    <div class="section-head">
+      <h2>Шаблоны</h2>
+      <span class="sub">Начни с готовой основы</span>
+    </div>
+    <div id="templatesGrid" class="templates"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2025 WordPoint — офис в браузере</span>
+    <span><a href="accaunty.html">Аккаунт</a> · v0.5 · IndexedDB</span>
+  </div>
+</footer>
+
+<!-- Модалка ссылки -->
+<div class="link-modal-overlay" id="linkModal">
+  <div class="link-modal">
+    <div class="link-modal-head">
+      <h3>Ссылка на презентацию</h3>
+      <button class="link-modal-close" onclick="closeLinkModal()">✕</button>
+    </div>
+    <div class="link-modal-body">
+      <p>Отправьте ссылку — презентация откроется в режиме просмотра.</p>
+      <input id="linkInput" readonly onclick="this.select()">
+      <div class="link-modal-actions">
+        <button class="lm-btn primary" onclick="copyLinkValue()">Копировать</button>
+        <a class="lm-btn" id="linkOpen" target="_blank" rel="noopener">Открыть</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка переименования -->
+<div class="link-modal-overlay" id="renameModal">
+  <div class="link-modal">
+    <div class="link-modal-head">
+      <h3>Переименовать презентацию</h3>
+      <button class="link-modal-close" onclick="closeRenameModal()">✕</button>
+    </div>
+    <div class="link-modal-body">
+      <p>Введите новое название:</p>
+      <input id="renameInput" type="text" placeholder="Название презентации"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();confirmRename()}else if(event.key==='Escape'){closeRenameModal()}">
+      <div class="link-modal-actions">
+        <button class="lm-btn primary" onclick="confirmRename()">Сохранить</button>
+        <button class="lm-btn" onclick="closeRenameModal()">Отмена</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="db.js"></script>
+<script>
+  /* ============ ДАННЫЕ ============ */
+  const PALETTE = [
+    ['#ff8a50', '#e44d26'],
+    ['#4a90d9', '#2b579a'],
+    ['#a78bfa', '#7c3aed'],
+    ['#34d399', '#059669'],
+    ['#fbbf24', '#d97706'],
+    ['#f472b6', '#db2777'],
+  ];
+
+  const TEMPLATES = [
+    { name: 'Бизнес-презентация', desc: '10 слайдов · Деловой стиль', c: ['#ff8a50', '#e44d26'] },
+    { name: 'Учебный проект',      desc: '8 слайдов · Яркий',          c: ['#4a90d9', '#2b579a'] },
+    { name: 'Питч-дек',            desc: '12 слайдов · Стартап',       c: ['#a78bfa', '#7c3aed'] },
+    { name: 'Портфолио',           desc: '6 слайдов · Минимализм',     c: ['#34d399', '#059669'] },
+  ];
+
+  const DEFAULT_BG = { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' };
+
+  /* ============ СЕССИЯ ============ */
+  const LS_SESSION = 'wp_session';
+
+  function getSession() {
+    try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
+    catch (e) { return null; }
+  }
+
+  function logout() {
+    localStorage.removeItem(LS_SESSION);
+    location.reload();
+  }
+
+  /* ============ ХРАНИЛИЩЕ (IndexedDB) ============ */
+  let allFiles = [];
+  let renamingFileId = null;
+
+  async function loadAllFiles() {
+    await DB.migrateFromLocalStorage();
+    const all = await DB.getAll();
+    const session = getSession();
+    if (session) {
+      allFiles = all.filter(f => f.owner === session.username);
+    } else {
+      allFiles = all.filter(f => !f.owner);
+    }
+    allFiles.sort((a, b) => b.date - a.date);
+  }
+
+  async function persistFile(file) {
+    await DB.put(file);
+  }
+
+  async function removeFile(id) {
+    await DB.delete(id);
+  }
+
+  /* ============ УТИЛИТЫ ============ */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  function fmtDate(ts) {
+    const d = new Date(ts), now = new Date();
+    const diff = Math.floor((now - d) / 86400000);
+    if (diff === 0) return 'Сегодня, ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    if (diff === 1) return 'Вчера';
+    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  /* ============ USER BOX ============ */
+  function renderUserBox() {
+    const box = document.getElementById('userBox');
+    const session = getSession();
+    if (session) {
+      box.innerHTML = `
+        <span class="user-name" title="${escapeHtml(session.displayName)}">👤 ${escapeHtml(session.displayName)}</span>
+        <button class="user-btn" onclick="logout()">Выйти</button>
+      `;
+    } else {
+      box.innerHTML = `<a class="user-btn primary" href="accaunty.html">Войти</a>`;
+    }
+  }
+
+  /* ============ РЕНДЕР ============ */
+  function thumbHTML(c1, c2) {
+    return `<div class="thumb">
+      <div class="bar" style="background:linear-gradient(90deg,${c1},${c2})"></div>
+      <div class="line"></div>
+      <div class="line short"></div>
+    </div>`;
+  }
+
+  function fileCard(f) {
+    const [c1, c2] = PALETTE[(f.color || 0) % PALETTE.length];
+    return `<div class="file-card" onclick="openFile('${f.id}')">
+      <button class="file-rename" title="Переименовать"
+        onclick="event.stopPropagation();openRenameModal('${f.id}')">✏️</button>
+      <button class="file-link" title="Ссылка на презентацию"
+        onclick="event.stopPropagation();openShareModal('${f.id}')">🔗</button>
+      <button class="file-del" title="Удалить"
+        onclick="event.stopPropagation();deleteFile('${f.id}')">✕</button>
+      ${thumbHTML(c1, c2)}
+      <div class="file-meta">
+        <h4 ondblclick="event.stopPropagation();openRenameModal('${f.id}')"
+            title="Двойной клик — переименовать">${escapeHtml(f.title)}</h4>
+        <span>${fmtDate(f.date)}</span>
+      </div>
+    </div>`;
+  }
+
+  function renderRecent(filter = '') {
+    const grid = document.getElementById('recentGrid');
+    const q = filter.trim().toLowerCase();
+    const files = allFiles.filter(f => f.title.toLowerCase().includes(q));
+    const session = getSession();
+
+    if (files.length === 0) {
+      grid.innerHTML = `<div class="empty">
+        <div class="ico">📁</div>
+        <div class="t">${q ? 'Ничего не найдено' : 'Пока пусто'}</div>
+        <div>${q
+          ? 'Попробуй другой запрос.'
+          : (session
+              ? 'Создай первую презентацию — она появится здесь.'
+              : 'Создай презентацию как гость или войди в аккаунт.')}
+        </div>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = files.map(fileCard).join('');
+  }
+
+  function renderTemplates() {
+    const grid = document.getElementById('templatesGrid');
+    grid.innerHTML = TEMPLATES.map(t => `
+      <div class="tpl" onclick="createFile('slides', '${escapeHtml(t.name)}')">
+        ${thumbHTML(t.c[0], t.c[1])}
+        <div class="file-meta">
+          <h4>${escapeHtml(t.name)}</h4>
+          <span>${escapeHtml(t.desc)}</span>
+        </div>
+      </div>`).join('');
+  }
+
+  /* ============ ДЕЙСТВИЯ ============ */
+  async function createFile(type, title) {
+    if (type !== 'slides') {
+      toast('Это приложение ещё в разработке 🚧');
+      return;
+    }
+    const session = getSession();
+    const file = {
+      id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      type,
+      title: title || 'Новая презентация',
+      date: Date.now(),
+      color: Math.floor(Math.random() * PALETTE.length),
+      slides: [{ background: { ...DEFAULT_BG }, elements: [] }],
+    };
+    if (session) file.owner = session.username;
+
+    allFiles.unshift(file);
+    try {
+      await persistFile(file);
+      renderRecent(document.getElementById('search').value);
+      toast(`Создано: «${file.title}»`);
+    } catch (e) {
+      console.error(e);
+      toast('Ошибка сохранения');
+    }
+  }
+
+  function openFile(id) {
+    location.href = 'editor.html?id=' + encodeURIComponent(id);
+  }
+
+  async function deleteFile(id) {
+    if (!confirm('Удалить файл?')) return;
+    allFiles = allFiles.filter(f => f.id !== id);
+    try {
+      await removeFile(id);
+      renderRecent(document.getElementById('search').value);
+      toast('Файл удалён');
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось удалить');
+    }
+  }
+
+  /* ============ ПЕРЕИМЕНОВАНИЕ ============ */
+  function openRenameModal(id) {
+    const file = allFiles.find(f => f.id === id);
+    if (!file) return;
+    renamingFileId = id;
+    const input = document.getElementById('renameInput');
+    input.value = file.title;
+    document.getElementById('renameModal').classList.add('open');
+    setTimeout(() => { input.focus(); input.select(); }, 20);
+  }
+
+  function closeRenameModal() {
+    renamingFileId = null;
+    document.getElementById('renameModal').classList.remove('open');
+  }
+
+  async function confirmRename() {
+    if (!renamingFileId) return;
+    const input = document.getElementById('renameInput');
+    const newTitle = input.value.trim();
+    if (!newTitle) {
+      toast('Название не может быть пустым');
+      input.focus();
+      return;
+    }
+    const file = allFiles.find(f => f.id === renamingFileId);
+    if (!file) { closeRenameModal(); return; }
+
+    file.title = newTitle;
+    file.date = Date.now();
+    allFiles.sort((a, b) => b.date - a.date);
+
+    try {
+      await persistFile(file);
+      renderRecent(document.getElementById('search').value);
+      closeRenameModal();
+      toast('Презентация переименована');
+    } catch (e) {
+      console.error(e);
+      toast('Ошибка сохранения');
+    }
+  }
+
+  /* ============ ССЫЛКИ ============ */
+  function ensureShareToken(file) {
+    if (!file.shareToken) {
+      file.shareToken = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+    return file.shareToken;
+  }
+
+  function buildShareUrl(file) {
+    const url = new URL('editor.html', location.href);
+    url.searchParams.set('id', file.id);
+    url.searchParams.set('share', file.shareToken);
+    return url.href;
+  }
+
+  async function openShareModal(id) {
+    const file = allFiles.find(f => f.id === id);
+    if (!file) return;
+    ensureShareToken(file);
+    try { await DB.put(file); } catch (e) { console.error(e); }
+
+    const href = buildShareUrl(file);
+    const input = document.getElementById('linkInput');
+    input.value = href;
+    document.getElementById('linkOpen').href = href;
+    document.getElementById('linkModal').classList.add('open');
+    input.focus();
+    input.select();
+  }
+
+  function closeLinkModal() {
+    document.getElementById('linkModal').classList.remove('open');
+  }
+
+  async function copyLinkValue() {
+    const input = document.getElementById('linkInput');
+    try {
+      await navigator.clipboard.writeText(input.value);
+      toast('Ссылка скопирована');
+    } catch (e) {
+      input.select();
+      document.execCommand('copy');
+      toast('Ссылка скопирована');
+    }
+  }
+
+  /* ============ СТАРТ ============ */
+  document.addEventListener('DOMContentLoaded', async () => {
+    renderUserBox();
+    renderTemplates();
+
+    try {
+      await loadAllFiles();
+    } catch (e) {
+      console.error('IndexedDB недоступен:', e);
+      toast('Хранилище недоступно');
+    }
+    renderRecent();
+
+    const search = document.getElementById('search');
+    search.addEventListener('input', e => renderRecent(e.target.value));
+
+    const linkModal = document.getElementById('linkModal');
+    linkModal.addEventListener('click', e => {
+      if (e.target.id === 'linkModal') closeLinkModal();
+    });
+
+    const renameModal = document.getElementById('renameModal');
+    renameModal.addEventListener('click', e => {
+      if (e.target.id === 'renameModal') closeRenameModal();
+    });
+  });
+</script>
+</body>
+</html>
