@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WordPoint — Вход</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>
   :root{--orange:#e44d26;--text:#1a1f36;--muted:#6b7280;--border:#e8eaf0;--bg:#f7f8fc}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -118,11 +118,12 @@
   </div>
 </div>
 
+<script src="db.js"></script>
 <script>
 /* ============================================================
-   DEFAULT_ACCOUNTS — аккаунты «в коде» этого файла.
-   Пароли в открытом виде, но при проверке хэшируются.
-   Новые регистрации добавляются в localStorage.
+   DEFAULT_ACCOUNTS — базовые аккаунты.
+   При первом запуске они автоматически записываются в IndexedDB
+   (хранилище accounts), если там ещё нет такого пользователя.
    ============================================================ */
 const DEFAULT_ACCOUNTS = [
   {
@@ -132,18 +133,7 @@ const DEFAULT_ACCOUNTS = [
   },
 ];
 
-const LS_ACCOUNTS = 'wp_accounts';
-const LS_SESSION  = 'wp_session';
-
-/* ---------- ОДНОРАЗОВАЯ ОЧИСТКА СТАРЫХ АККАУНТОВ ---------- */
-const ACCOUNTS_VERSION = '2';
-(function cleanupOldAccounts() {
-  if (localStorage.getItem('wp_accounts_version') !== ACCOUNTS_VERSION) {
-    localStorage.removeItem(LS_ACCOUNTS);
-    localStorage.removeItem(LS_SESSION);
-    localStorage.setItem('wp_accounts_version', ACCOUNTS_VERSION);
-  }
-})();
+const LS_SESSION = 'wp_session';
 
 /* ---------- ХЭШ ПАРОЛЯ ---------- */
 async function hashPassword(password) {
@@ -162,33 +152,21 @@ async function hashPassword(password) {
   }
 }
 
-/* ---------- ХРАНИЛИЩЕ АККАУНТОВ ---------- */
-function getStoredAccounts() {
-  try { return JSON.parse(localStorage.getItem(LS_ACCOUNTS)) || []; }
-  catch (e) { return []; }
-}
-function saveStoredAccounts(list) {
-  localStorage.setItem(LS_ACCOUNTS, JSON.stringify(list));
-}
+/* ---------- ИНИЦИАЛИЗАЦИЯ БАЗЫ АККАУНТОВ ---------- */
+async function initAccountsDB() {
+  await DB.migrateFromLocalStorage();
 
-async function loadAllAccounts() {
-  const stored = getStoredAccounts();
-  const defaults = [];
   for (const d of DEFAULT_ACCOUNTS) {
-    defaults.push({
-      username: d.username,
-      passwordHash: await hashPassword(d.password),
-      displayName: d.displayName,
-      isDefault: true,
-    });
-  }
-  const merged = [...defaults];
-  for (const s of stored) {
-    if (!defaults.some(d => d.username.toLowerCase() === s.username.toLowerCase())) {
-      merged.push(s);
+    const existing = await DB.getAccount(d.username);
+    if (!existing) {
+      await DB.putAccount({
+        username: d.username,
+        passwordHash: await hashPassword(d.password),
+        displayName: d.displayName,
+        isDefault: true,
+      });
     }
   }
-  return merged;
 }
 
 /* ---------- СЕССИЯ ---------- */
@@ -228,7 +206,7 @@ async function handleLogin() {
   if (!username || !password) { showMsg('Заполните все поля'); return; }
 
   showMsg('');
-  const accounts = await loadAllAccounts();
+  const accounts = await DB.getAllAccounts();
   const found = accounts.find(a => a.username.toLowerCase() === username.toLowerCase());
   if (!found) { showMsg('Пользователь не найден'); return; }
 
@@ -254,16 +232,14 @@ async function handleRegister() {
   if (pass.length < 4) { showMsg('Пароль — минимум 4 символа'); return; }
   if (pass !== pass2) { showMsg('Пароли не совпадают'); return; }
 
-  const accounts = await loadAllAccounts();
+  const accounts = await DB.getAllAccounts();
   if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
     showMsg('Это имя уже занято'); return;
   }
 
   const passwordHash = await hashPassword(pass);
   const newAcc = { username, passwordHash, displayName: username };
-  const stored = getStoredAccounts();
-  stored.push(newAcc);
-  saveStoredAccounts(stored);
+  await DB.putAccount(newAcc);
 
   setSession({ username, displayName: username, loginTime: Date.now() });
   showMsg('Аккаунт создан, перенаправление…', 'ok');
@@ -285,7 +261,14 @@ function render() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', render);
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await initAccountsDB();
+  } catch (e) {
+    console.error('Ошибка инициализации IndexedDB:', e);
+  }
+  render();
+});
 </script>
 </body>
 </html>
