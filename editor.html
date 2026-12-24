@@ -11,7 +11,6 @@
   body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--text);
        background:var(--bg);height:100vh;overflow:hidden;display:flex;flex-direction:column}
 
-  /* ---- HEADER ---- */
   .editor-header{height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;
     padding:0 16px;background:#fff;border-bottom:1px solid var(--border)}
   .back-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--border);
@@ -30,10 +29,8 @@
     overflow:hidden;text-overflow:ellipsis}
   .user-mini a{color:var(--orange);text-decoration:none;font-weight:600}
 
-  /* ---- BODY ---- */
   .editor-body{flex:1;display:flex;min-height:0}
 
-  /* ---- SLIDES PANEL ---- */
   .slides-panel{width:190px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);
     display:flex;flex-direction:column;overflow:hidden}
   .slides-list{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
@@ -52,7 +49,6 @@
     color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
   .add-slide-btn:hover{border-color:var(--orange);color:var(--orange);background:#fff7f4}
 
-  /* ---- CANVAS ---- */
   .canvas-area{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
   .toolbar{height:48px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 16px;
     background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
@@ -76,7 +72,6 @@
   .slide{width:1280px;height:720px;position:relative;flex-shrink:0;transform-origin:center center;
     box-shadow:0 12px 40px rgba(20,30,60,.18);border-radius:6px;overflow:hidden;background:#fff}
 
-  /* ---- ELEMENTS ---- */
   .slide-el{position:absolute;cursor:move;user-select:none;border:2px solid transparent;
     border-radius:4px;transition:border-color .1s}
   .slide-el.selected{border-color:var(--orange);box-shadow:0 0 0 1px rgba(228,77,38,.2)}
@@ -98,13 +93,11 @@
     box-shadow:0 1px 4px rgba(0,0,0,.2)}
   .slide-el.selected .resize-handle{display:block}
 
-  /* ---- READONLY ---- */
   body.readonly .slide-el{cursor:default}
   body.readonly .slide-el.selected{border-color:transparent;box-shadow:none}
   body.readonly .resize-handle{display:none!important}
-  body.readonly .toolbar .tool-btn:not(.present-btn):not(#saveCopyBtn){display:none}
+  body.readonly .toolbar .tool-btn:not(.present-btn):not(#saveCopyBtn):not(.share-btn){display:none}
 
-  /* ---- MODAL ---- */
   .modal-overlay{position:fixed;inset:0;background:rgba(20,30,60,.45);display:none;
     align-items:center;justify-content:center;z-index:100;padding:20px}
   .modal-overlay.open{display:flex}
@@ -146,7 +139,6 @@
     outline:none;color:var(--text);word-break:break-all}
   .share-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 
-  /* ---- SLIDESHOW ---- */
   .slideshow{
     position:fixed;inset:0;z-index:500;background:#05070d;
     display:none;flex-direction:column;align-items:center;justify-content:center;
@@ -247,7 +239,7 @@
       <button class="tool-btn" onclick="addText()">T&nbsp; Текст</button>
       <button class="tool-btn" onclick="addImagePrompt()">🖼&nbsp; Картинка</button>
       <button class="tool-btn" onclick="openBgModal()">🎨&nbsp; Фон</button>
-      <button class="tool-btn" onclick="openShareModal()">🔗&nbsp; Ссылка</button>
+      <button class="tool-btn share-btn" onclick="openShareModal()">🔗&nbsp; Поделиться</button>
       <button class="tool-btn present-btn" onclick="startSlideshow()">▶&nbsp; Запустить</button>
       <button class="tool-btn" id="saveCopyBtn" onclick="saveSharedCopy()" style="display:none">💾&nbsp; Сохранить копию</button>
       <div class="tool-spacer"></div>
@@ -259,7 +251,6 @@
   </main>
 </div>
 
-<!-- Модалка фона -->
 <div class="modal-overlay" id="bgModal">
   <div class="modal">
     <div class="modal-head">
@@ -276,27 +267,26 @@
   </div>
 </div>
 
-<!-- Модалка ссылки -->
 <div class="modal-overlay" id="shareModal">
-  <div class="modal" style="max-width:500px">
+  <div class="modal" style="max-width:540px">
     <div class="modal-head">
-      <h3>Ссылка на презентацию</h3>
+      <h3>Поделиться презентацией</h3>
       <button class="modal-close" onclick="closeShareModal()">✕</button>
     </div>
     <div class="modal-body">
       <p class="share-hint" id="shareHint">Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.</p>
       <input id="shareInput" readonly onclick="this.select()">
       <div class="share-actions">
-        <button class="tool-btn" style="flex:1;justify-content:center" onclick="copyShareLink()">Копировать</button>
+        <button class="tool-btn" style="flex:1;justify-content:center" onclick="copyShareLink()">Копировать ссылку</button>
         <a class="tool-btn" id="shareOpen" target="_blank" rel="noopener"
            style="flex:1;justify-content:center">Открыть</a>
+        <button class="tool-btn" style="flex:1;justify-content:center" onclick="downloadShareHtml()">Скачать HTML</button>
         <button class="tool-btn" style="flex:1;justify-content:center" onclick="downloadShareJson()">Скачать .json</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Полноэкранный просмотр слайдов -->
 <div class="slideshow" id="slideshow">
   <div class="ss-top">
     <div class="ss-title" id="ssTitle"></div>
@@ -693,7 +683,7 @@ function scheduleSave(){
 
 const setSaveStatus = t => document.getElementById('saveText').textContent = t;
 
-/* ==================== СЖАТИЕ ДЛЯ ССЫЛОК ==================== */
+/* ==================== СЖАТИЕ / ССЫЛКИ ==================== */
 function base64UrlEncode(bytes) {
   let binary = '';
   const chunk = 0x8000;
@@ -794,7 +784,200 @@ async function buildShareUrl(file) {
   return url.href;
 }
 
-/* ==================== ССЫЛКА ==================== */
+/* ==================== АВТОНОМНЫЙ HTML ДЛЯ ПРОСМОТРА ==================== */
+function buildStandaloneHtml(payload) {
+  const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+  const safeTitle = escapeHtml(payload.title || 'Презентация');
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${safeTitle} — WordPoint</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#05070d;color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+  .top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+  .title{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
+  .top-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .tbtn{padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tbtn:hover{background:rgba(255,255,255,.18)}
+  .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+  .slide{width:1280px;height:720px;position:relative;flex-shrink:0;transform-origin:center center;overflow:hidden;background:#fff;box-shadow:0 20px 80px rgba(0,0,0,.65);border-radius:4px}
+  .el{position:absolute;border-radius:4px}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:26px;display:grid;place-items:center;z-index:10}
+  .nav:hover{background:rgba(255,255,255,.18)}
+  .nav:disabled{opacity:.25;cursor:default}
+  .nav.prev{left:16px}.nav.next{right:16px}
+  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:14px 20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .counter{padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.45);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff7a45,#e44d26);transition:width .25s ease;z-index:11}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="title" id="title"></div>
+    <div class="top-btns">
+      <button class="tbtn" id="fsBtn">⛶ На весь экран</button>
+      <button class="tbtn" id="copyJson">📋 Скопировать JSON</button>
+      <button class="tbtn" id="downloadJson">⬇ Скачать .json</button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <button class="nav prev" id="prev">‹</button>
+    <div class="slide" id="slide"></div>
+    <button class="nav next" id="next">›</button>
+  </div>
+  <div class="bottom"><span class="counter" id="counter">1 / 1</span></div>
+  <div class="progress" id="progress"></div>
+
+<script id="wp-data" type="application/json">${json}</script>
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('wp-data').textContent);
+  var slides = data.slides || [];
+  var idx = 0;
+  var stage = document.getElementById('stage');
+  var slideEl = document.getElementById('slide');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  document.getElementById('title').textContent = data.title || 'Презентация';
+  document.title = (data.title || 'Презентация') + ' — WordPoint';
+
+  function bgCSS(bg){
+    if(!bg) return '#fff';
+    if(bg.type === 'color') return bg.value;
+    if(bg.type === 'gradient') return bg.value;
+    if(bg.type === 'image') return 'url("' + bg.value + '") center/cover no-repeat';
+    return '#fff';
+  }
+  function renderEl(el){
+    var div = document.createElement('div');
+    div.className = 'el';
+    div.style.left = el.x + 'px';
+    div.style.top = el.y + 'px';
+    div.style.width = el.w + 'px';
+    div.style.height = el.h + 'px';
+    if(el.type === 'text'){
+      div.style.display = 'flex';
+      div.style.alignItems = 'center';
+      div.style.padding = '6px 10px';
+      div.style.lineHeight = '1.25';
+      div.style.wordBreak = 'break-word';
+      div.style.whiteSpace = 'pre-wrap';
+      div.style.fontSize = (el.fontSize || 32) + 'px';
+      div.style.color = el.color || '#1a1f36';
+      div.style.fontWeight = el.bold ? '700' : '400';
+      div.style.fontStyle = el.italic ? 'italic' : 'normal';
+      div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
+      var inner = document.createElement('div');
+      inner.style.width = '100%';
+      inner.style.textAlign = el.align || 'left';
+      inner.style.whiteSpace = 'pre-wrap';
+      inner.textContent = el.text || 'Текст';
+      div.appendChild(inner);
+    } else if(el.type === 'image'){
+      var img = document.createElement('img');
+      img.src = el.src;
+      img.draggable = false;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      img.style.display = 'block';
+      div.appendChild(img);
+    }
+    return div;
+  }
+  function render(){
+    if(!slides.length) return;
+    var s = slides[idx];
+    slideEl.style.background = bgCSS(s.background);
+    slideEl.innerHTML = '';
+    (s.elements || []).forEach(function(el){ slideEl.appendChild(renderEl(el)); });
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+    document.getElementById('prev').disabled = idx <= 0;
+    document.getElementById('next').disabled = idx >= slides.length - 1;
+    fit();
+  }
+  function fit(){
+    var r = stage.getBoundingClientRect();
+    var availW = Math.max(200, r.width - 140);
+    var availH = Math.max(120, r.height - 80);
+    var sc = Math.min(availW / 1280, availH / 720);
+    slideEl.style.transform = 'scale(' + sc + ')';
+  }
+  window.addEventListener('resize', fit);
+  document.getElementById('prev').onclick = function(){ if(idx > 0){ idx--; render(); } };
+  document.getElementById('next').onclick = function(){ if(idx < slides.length - 1){ idx++; render(); } };
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter'){ e.preventDefault(); if(idx < slides.length - 1){ idx++; render(); } }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace'){ e.preventDefault(); if(idx > 0){ idx--; render(); } }
+    else if(e.key === 'Home'){ idx = 0; render(); }
+    else if(e.key === 'End'){ idx = slides.length - 1; render(); }
+  });
+  var touchX = null;
+  stage.addEventListener('touchstart', function(e){ if(e.touches.length === 1) touchX = e.touches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if(Math.abs(dx) > 50){ if(dx < 0 && idx < slides.length - 1){ idx++; render(); } else if(dx > 0 && idx > 0){ idx--; render(); } }
+  }, {passive:true});
+  stage.addEventListener('click', function(e){
+    if(e.target.closest('button')) return;
+    var r = stage.getBoundingClientRect();
+    if(e.clientX < r.left + r.width / 2){ if(idx > 0){ idx--; render(); } }
+    else { if(idx < slides.length - 1){ idx++; render(); } }
+  });
+  document.getElementById('fsBtn').onclick = function(){
+    if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+    else { if(document.exitFullscreen) document.exitFullscreen(); }
+  };
+  document.getElementById('downloadJson').onclick = function(){
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = (data.title || 'presentation').replace(/[\\\\/:*?"<>|]/g, '_') + '.wp.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  };
+  document.getElementById('copyJson').onclick = function(){
+    var txt = JSON.stringify(data, null, 2);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ alert('JSON скопирован. Вставьте его в WordPoint: Вставить JSON'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      alert('JSON скопирован');
+    }
+  };
+  render();
+})();
+<\/script>
+</body>
+</html>`;
+}
+
+function downloadHtmlFile(payload, filename) {
+  const html = buildStandaloneHtml(payload);
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (filename || 'presentation').replace(/[\\/:*?"<>|]/g, '_') + '.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ==================== МОДАЛКА ПОДЕЛИТЬСЯ ==================== */
 async function openShareModal() {
   finishEditing();
   if (!readOnly) await savePres();
@@ -812,10 +995,10 @@ async function openShareModal() {
 
     if (href.length > 60000) {
       hint.style.color = '#b45309';
-      hint.textContent = `Ссылка содержит данные (${href.length.toLocaleString('ru-RU')} символов). Некоторые мессенджеры могут её обрезать — тогда используйте «Скачать .json».`;
+      hint.textContent = `Ссылка содержит данные (${href.length.toLocaleString('ru-RU')} символов). Мессенджеры могут её обрезать — лучше нажмите «Скачать HTML».`;
     } else {
       hint.style.color = '';
-      hint.textContent = 'Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.';
+      hint.textContent = 'Данные презентации встроены в ссылку. Для другого устройства надёжнее «Скачать HTML» — такой файл откроется сразу как презентация.';
     }
 
     input.focus();
@@ -864,6 +1047,15 @@ function downloadShareJson() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function downloadShareHtml() {
+  if (!pres) return;
+  downloadHtmlFile({
+    title: pres.title || 'Презентация',
+    color: pres.color ?? 0,
+    slides: pres.slides || [],
+  }, pres.title || 'presentation');
+}
+
 async function saveSharedCopy() {
   if (!pres) return;
   const session = getSession();
@@ -901,7 +1093,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const id = params.get('id');
   const share = params.get('share');
 
-  // 1. Проверяем данные в hash (новая самодостаточная ссылка #p=...)
   let loadedFromHash = null;
   let hashError = false;
   const hashStr = location.hash.startsWith('#') ? location.hash.slice(1) : '';
@@ -920,19 +1111,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   if (hashError) {
-    alert('Не удалось прочитать данные презентации из ссылки. Возможно, ссылка повреждена или обрезана.');
+    alert('Не удалось прочитать данные презентации из ссылки. Возможно, ссылка повреждена или обрезана. Попросите отправить файл .html или .json.');
     location.href = 'index.html';
     return;
   }
 
-  // 2. Если не hash — пробуем локальную IndexedDB
   let loaded = null;
   if (loadedFromHash) {
     loaded = loadedFromHash;
   } else if (id) {
     loaded = await loadPres(id);
     if (!loaded) {
-      alert('Презентация не найдена на этом устройстве.\n\nЕсли ссылка была создана в старом формате (без данных внутри), попросите отправителя создать ссылку заново в WordPoint.');
+      alert('Презентация не найдена на этом устройстве.\n\nЕсли ссылка была в старом формате, попросите отправителя создать ссылку заново или прислать HTML/JSON файл.');
       location.href = 'index.html';
       return;
     }
@@ -994,7 +1184,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (!loaded) savePres();
 
-  // События полноэкранного просмотра
   document.addEventListener('fullscreenchange', handleFullscreenChange);
   document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
 
