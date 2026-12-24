@@ -308,7 +308,6 @@
 
 <script src="db.js"></script>
 <script>
-/* ==================== ДАННЫЕ ==================== */
 const SLIDE_W = 1280, SLIDE_H = 720;
 const LS_SESSION = 'wp_session';
 
@@ -332,7 +331,6 @@ const SOLID_COLORS = [
   '#7c3aed','#f59e0b','#db2777','#000000','#fef3c7','#dbeafe',
 ];
 
-/* ==================== ВСТРОЕННЫЕ ФОНЫ (SVG base64) ==================== */
 const toSvgUrl = svg => 'data:image/svg+xml;base64,' + btoa(svg);
 
 const PHOTO_BACKGROUNDS = [
@@ -610,7 +608,6 @@ const PHOTO_BACKGROUNDS = [
   },
 ];
 
-/* ==================== СОСТОЯНИЕ ==================== */
 let pres = null;
 let currentSlideIdx = 0;
 let selectedElId = null;
@@ -625,7 +622,6 @@ let slideshowIdx = 0;
 let slideshowEnteredFullscreen = false;
 let ssTouchX = null;
 
-/* ==================== СЕССИЯ ==================== */
 function getSession() {
   try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
   catch (e) { return null; }
@@ -641,7 +637,6 @@ function renderUserMini() {
   }
 }
 
-/* ==================== УТИЛИТЫ ==================== */
 const uid = () => 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -683,7 +678,6 @@ function scheduleSave(){
 
 const setSaveStatus = t => document.getElementById('saveText').textContent = t;
 
-/* ==================== СЖАТИЕ / ССЫЛКИ ==================== */
 function base64UrlEncode(bytes) {
   let binary = '';
   const chunk = 0x8000;
@@ -709,7 +703,7 @@ async function compressString(str) {
       const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
       const buf = await new Response(stream).arrayBuffer();
       return 'gz.' + base64UrlEncode(new Uint8Array(buf));
-    } catch (e) { /* fallback */ }
+    } catch (e) {}
   }
   return 'b64.' + base64UrlEncode(bytes);
 }
@@ -784,7 +778,6 @@ async function buildShareUrl(file) {
   return url.href;
 }
 
-/* ==================== АВТОНОМНЫЙ HTML ДЛЯ ПРОСМОТРА ==================== */
 function buildStandaloneHtml(payload) {
   const json = JSON.stringify(payload).replace(/</g, '\\u003c');
   const safeTitle = escapeHtml(payload.title || 'Презентация');
@@ -831,7 +824,7 @@ function buildStandaloneHtml(payload) {
   <div class="bottom"><span class="counter" id="counter">1 / 1</span></div>
   <div class="progress" id="progress"></div>
 
-<script id="wp-data" type="application/json">${json}</script>
+<script id="wp-data" type="application/json">${json}<\/script>
 <script>
 (function(){
   var data = JSON.parse(document.getElementById('wp-data').textContent);
@@ -977,7 +970,6 @@ function downloadHtmlFile(payload, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/* ==================== МОДАЛКА ПОДЕЛИТЬСЯ ==================== */
 async function openShareModal() {
   finishEditing();
   if (!readOnly) await savePres();
@@ -1078,7 +1070,6 @@ async function saveSharedCopy() {
   }
 }
 
-/* ==================== СТАРТ ==================== */
 async function goBack(){
   finishEditing();
   clearTimeout(saveTimer);
@@ -1260,7 +1251,6 @@ function fitSlide(){
   slide.style.transform = `scale(${scale})`;
 }
 
-/* ==================== РЕНДЕР ==================== */
 const currentSlide = () => pres.slides[currentSlideIdx];
 
 function backgroundCSS(bg){
@@ -1329,7 +1319,6 @@ function renderElement(el){
   return div;
 }
 
-/* ==================== ВЗАИМОДЕЙСТВИЕ ==================== */
 function bindSlideEvents(){
   const slideEl = document.getElementById('slide');
 
@@ -1465,7 +1454,6 @@ function updateDeleteBtn(){
   document.getElementById('delElBtn').style.display = selectedElId ? 'inline-flex' : 'none';
 }
 
-/* ==================== СЛАЙДЫ ==================== */
 function selectSlide(i){
   finishEditing();
   currentSlideIdx = i;
@@ -1495,7 +1483,6 @@ function deleteSlide(i){
   renderSlide();
 }
 
-/* ==================== ЭЛЕМЕНТЫ ==================== */
 function addText(){
   finishEditing();
   const el = { id: uid(), type:'text', x:440, y:300, w:400, h:90,
@@ -1562,7 +1549,6 @@ function deleteSelected(){
   renderSlide();
 }
 
-/* ==================== ФОН ==================== */
 function openBgModal(){
   finishEditing();
   currentTab = 'photos';
@@ -1659,7 +1645,6 @@ async function handleBgUpload(e){
   e.target.value = '';
 }
 
-/* ==================== ПОЛНОЭКРАННЫЙ ПРОСМОТР ==================== */
 function startSlideshow(){
   finishEditing();
   if(!readOnly) savePres();
