@@ -23,7 +23,6 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  /* ---------- HEADER ---------- */
   .site-header{
     position:sticky;top:0;z-index:50;
     background:rgba(255,255,255,.82);
@@ -54,7 +53,6 @@
   }
   .nav-links a:hover{background:#f0f2f8;color:var(--text)}
 
-  /* ---------- USER BOX ---------- */
   .user-box{display:flex;align-items:center;gap:8px}
   .user-name{
     font-size:13.5px;font-weight:600;color:var(--text);
@@ -74,7 +72,6 @@
   }
   .user-btn.primary:hover{transform:translateY(-1px)}
 
-  /* ---------- HERO ---------- */
   .hero{
     position:relative;padding:88px 24px 96px;text-align:center;overflow:hidden;
   }
@@ -104,7 +101,6 @@
     margin-top:34px;flex-wrap:wrap;
   }
 
-  /* ---------- BUTTONS ---------- */
   .btn{
     display:inline-flex;align-items:center;gap:8px;
     padding:13px 24px;border-radius:11px;
@@ -119,7 +115,6 @@
   .btn-ghost{background:#fff;color:var(--text);border:1px solid var(--border)}
   .btn-ghost:hover{transform:translateY(-2px);border-color:#cfd4e0}
 
-  /* ---------- SECTIONS ---------- */
   .section{max-width:1180px;margin:0 auto;padding:8px 24px 56px}
   .section-head{
     display:flex;align-items:center;justify-content:space-between;
@@ -134,7 +129,6 @@
   }
   .search:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
 
-  /* ---------- APP CARDS ---------- */
   .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
   .app-card{
     position:relative;background:#fff;border:1px solid var(--border);
@@ -158,7 +152,6 @@
     padding:4px 9px;border-radius:20px;background:#eef1f7;color:var(--muted);
   }
 
-  /* ---------- FILE / TEMPLATE CARDS ---------- */
   .recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
   .templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
   .file-card,.tpl{
@@ -207,7 +200,6 @@
   .file-link:hover{background:#eef4ff}
   .file-rename:hover{background:#fffbeb}
 
-  /* ---------- EMPTY ---------- */
   .empty{
     grid-column:1/-1;text-align:center;padding:48px 20px;
     border:2px dashed var(--border);border-radius:var(--radius);
@@ -216,7 +208,6 @@
   .empty .ico{font-size:34px;margin-bottom:10px}
   .empty .t{font-weight:600;color:var(--text);margin-bottom:4px}
 
-  /* ---------- MODALS ---------- */
   .link-modal-overlay{
     position:fixed;inset:0;background:rgba(20,30,60,.45);
     display:none;align-items:center;justify-content:center;z-index:150;padding:20px;
@@ -263,7 +254,6 @@
   .lm-btn.primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none}
   .lm-btn:hover{transform:translateY(-1px)}
 
-  /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--border);background:#fff;padding:32px 24px;margin-top:20px}
   .footer-inner{
     max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;
@@ -272,7 +262,6 @@
   .footer-inner a{color:var(--orange);text-decoration:none;font-weight:600}
   .footer-inner a:hover{text-decoration:underline}
 
-  /* ---------- TOAST ---------- */
   .toast{
     position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
     background:#1a1f36;color:#fff;padding:13px 22px;border-radius:11px;
@@ -384,7 +373,6 @@
   </div>
 </footer>
 
-<!-- Модалка ссылки -->
 <div class="link-modal-overlay" id="linkModal">
   <div class="link-modal">
     <div class="link-modal-head">
@@ -404,7 +392,6 @@
   </div>
 </div>
 
-<!-- Модалка переименования -->
 <div class="link-modal-overlay" id="renameModal">
   <div class="link-modal">
     <div class="link-modal-head">
@@ -423,7 +410,6 @@
   </div>
 </div>
 
-<!-- Модалка вставки JSON -->
 <div class="link-modal-overlay" id="pasteJsonModal">
   <div class="link-modal">
     <div class="link-modal-head">
@@ -483,6 +469,7 @@
   let currentShareFileId = null;
 
   async function loadAllFiles() {
+    if (typeof DB === 'undefined') throw new Error('db.js не загружен');
     await DB.migrateFromLocalStorage();
     const all = await DB.getAll();
     const session = getSession();
@@ -646,7 +633,7 @@
   <div class="bottom"><span class="counter" id="counter">1 / 1</span></div>
   <div class="progress" id="progress"></div>
 
-<script id="wp-data" type="application/json">${json}</script>
+<script id="wp-data" type="application/json">${json}<\/script>
 <script>
 (function(){
   var data = JSON.parse(document.getElementById('wp-data').textContent);
@@ -1138,7 +1125,6 @@
     }
     renderRecent();
 
-    // Если есть отложенный импорт из автономного HTML (если открыт в этом же origin)
     const pending = localStorage.getItem('wp_pending_import');
     if (pending) {
       localStorage.removeItem('wp_pending_import');
