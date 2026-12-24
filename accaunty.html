@@ -3,1170 +3,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WordPoint — офис в браузере</title>
+<title>WordPoint — Вход</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>
-  :root{
-    --orange:#e44d26;
-    --orange-light:#ff8a50;
-    --text:#1a1f36;
-    --muted:#6b7280;
-    --border:#e8eaf0;
-    --bg:#f7f8fc;
-    --radius:16px;
-  }
+  :root{--orange:#e44d26;--text:#1a1f36;--muted:#6b7280;--border:#e8eaf0;--bg:#f7f8fc}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
-    color:var(--text);background:var(--bg);line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-
-  .site-header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.82);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--border);
-  }
-  .header-inner{
-    max-width:1180px;margin:0 auto;padding:0 24px;height:64px;
-    display:flex;align-items:center;gap:28px;
-  }
-  .logo{
-    display:flex;align-items:center;gap:10px;
-    font-weight:700;font-size:18px;text-decoration:none;color:var(--text);
-    letter-spacing:-.3px;
-  }
-  .logo-mark{
-    width:34px;height:34px;border-radius:9px;
-    background:linear-gradient(135deg,#ff8a50,#e44d26);
-    color:#fff;display:grid;place-items:center;
-    font-weight:800;font-size:17px;
-    box-shadow:0 4px 12px rgba(228,77,38,.3);
-  }
-  .header-right{display:flex;align-items:center;gap:16px;margin-left:auto}
-  .nav-links{display:flex;gap:4px}
-  .nav-links a{
-    padding:8px 14px;border-radius:9px;text-decoration:none;
-    color:var(--muted);font-size:14px;font-weight:500;transition:.15s;
-  }
-  .nav-links a:hover{background:#f0f2f8;color:var(--text)}
-
-  .user-box{display:flex;align-items:center;gap:8px}
-  .user-name{
-    font-size:13.5px;font-weight:600;color:var(--text);
-    padding:6px 12px;background:#f7f8fc;border-radius:8px;
-    max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-    display:inline-flex;align-items:center;
-  }
-  .user-btn{
-    padding:8px 14px;border-radius:9px;border:1px solid var(--border);
-    background:#fff;color:var(--text);font-size:13px;font-weight:600;
-    cursor:pointer;font-family:inherit;text-decoration:none;
-    display:inline-flex;align-items:center;transition:.15s;
-  }
-  .user-btn:hover{background:#f0f2f8;border-color:#cfd4e0}
-  .user-btn.primary{
-    background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none;
-    box-shadow:0 4px 12px rgba(228,77,38,.3);
-  }
-  .user-btn.primary:hover{transform:translateY(-1px)}
-
-  .v-badge{display:inline-block;vertical-align:-3px;margin-left:3px;flex-shrink:0}
-
-  .hero{
-    position:relative;padding:88px 24px 96px;text-align:center;overflow:hidden;
-  }
-  .hero::before{
-    content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);
-    width:900px;height:540px;border-radius:50%;
-    background:
-      radial-gradient(circle at 30% 40%, rgba(255,138,80,.24), transparent 60%),
-      radial-gradient(circle at 70% 60%, rgba(74,144,217,.20), transparent 60%);
-    filter:blur(24px);pointer-events:none;
-  }
-  .hero h1{
-    position:relative;
-    font-size:clamp(34px,5.2vw,56px);
-    line-height:1.08;letter-spacing:-1.6px;font-weight:800;
-  }
-  .hero h1 .grad{
-    background:linear-gradient(120deg,#e44d26,#f59e0b 45%,#2b579a);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p{
-    position:relative;max-width:600px;margin:18px auto 0;
-    color:var(--muted);font-size:clamp(15px,2vw,18px);
-  }
-  .hero-actions{
-    position:relative;display:flex;gap:12px;justify-content:center;
-    margin-top:34px;flex-wrap:wrap;
-  }
-
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:13px 24px;border-radius:11px;
-    font-size:15px;font-weight:600;border:none;cursor:pointer;
-    font-family:inherit;transition:.18s;text-decoration:none;
-  }
-  .btn-primary{
-    background:linear-gradient(135deg,#ff7a45,#e44d26);
-    color:#fff;box-shadow:0 6px 20px rgba(228,77,38,.35);
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(228,77,38,.42)}
-  .btn-ghost{background:#fff;color:var(--text);border:1px solid var(--border)}
-  .btn-ghost:hover{transform:translateY(-2px);border-color:#cfd4e0}
-
-  .section{max-width:1180px;margin:0 auto;padding:8px 24px 56px}
-  .section-head{
-    display:flex;align-items:center;justify-content:space-between;
-    gap:16px;margin-bottom:20px;flex-wrap:wrap;
-  }
-  .section-head h2{font-size:20px;font-weight:700;letter-spacing:-.3px}
-  .section-head .sub{color:var(--muted);font-size:13.5px}
-  .search{
-    padding:9px 14px;border-radius:10px;border:1px solid var(--border);
-    font-size:14px;font-family:inherit;background:#fff;width:230px;
-    outline:none;transition:.15s;color:var(--text);
-  }
-  .search:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
-
-  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-  .app-card{
-    position:relative;background:#fff;border:1px solid var(--border);
-    border-radius:var(--radius);padding:24px;cursor:pointer;
-    transition:.2s;text-align:left;font-family:inherit;color:inherit;
-  }
-  .app-card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 14px 34px rgba(20,30,60,.10);
-    border-color:#dfe3ee;
-  }
-  .app-icon{
-    width:50px;height:50px;border-radius:13px;
-    display:grid;place-items:center;font-size:21px;color:#fff;
-    font-weight:800;margin-bottom:16px;
-  }
-  .app-card h3{font-size:16.5px;font-weight:700;margin-bottom:6px}
-  .app-card p{font-size:13.5px;color:var(--muted)}
-  .badge{
-    position:absolute;top:16px;right:16px;font-size:11px;font-weight:600;
-    padding:4px 9px;border-radius:20px;background:#eef1f7;color:var(--muted);
-  }
-
-  .recent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-  .templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .file-card,.tpl{
-    position:relative;background:#fff;border:1px solid var(--border);
-    border-radius:13px;overflow:hidden;cursor:pointer;transition:.18s;
-  }
-  .file-card:hover,.tpl:hover{
-    transform:translateY(-3px);
-    box-shadow:0 12px 30px rgba(20,30,60,.10);
-  }
-  .thumb{
-    aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;
-    gap:7px;padding:14px 16px;background:#fff;
-    border-bottom:1px solid var(--border);
-  }
-  .thumb .bar{height:9px;width:62%;border-radius:4px}
-  .thumb .line{height:6px;border-radius:3px;background:#e9ecf3}
-  .thumb .line.short{width:45%}
-  .file-meta{padding:12px 14px}
-  .file-meta h4{
-    font-size:13.5px;font-weight:600;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .file-meta span{font-size:12px;color:var(--muted)}
-  .file-del{
-    position:absolute;top:8px;right:8px;width:26px;height:26px;
-    border-radius:8px;border:none;background:rgba(255,255,255,.92);
-    cursor:pointer;opacity:0;transition:.15s;display:grid;place-items:center;
-    font-size:13px;color:#b91c1c;box-shadow:0 2px 6px rgba(0,0,0,.08);
-  }
-  .file-link{
-    position:absolute;top:8px;right:38px;width:26px;height:26px;
-    border-radius:8px;border:none;background:rgba(255,255,255,.92);
-    cursor:pointer;opacity:0;transition:.15s;display:grid;place-items:center;
-    font-size:13px;color:#2b579a;box-shadow:0 2px 6px rgba(0,0,0,.08);
-  }
-  .file-rename{
-    position:absolute;top:8px;right:68px;width:26px;height:26px;
-    border-radius:8px;border:none;background:rgba(255,255,255,.92);
-    cursor:pointer;opacity:0;transition:.15s;display:grid;place-items:center;
-    font-size:12px;color:#d97706;box-shadow:0 2px 6px rgba(0,0,0,.08);
-  }
-  .file-card:hover .file-del,
-  .file-card:hover .file-link,
-  .file-card:hover .file-rename{opacity:1}
-  .file-link:hover{background:#eef4ff}
-  .file-rename:hover{background:#fffbeb}
-
-  .empty{
-    grid-column:1/-1;text-align:center;padding:48px 20px;
-    border:2px dashed var(--border);border-radius:var(--radius);
-    color:var(--muted);background:#fff;
-  }
-  .empty .ico{font-size:34px;margin-bottom:10px}
-  .empty .t{font-weight:600;color:var(--text);margin-bottom:4px}
-
-  .link-modal-overlay{
-    position:fixed;inset:0;background:rgba(20,30,60,.45);
-    display:none;align-items:center;justify-content:center;z-index:150;padding:20px;
-  }
-  .link-modal-overlay.open{display:flex}
-  .link-modal{
-    background:#fff;border-radius:16px;width:100%;max-width:540px;
-    box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden;
-  }
-  .link-modal-head{
-    padding:16px 20px;border-bottom:1px solid var(--border);
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .link-modal-head h3{font-size:16px;font-weight:700}
-  .link-modal-close{
-    width:30px;height:30px;border-radius:8px;border:none;background:#f0f2f8;
-    cursor:pointer;font-size:14px;color:var(--muted);display:grid;place-items:center;
-  }
-  .link-modal-close:hover{background:#e2e5ee}
-  .link-modal-body{padding:18px 20px}
-  .link-modal-body p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45}
-  #linkInput,#renameInput{
-    width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
-    font-size:14px;font-family:inherit;color:var(--text);
-    background:#f7f8fc;outline:none;transition:.15s;
-  }
-  #linkInput{font-size:12px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
-  #renameInput{background:#fff}
-  #renameInput:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
-  #pasteJsonArea{
-    width:100%;min-height:200px;padding:12px;border-radius:10px;
-    border:1px solid var(--border);font-size:12px;font-family:ui-monospace,Menlo,monospace;
-    background:#f7f8fc;outline:none;resize:vertical;color:var(--text);
-  }
-  #pasteJsonArea:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
-  .link-modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .lm-btn{
-    flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid var(--border);
-    background:#fff;font-size:13px;font-weight:600;font-family:inherit;
-    cursor:pointer;text-decoration:none;color:var(--text);
-    text-align:center;display:inline-flex;align-items:center;justify-content:center;
-    transition:.15s;
-  }
-  .lm-btn.primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none}
-  .lm-btn:hover{transform:translateY(-1px)}
-
-  footer{border-top:1px solid var(--border);background:#fff;padding:32px 24px;margin-top:20px}
-  .footer-inner{
-    max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;
-    gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;
-  }
-  .footer-inner a{color:var(--orange);text-decoration:none;font-weight:600}
-  .footer-inner a:hover{text-decoration:underline}
-
-  .toast{
-    position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
-    background:#1a1f36;color:#fff;padding:13px 22px;border-radius:11px;
-    font-size:14px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);
-    opacity:0;transition:.3s;z-index:200;pointer-events:none;
-  }
-  .toast.show{transform:translate(-50%,0);opacity:1}
-
-  @media (max-width:720px){
-    .nav-links{display:none}
-    .user-name{max-width:110px}
-  }
-  @media (max-width:640px){
-    .hero{padding:60px 20px 70px}
-    .section{padding:8px 20px 44px}
-  }
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+       color:var(--text);min-height:100vh;display:flex;align-items:center;
+       justify-content:center;padding:20px;
+       background:
+         radial-gradient(circle at 30% 30%,rgba(255,138,80,.15),transparent 50%),
+         radial-gradient(circle at 70% 70%,rgba(74,144,217,.13),transparent 50%),
+         var(--bg)}
+  .card{background:#fff;border-radius:20px;padding:36px 32px;width:100%;max-width:420px;
+        box-shadow:0 20px 60px rgba(20,30,60,.12);border:1px solid var(--border)}
+  .logo{display:flex;align-items:center;gap:10px;justify-content:center;
+        font-weight:700;font-size:19px;margin-bottom:6px}
+  .logo-mark{width:36px;height:36px;border-radius:10px;
+             background:linear-gradient(135deg,#ff8a50,#e44d26);color:#fff;
+             display:grid;place-items:center;font-weight:800;font-size:18px}
+  .subtitle{text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px}
+  .tabs{display:flex;background:#f7f8fc;border-radius:11px;padding:4px;margin-bottom:20px}
+  .tab{flex:1;padding:9px;border:none;background:transparent;font-size:13.5px;
+       font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;
+       border-radius:8px;transition:.15s}
+  .tab.active{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+  .field input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
+               font-size:14px;font-family:inherit;background:#fff;color:var(--text);
+               outline:none;transition:.15s}
+  .field input:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
+  .btn{width:100%;padding:12px;border-radius:10px;border:none;font-size:14.5px;
+       font-weight:600;font-family:inherit;cursor:pointer;transition:.18s;margin-top:6px}
+  .btn-primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;
+               box-shadow:0 6px 20px rgba(228,77,38,.35)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(228,77,38,.42)}
+  .btn-secondary{background:#fff;border:1px solid var(--border);color:var(--text)}
+  .btn-secondary:hover{background:#f7f8fc}
+  .msg{padding:10px 14px;border-radius:9px;font-size:13px;margin-top:12px;display:none;text-align:center}
+  .msg.error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;display:block}
+  .msg.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;display:block}
+  .logged-in{text-align:center;padding:8px 0}
+  .logged-in .avatar{font-size:54px;line-height:1}
+  .logged-in .name{font-size:17px;font-weight:700;margin:10px 0 4px;
+    display:flex;align-items:center;justify-content:center;gap:4px}
+  .logged-in .meta{font-size:13px;color:var(--muted);margin-bottom:22px}
+  .link-row{text-align:center;margin-top:16px;font-size:13px}
+  .link-row a{color:var(--orange);text-decoration:none;font-weight:600}
+  .link-row a:hover{text-decoration:underline}
+  .v-badge{display:inline-block;vertical-align:-3px}
+  .hidden{display:none!important}
 </style>
 </head>
 <body>
+<div class="card">
+  <div class="logo">
+    <span class="logo-mark">W</span>
+    <span>WordPoint</span>
+  </div>
+  <div class="subtitle">Войдите или создайте аккаунт</div>
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="logo" href="#">
-      <span class="logo-mark">W</span>
-      <span>WordPoint</span>
-    </a>
-    <div class="header-right">
-      <nav class="nav-links">
-        <a href="#apps">Приложения</a>
-        <a href="#recent">Файлы</a>
-        <a href="#templates">Шаблоны</a>
-      </nav>
-      <div class="user-box" id="userBox"></div>
+  <div id="loggedInView" class="hidden">
+    <div class="logged-in">
+      <div class="avatar">👤</div>
+      <div class="name" id="liName"></div>
+      <div class="meta" id="liMeta"></div>
+      <a class="btn btn-primary" href="index.html"
+         style="display:block;text-decoration:none;text-align:center">Перейти к файлам</a>
+      <button class="btn btn-secondary" style="margin-top:10px"
+              onclick="logout()">Выйти</button>
     </div>
   </div>
-</header>
 
-<main>
-  <section class="hero">
-    <h1>Твой офис <span class="grad">прямо в браузере</span></h1>
-    <p>WordPoint — это презентации, документы и таблицы без установки.
-       Создавай, редактируй и сохраняй всё в один клик.</p>
-    <div class="hero-actions">
-      <button class="btn btn-primary" onclick="createFile('slides')">＋ Создать презентацию</button>
-      <a class="btn btn-ghost" href="#templates">Смотреть шаблоны</a>
-      <button class="btn btn-ghost" onclick="openPasteJsonModal()">📋 Вставить JSON</button>
-      <button class="btn btn-ghost" onclick="document.getElementById('importInput').click()">📂 Импорт</button>
+  <div id="authView">
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Вход</button>
+      <button class="tab" id="tabRegister" onclick="switchTab('register')">Регистрация</button>
     </div>
-  </section>
 
-  <section class="section" id="apps">
-    <div class="section-head">
-      <h2>Приложения</h2>
-      <span class="sub">Выбери, с чем работать</span>
-    </div>
-    <div class="apps">
-      <button class="app-card" onclick="createFile('slides')">
-        <div class="app-icon" style="background:linear-gradient(135deg,#ff8a50,#e44d26)">P</div>
-        <h3>Презентации</h3>
-        <p>Слайды, текст, картинки и экспорт — как в PowerPoint.</p>
-      </button>
-
-      <button class="app-card" onclick="createFile('docs')">
-        <span class="badge">Скоро</span>
-        <div class="app-icon" style="background:linear-gradient(135deg,#4a90d9,#2b579a)">W</div>
-        <h3>Документы</h3>
-        <p>Текстовый редактор с форматированием и таблицами.</p>
-      </button>
-
-      <button class="app-card" onclick="createFile('sheets')">
-        <span class="badge">Скоро</span>
-        <div class="app-icon" style="background:linear-gradient(135deg,#34d399,#059669)">X</div>
-        <h3>Таблицы</h3>
-        <p>Формулы, диаграммы и совместная работа над данными.</p>
-      </button>
-    </div>
-  </section>
-
-  <section class="section" id="recent">
-    <div class="section-head">
-      <h2>Недавние файлы</h2>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="user-btn" onclick="openPasteJsonModal()">📋 Вставить JSON</button>
-        <button class="user-btn" onclick="document.getElementById('importInput').click()">📂 Импорт</button>
-        <input id="search" class="search" type="text" placeholder="Поиск по названию…">
+    <form id="loginForm" onsubmit="event.preventDefault();handleLogin()">
+      <div class="field">
+        <label>Имя пользователя</label>
+        <input id="loginUser" placeholder="Введите имя пользователя" autocomplete="username">
       </div>
-    </div>
-    <div id="recentGrid" class="recent-grid">
-      <div class="empty">
-        <div class="ico">⏳</div>
-        <div class="t">Загрузка…</div>
+      <div class="field">
+        <label>Пароль</label>
+        <input id="loginPass" type="password" placeholder="••••••" autocomplete="current-password">
       </div>
-    </div>
-  </section>
+      <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
 
-  <section class="section" id="templates">
-    <div class="section-head">
-      <h2>Шаблоны</h2>
-      <span class="sub">Начни с готовой основы</span>
-    </div>
-    <div id="templatesGrid" class="templates"></div>
-  </section>
-</main>
+    <form id="registerForm" class="hidden" onsubmit="event.preventDefault();handleRegister()">
+      <div class="field">
+        <label>Имя пользователя</label>
+        <input id="regUser" placeholder="Минимум 3 символа" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Пароль</label>
+        <input id="regPass" type="password" placeholder="Минимум 4 символа" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label>Повторите пароль</label>
+        <input id="regPass2" type="password" placeholder="••••••" autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn btn-primary">Создать аккаунт</button>
+    </form>
 
-<footer>
-  <div class="footer-inner">
-    <span>© 2025 WordPoint — офис в браузере</span>
-    <span>
-      <a href="accaunty.html">Аккаунт</a> ·
-      <a href="verifection-accaunt.html">Подтверждённые</a> ·
-      v0.8 · IndexedDB
-    </span>
+    <div id="msg" class="msg"></div>
   </div>
-</footer>
 
-<div class="link-modal-overlay" id="linkModal">
-  <div class="link-modal">
-    <div class="link-modal-head">
-      <h3>Поделиться презентацией</h3>
-      <button class="link-modal-close" onclick="closeLinkModal()">✕</button>
-    </div>
-    <div class="link-modal-body">
-      <p id="shareHint">Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.</p>
-      <input id="linkInput" readonly onclick="this.select()">
-      <div class="link-modal-actions">
-        <button class="lm-btn primary" onclick="copyLinkValue()">Копировать ссылку</button>
-        <a class="lm-btn" id="linkOpen" target="_blank" rel="noopener">Открыть</a>
-        <button class="lm-btn" onclick="downloadCurrentShareHtml()">Скачать HTML</button>
-        <button class="lm-btn" onclick="downloadCurrentShareJson()">Скачать .json</button>
-      </div>
-    </div>
+  <div class="link-row">
+    <a href="index.html">← Продолжить без входа (гость)</a><br>
+    <a href="verifection-accaunt.html">Подтверждённые аккаунты</a>
   </div>
 </div>
-
-<div class="link-modal-overlay" id="renameModal">
-  <div class="link-modal">
-    <div class="link-modal-head">
-      <h3>Переименовать презентацию</h3>
-      <button class="link-modal-close" onclick="closeRenameModal()">✕</button>
-    </div>
-    <div class="link-modal-body">
-      <p>Введите новое название:</p>
-      <input id="renameInput" type="text" placeholder="Название презентации"
-             onkeydown="if(event.key==='Enter'){event.preventDefault();confirmRename()}else if(event.key==='Escape'){closeRenameModal()}">
-      <div class="link-modal-actions">
-        <button class="lm-btn primary" onclick="confirmRename()">Сохранить</button>
-        <button class="lm-btn" onclick="closeRenameModal()">Отмена</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="link-modal-overlay" id="pasteJsonModal">
-  <div class="link-modal">
-    <div class="link-modal-head">
-      <h3>Вставить JSON презентации</h3>
-      <button class="link-modal-close" onclick="closePasteJsonModal()">✕</button>
-    </div>
-    <div class="link-modal-body">
-      <p>Скопируйте текст JSON (например, со страницы, открытой по ссылке VK) и вставьте сюда:</p>
-      <textarea id="pasteJsonArea" placeholder='{"type":"wordpoint-presentation","slides":[...]}'></textarea>
-      <div class="link-modal-actions">
-        <button class="lm-btn primary" onclick="confirmPasteJson()">Импортировать</button>
-        <button class="lm-btn" onclick="closePasteJsonModal()">Отмена</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<input type="file" id="importInput" accept=".json,.wp.json,.html,application/json,text/html" style="display:none" onchange="importPresentationFile(event)">
-<div class="toast" id="toast"></div>
 
 <script src="db.js"></script>
 <script>
-  /* ============ ДАННЫЕ ============ */
-  const VERIFIED_IN_CODE = ['Иван Богатырев'];
-  const BADGE_SVG = `<svg class="v-badge" viewBox="0 0 24 24" width="16" height="16" aria-label="Подтверждённый аккаунт"><path fill="#1d9bf0" d="M12 1.8l2.4 2.1 3.2-.3 1 3.1 2.8 1.6-1 3.1 1 3.1-2.8 1.6-1 3.1-3.2-.3L12 22.2l-2.4-2.1-3.2.3-1-3.1L2.6 15.7l1-3.1-1-3.1 2.8-1.6 1-3.1 3.2.3L12 1.8z"/><path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.3l2.3 2.3 4.9-4.9"/></svg>`;
+const DEFAULT_ACCOUNTS = [
+  {
+    username: 'Иван Богатырев',
+    password: 'vanya160615',
+    displayName: 'Иван Богатырев',
+  },
+];
 
-  const PALETTE = [
-    ['#ff8a50', '#e44d26'],
-    ['#4a90d9', '#2b579a'],
-    ['#a78bfa', '#7c3aed'],
-    ['#34d399', '#059669'],
-    ['#fbbf24', '#d97706'],
-    ['#f472b6', '#db2777'],
-  ];
+const VERIFIED_IN_CODE = [
+  'Иван Богатырев',
+];
 
-  const TEMPLATES = [
-    { name: 'Бизнес-презентация', desc: '10 слайдов · Деловой стиль', c: ['#ff8a50', '#e44d26'] },
-    { name: 'Учебный проект',      desc: '8 слайдов · Яркий',          c: ['#4a90d9', '#2b579a'] },
-    { name: 'Питч-дек',            desc: '12 слайдов · Стартап',       c: ['#a78bfa', '#7c3aed'] },
-    { name: 'Портфолио',           desc: '6 слайдов · Минимализм',     c: ['#34d399', '#059669'] },
-  ];
+const LS_SESSION = 'wp_session';
 
-  const DEFAULT_BG = { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' };
-  const LS_SESSION = 'wp_session';
+const BADGE_SVG = `<svg class="v-badge" viewBox="0 0 24 24" width="18" height="18" aria-label="Подтверждённый аккаунт"><path fill="#1d9bf0" d="M12 1.8l2.4 2.1 3.2-.3 1 3.1 2.8 1.6-1 3.1 1 3.1-2.8 1.6-1 3.1-3.2-.3L12 22.2l-2.4-2.1-3.2.3-1-3.1L2.6 15.7l1-3.1-1-3.1 2.8-1.6 1-3.1 3.2.3L12 1.8z"/><path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.3l2.3 2.3 4.9-4.9"/></svg>`;
 
-  /* ============ СЕССИЯ ============ */
-  function getSession() {
-    try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
-    catch (e) { return null; }
-  }
+function isInCode(username) {
+  const u = String(username || '').trim().toLowerCase();
+  return VERIFIED_IN_CODE.some(n => n.trim().toLowerCase() === u);
+}
 
-  function isSessionVerified(session) {
-    if (!session) return false;
-    if (session.verified === true) return true;
-    const u = String(session.username || '').trim().toLowerCase();
-    return VERIFIED_IN_CODE.some(n => n.trim().toLowerCase() === u);
-  }
-
-  function logout() {
-    localStorage.removeItem(LS_SESSION);
-    location.reload();
-  }
-
-  /* ============ ХРАНИЛИЩЕ (IndexedDB) ============ */
-  let allFiles = [];
-  let renamingFileId = null;
-  let currentShareFileId = null;
-
-  async function loadAllFiles() {
-    if (typeof DB === 'undefined') throw new Error('db.js не загружен');
-    await DB.migrateFromLocalStorage();
-    const all = await DB.getAll();
-    const session = getSession();
-    if (session) {
-      allFiles = all.filter(f => f.owner === session.username);
-    } else {
-      allFiles = all.filter(f => !f.owner);
+async function hashPassword(password) {
+  try {
+    const data = new TextEncoder().encode(password + '::wordpoint-salt');
+    const buf = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf))
+      .map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (e) {
+    let h = 0;
+    for (let i = 0; i < password.length; i++) {
+      h = ((h << 5) - h) + password.charCodeAt(i);
+      h |= 0;
     }
-    allFiles.sort((a, b) => b.date - a.date);
+    return 'weak:' + Math.abs(h).toString(16);
   }
+}
 
-  async function persistFile(file) {
-    await DB.put(file);
-  }
+async function initAccountsDB() {
+  await DB.migrateFromLocalStorage();
 
-  async function removeFile(id) {
-    await DB.delete(id);
-  }
-
-  /* ============ УТИЛИТЫ ============ */
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, ch => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
-  }
-
-  function fmtDate(ts) {
-    const d = new Date(ts), now = new Date();
-    const diff = Math.floor((now - d) / 86400000);
-    if (diff === 0) return 'Сегодня, ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-    if (diff === 1) return 'Вчера';
-    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-  }
-
-  function toast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
-  }
-
-  function base64UrlEncode(bytes) {
-    let binary = '';
-    const chunk = 0x8000;
-    for (let i = 0; i < bytes.length; i += chunk) {
-      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  for (const d of DEFAULT_ACCOUNTS) {
+    const existing = await DB.getAccount(d.username);
+    if (!existing) {
+      await DB.putAccount({
+        username: d.username,
+        passwordHash: await hashPassword(d.password),
+        displayName: d.displayName,
+        isDefault: true,
+      });
     }
-    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
+}
 
-  async function compressString(str) {
-    const bytes = new TextEncoder().encode(str);
-    if (typeof CompressionStream !== 'undefined') {
-      try {
-        const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
-        const buf = await new Response(stream).arrayBuffer();
-        return 'gz.' + base64UrlEncode(new Uint8Array(buf));
-      } catch (e) {}
-    }
-    return 'b64.' + base64UrlEncode(bytes);
-  }
+function getSession() {
+  try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
+  catch (e) { return null; }
+}
+function setSession(session) {
+  localStorage.setItem(LS_SESSION, JSON.stringify(session));
+}
+function logout() {
+  localStorage.removeItem(LS_SESSION);
+  location.reload();
+}
 
-  function recompressDataUrl(dataUrl, maxWidth, quality) {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        if (w > maxWidth) { h = h * maxWidth / w; w = maxWidth; }
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        resolve(c.toDataURL('image/jpeg', quality));
-      };
-      img.onerror = reject;
-      img.src = dataUrl;
-    });
-  }
+function switchTab(name) {
+  const isLogin = name === 'login';
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+  document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+  showMsg('');
+}
 
-  async function prepareSlidesForShare(slides) {
-    const clone = JSON.parse(JSON.stringify(slides || []));
-    for (const s of clone) {
-      if (s.background && s.background.type === 'image' &&
-          s.background.value && s.background.value.startsWith('data:image/') &&
-          !s.background.value.startsWith('data:image/svg+xml')) {
-        try { s.background.value = await recompressDataUrl(s.background.value, 800, 0.72); } catch (e) {}
-      }
-      if (Array.isArray(s.elements)) {
-        for (const el of s.elements) {
-          if (el.type === 'image' && el.src &&
-              el.src.startsWith('data:image/') &&
-              !el.src.startsWith('data:image/svg+xml')) {
-            try { el.src = await recompressDataUrl(el.src, 700, 0.72); } catch (e) {}
-          }
-        }
-      }
-    }
-    return clone;
-  }
+function showMsg(text, type) {
+  const el = document.getElementById('msg');
+  if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+  el.textContent = text;
+  el.className = 'msg ' + (type === 'ok' ? 'ok' : 'error');
+}
 
-  async function buildShareUrl(file) {
-    const slides = await prepareSlidesForShare(file.slides || []);
-    const payload = {
-      title: file.title || 'Презентация',
-      color: file.color ?? 0,
-      slides,
-      sharedAt: Date.now(),
-      author: file.owner || ''
-    };
-    const compressed = await compressString(JSON.stringify(payload));
-    const url = new URL('editor.html', location.href);
-    url.hash = 'p=' + compressed;
-    return url.href;
-  }
+function computeVerified(account) {
+  if (!account) return false;
+  return account.verified === true || isInCode(account.username);
+}
 
-  function buildStandaloneHtml(payload) {
-    const json = JSON.stringify(payload).replace(/</g, '\\u003c');
-    const safeTitle = escapeHtml(payload.title || 'Презентация');
-    return `<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${safeTitle} — WordPoint</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#05070d;color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
-  .top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
-  .title{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
-  .top-btns{display:flex;gap:8px;flex-wrap:wrap}
-  .tbtn{padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
-  .tbtn:hover{background:rgba(255,255,255,.18)}
-  .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
-  .slide{width:1280px;height:720px;position:relative;flex-shrink:0;transform-origin:center center;overflow:hidden;background:#fff;box-shadow:0 20px 80px rgba(0,0,0,.65);border-radius:4px}
-  .el{position:absolute;border-radius:4px}
-  .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:26px;display:grid;place-items:center;z-index:10}
-  .nav:hover{background:rgba(255,255,255,.18)}
-  .nav:disabled{opacity:.25;cursor:default}
-  .nav.prev{left:16px}.nav.next{right:16px}
-  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:14px 20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-  .counter{padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.45);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
-  .progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff7a45,#e44d26);transition:width .25s ease;z-index:11}
-</style>
-</head>
-<body>
-  <div class="top">
-    <div class="title" id="title"></div>
-    <div class="top-btns">
-      <button class="tbtn" id="fsBtn">⛶ На весь экран</button>
-      <button class="tbtn" id="copyJson">📋 Скопировать JSON</button>
-      <button class="tbtn" id="downloadJson">⬇ Скачать .json</button>
-    </div>
-  </div>
-  <div class="stage" id="stage">
-    <button class="nav prev" id="prev">‹</button>
-    <div class="slide" id="slide"></div>
-    <button class="nav next" id="next">›</button>
-  </div>
-  <div class="bottom"><span class="counter" id="counter">1 / 1</span></div>
-  <div class="progress" id="progress"></div>
+async function handleLogin() {
+  const username = document.getElementById('loginUser').value.trim();
+  const password = document.getElementById('loginPass').value;
+  if (!username || !password) { showMsg('Заполните все поля'); return; }
 
-<script id="wp-data" type="application/json">${json}<\/script>
-<script>
-(function(){
-  var data = JSON.parse(document.getElementById('wp-data').textContent);
-  var slides = data.slides || [];
-  var idx = 0;
-  var stage = document.getElementById('stage');
-  var slideEl = document.getElementById('slide');
-  var counter = document.getElementById('counter');
-  var progress = document.getElementById('progress');
-  document.getElementById('title').textContent = data.title || 'Презентация';
-  document.title = (data.title || 'Презентация') + ' — WordPoint';
+  showMsg('');
+  const accounts = await DB.getAllAccounts();
+  const found = accounts.find(a => a.username.toLowerCase() === username.toLowerCase());
+  if (!found) { showMsg('Пользователь не найден'); return; }
 
-  function bgCSS(bg){
-    if(!bg) return '#fff';
-    if(bg.type === 'color') return bg.value;
-    if(bg.type === 'gradient') return bg.value;
-    if(bg.type === 'image') return 'url("' + bg.value + '") center/cover no-repeat';
-    return '#fff';
-  }
-  function renderEl(el){
-    var div = document.createElement('div');
-    div.className = 'el';
-    div.style.left = el.x + 'px';
-    div.style.top = el.y + 'px';
-    div.style.width = el.w + 'px';
-    div.style.height = el.h + 'px';
-    if(el.type === 'text'){
-      div.style.display = 'flex';
-      div.style.alignItems = 'center';
-      div.style.padding = '6px 10px';
-      div.style.lineHeight = '1.25';
-      div.style.wordBreak = 'break-word';
-      div.style.whiteSpace = 'pre-wrap';
-      div.style.fontSize = (el.fontSize || 32) + 'px';
-      div.style.color = el.color || '#1a1f36';
-      div.style.fontWeight = el.bold ? '700' : '400';
-      div.style.fontStyle = el.italic ? 'italic' : 'normal';
-      div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
-      var inner = document.createElement('div');
-      inner.style.width = '100%';
-      inner.style.textAlign = el.align || 'left';
-      inner.style.whiteSpace = 'pre-wrap';
-      inner.textContent = el.text || 'Текст';
-      div.appendChild(inner);
-    } else if(el.type === 'image'){
-      var img = document.createElement('img');
-      img.src = el.src;
-      img.draggable = false;
-      img.style.width = '100%';
-      img.style.height = '100%';
-      img.style.objectFit = 'cover';
-      img.style.display = 'block';
-      div.appendChild(img);
-    }
-    return div;
-  }
-  function render(){
-    if(!slides.length) return;
-    var s = slides[idx];
-    slideEl.style.background = bgCSS(s.background);
-    slideEl.innerHTML = '';
-    (s.elements || []).forEach(function(el){ slideEl.appendChild(renderEl(el)); });
-    counter.textContent = (idx + 1) + ' / ' + slides.length;
-    progress.style.width = ((idx + 1) / slides.length * 100) + '%';
-    document.getElementById('prev').disabled = idx <= 0;
-    document.getElementById('next').disabled = idx >= slides.length - 1;
-    fit();
-  }
-  function fit(){
-    var r = stage.getBoundingClientRect();
-    var availW = Math.max(200, r.width - 140);
-    var availH = Math.max(120, r.height - 80);
-    var sc = Math.min(availW / 1280, availH / 720);
-    slideEl.style.transform = 'scale(' + sc + ')';
-  }
-  window.addEventListener('resize', fit);
-  document.getElementById('prev').onclick = function(){ if(idx > 0){ idx--; render(); } };
-  document.getElementById('next').onclick = function(){ if(idx < slides.length - 1){ idx++; render(); } };
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter'){ e.preventDefault(); if(idx < slides.length - 1){ idx++; render(); } }
-    else if(e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace'){ e.preventDefault(); if(idx > 0){ idx--; render(); } }
-    else if(e.key === 'Home'){ idx = 0; render(); }
-    else if(e.key === 'End'){ idx = slides.length - 1; render(); }
+  const hash = await hashPassword(password);
+  if (found.passwordHash !== hash) { showMsg('Неверный пароль'); return; }
+
+  setSession({
+    username: found.username,
+    displayName: found.displayName || found.username,
+    loginTime: Date.now(),
+    verified: computeVerified(found),
   });
-  var touchX = null;
-  stage.addEventListener('touchstart', function(e){ if(e.touches.length === 1) touchX = e.touches[0].clientX; }, {passive:true});
-  stage.addEventListener('touchend', function(e){
-    if(touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if(Math.abs(dx) > 50){ if(dx < 0 && idx < slides.length - 1){ idx++; render(); } else if(dx > 0 && idx > 0){ idx--; render(); } }
-  }, {passive:true});
-  stage.addEventListener('click', function(e){
-    if(e.target.closest('button')) return;
-    var r = stage.getBoundingClientRect();
-    if(e.clientX < r.left + r.width / 2){ if(idx > 0){ idx--; render(); } }
-    else { if(idx < slides.length - 1){ idx++; render(); } }
+  showMsg('Вход выполнен, перенаправление…', 'ok');
+  setTimeout(() => location.href = 'index.html', 500);
+}
+
+async function handleRegister() {
+  const username = document.getElementById('regUser').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const pass2 = document.getElementById('regPass2').value;
+
+  if (username.length < 3) { showMsg('Имя пользователя — минимум 3 символа'); return; }
+  if (pass.length < 4) { showMsg('Пароль — минимум 4 символа'); return; }
+  if (pass !== pass2) { showMsg('Пароли не совпадают'); return; }
+
+  const accounts = await DB.getAllAccounts();
+  if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
+    showMsg('Это имя уже занято'); return;
+  }
+
+  const passwordHash = await hashPassword(pass);
+  const newAcc = { username, passwordHash, displayName: username };
+  await DB.putAccount(newAcc);
+
+  setSession({
+    username,
+    displayName: username,
+    loginTime: Date.now(),
+    verified: computeVerified(newAcc),
   });
-  document.getElementById('fsBtn').onclick = function(){
-    if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
-    else { if(document.exitFullscreen) document.exitFullscreen(); }
-  };
-  document.getElementById('downloadJson').onclick = function(){
-    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = (data.title || 'presentation').replace(/[\\\\/:*?"<>|]/g, '_') + '.wp.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  };
-  document.getElementById('copyJson').onclick = function(){
-    var txt = JSON.stringify(data, null, 2);
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ alert('JSON скопирован. Вставьте его в WordPoint: Вставить JSON'); });
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      alert('JSON скопирован');
-    }
-  };
+  showMsg('Аккаунт создан, перенаправление…', 'ok');
+  setTimeout(() => location.href = 'index.html', 600);
+}
+
+function render() {
+  const session = getSession();
+  if (session) {
+    document.getElementById('loggedInView').classList.remove('hidden');
+    document.getElementById('authView').classList.add('hidden');
+    const verified = session.verified === true || isInCode(session.username);
+    document.getElementById('liName').innerHTML =
+      `${escapeHtml(session.displayName)} ${verified ? BADGE_SVG : ''}`;
+    const dt = new Date(session.loginTime).toLocaleString('ru-RU');
+    document.getElementById('liMeta').textContent = 'Вы вошли ' + dt;
+  } else {
+    document.getElementById('loggedInView').classList.add('hidden');
+    document.getElementById('authView').classList.remove('hidden');
+  }
+}
+
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await initAccountsDB();
+  } catch (e) {
+    console.error('Ошибка инициализации IndexedDB:', e);
+  }
   render();
-})();
-<\/script>
-</body>
-</html>`;
-  }
-
-  function downloadHtmlFile(payload, filename) {
-    const html = buildStandaloneHtml(payload);
-    const blob = new Blob([html], { type: 'text/html' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = (filename || 'presentation').replace(/[\\/:*?"<>|]/g, '_') + '.html';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  /* ============ USER BOX ============ */
-  function renderUserBox() {
-    const box = document.getElementById('userBox');
-    const session = getSession();
-    if (session) {
-      const verified = isSessionVerified(session);
-      box.innerHTML = `
-        <span class="user-name" title="${escapeHtml(session.displayName)}">
-          👤 ${escapeHtml(session.displayName)}${verified ? BADGE_SVG : ''}
-        </span>
-        <button class="user-btn" onclick="logout()">Выйти</button>
-      `;
-    } else {
-      box.innerHTML = `<a class="user-btn primary" href="accaunty.html">Войти</a>`;
-    }
-  }
-
-  /* ============ РЕНДЕР ============ */
-  function thumbHTML(c1, c2) {
-    return `<div class="thumb">
-      <div class="bar" style="background:linear-gradient(90deg,${c1},${c2})"></div>
-      <div class="line"></div>
-      <div class="line short"></div>
-    </div>`;
-  }
-
-  function fileCard(f) {
-    const [c1, c2] = PALETTE[(f.color || 0) % PALETTE.length];
-    return `<div class="file-card" onclick="openFile('${f.id}')">
-      <button class="file-rename" title="Переименовать"
-        onclick="event.stopPropagation();openRenameModal('${f.id}')">✏️</button>
-      <button class="file-link" title="Поделиться"
-        onclick="event.stopPropagation();openShareModal('${f.id}')">🔗</button>
-      <button class="file-del" title="Удалить"
-        onclick="event.stopPropagation();deleteFile('${f.id}')">✕</button>
-      ${thumbHTML(c1, c2)}
-      <div class="file-meta">
-        <h4 ondblclick="event.stopPropagation();openRenameModal('${f.id}')"
-            title="Двойной клик — переименовать">${escapeHtml(f.title)}</h4>
-        <span>${fmtDate(f.date)}</span>
-      </div>
-    </div>`;
-  }
-
-  function renderRecent(filter = '') {
-    const grid = document.getElementById('recentGrid');
-    const q = filter.trim().toLowerCase();
-    const files = allFiles.filter(f => f.title.toLowerCase().includes(q));
-    const session = getSession();
-
-    if (files.length === 0) {
-      grid.innerHTML = `<div class="empty">
-        <div class="ico">📁</div>
-        <div class="t">${q ? 'Ничего не найдено' : 'Пока пусто'}</div>
-        <div>${q
-          ? 'Попробуй другой запрос.'
-          : (session
-              ? 'Создай первую презентацию или вставь JSON.'
-              : 'Создай презентацию как гость, войди или вставь JSON.')}
-        </div>
-      </div>`;
-      return;
-    }
-    grid.innerHTML = files.map(fileCard).join('');
-  }
-
-  function renderTemplates() {
-    const grid = document.getElementById('templatesGrid');
-    grid.innerHTML = TEMPLATES.map(t => `
-      <div class="tpl" onclick="createFile('slides', '${escapeHtml(t.name)}')">
-        ${thumbHTML(t.c[0], t.c[1])}
-        <div class="file-meta">
-          <h4>${escapeHtml(t.name)}</h4>
-          <span>${escapeHtml(t.desc)}</span>
-        </div>
-      </div>`).join('');
-  }
-
-  /* ============ ДЕЙСТВИЯ ============ */
-  async function createFile(type, title) {
-    if (type !== 'slides') {
-      toast('Это приложение ещё в разработке 🚧');
-      return;
-    }
-    const session = getSession();
-    const file = {
-      id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      type,
-      title: title || 'Новая презентация',
-      date: Date.now(),
-      color: Math.floor(Math.random() * PALETTE.length),
-      slides: [{ background: { ...DEFAULT_BG }, elements: [] }],
-    };
-    if (session) file.owner = session.username;
-
-    allFiles.unshift(file);
-    try {
-      await persistFile(file);
-      renderRecent(document.getElementById('search').value);
-      toast(`Создано: «${file.title}»`);
-    } catch (e) {
-      console.error(e);
-      toast('Ошибка сохранения');
-    }
-  }
-
-  function openFile(id) {
-    location.href = 'editor.html?id=' + encodeURIComponent(id);
-  }
-
-  async function deleteFile(id) {
-    if (!confirm('Удалить файл?')) return;
-    allFiles = allFiles.filter(f => f.id !== id);
-    try {
-      await removeFile(id);
-      renderRecent(document.getElementById('search').value);
-      toast('Файл удалён');
-    } catch (e) {
-      console.error(e);
-      toast('Не удалось удалить');
-    }
-  }
-
-  /* ============ ПЕРЕИМЕНОВАНИЕ ============ */
-  function openRenameModal(id) {
-    const file = allFiles.find(f => f.id === id);
-    if (!file) return;
-    renamingFileId = id;
-    const input = document.getElementById('renameInput');
-    input.value = file.title;
-    document.getElementById('renameModal').classList.add('open');
-    setTimeout(() => { input.focus(); input.select(); }, 20);
-  }
-
-  function closeRenameModal() {
-    renamingFileId = null;
-    document.getElementById('renameModal').classList.remove('open');
-  }
-
-  async function confirmRename() {
-    if (!renamingFileId) return;
-    const input = document.getElementById('renameInput');
-    const newTitle = input.value.trim();
-    if (!newTitle) {
-      toast('Название не может быть пустым');
-      input.focus();
-      return;
-    }
-    const file = allFiles.find(f => f.id === renamingFileId);
-    if (!file) { closeRenameModal(); return; }
-
-    file.title = newTitle;
-    file.date = Date.now();
-    allFiles.sort((a, b) => b.date - a.date);
-
-    try {
-      await persistFile(file);
-      renderRecent(document.getElementById('search').value);
-      closeRenameModal();
-      toast('Презентация переименована');
-    } catch (e) {
-      console.error(e);
-      toast('Ошибка сохранения');
-    }
-  }
-
-  /* ============ ССЫЛКИ / ЭКСПОРТ ============ */
-  async function openShareModal(id) {
-    const file = allFiles.find(f => f.id === id);
-    if (!file) return;
-    currentShareFileId = id;
-
-    const input = document.getElementById('linkInput');
-    const hint = document.getElementById('shareHint');
-    input.value = 'Генерация ссылки…';
-    hint.style.color = '';
-    hint.textContent = 'Подготовка данных презентации…';
-    document.getElementById('linkModal').classList.add('open');
-
-    try {
-      const href = await buildShareUrl(file);
-      input.value = href;
-      document.getElementById('linkOpen').href = href;
-
-      if (href.length > 60000) {
-        hint.style.color = '#b45309';
-        hint.textContent = `Ссылка содержит данные (${href.length.toLocaleString('ru-RU')} символов). Мессенджеры могут её обрезать — лучше нажмите «Скачать HTML».`;
-      } else {
-        hint.style.color = '';
-        hint.textContent = 'Данные презентации встроены в ссылку. Для другого устройства надёжнее «Скачать HTML» — такой файл откроется сразу как презентация.';
-      }
-
-      input.focus();
-      input.select();
-    } catch (e) {
-      console.error(e);
-      input.value = '';
-      hint.style.color = '#b91c1c';
-      hint.textContent = 'Не удалось сформировать ссылку.';
-    }
-  }
-
-  function closeLinkModal() {
-    currentShareFileId = null;
-    document.getElementById('linkModal').classList.remove('open');
-  }
-
-  async function copyLinkValue() {
-    const input = document.getElementById('linkInput');
-    if (!input.value || input.value === 'Генерация ссылки…') return;
-    try {
-      await navigator.clipboard.writeText(input.value);
-      toast('Ссылка скопирована');
-    } catch (e) {
-      input.select();
-      document.execCommand('copy');
-      toast('Ссылка скопирована');
-    }
-  }
-
-  function downloadCurrentShareJson() {
-    if (!currentShareFileId) return;
-    const file = allFiles.find(f => f.id === currentShareFileId);
-    if (!file) return;
-    const payload = {
-      type: 'wordpoint-presentation',
-      version: 1,
-      title: file.title || 'Презентация',
-      color: file.color ?? 0,
-      slides: file.slides || [],
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = (file.title || 'presentation').replace(/[\\/:*?"<>|]/g, '_') + '.wp.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function downloadCurrentShareHtml() {
-    if (!currentShareFileId) return;
-    const file = allFiles.find(f => f.id === currentShareFileId);
-    if (!file) return;
-    downloadHtmlFile({
-      title: file.title || 'Презентация',
-      color: file.color ?? 0,
-      slides: file.slides || [],
-    }, file.title || 'presentation');
-  }
-
-  /* ============ ИМПОРТ JSON / HTML ============ */
-  function openPasteJsonModal() {
-    const area = document.getElementById('pasteJsonArea');
-    area.value = '';
-    document.getElementById('pasteJsonModal').classList.add('open');
-    setTimeout(() => area.focus(), 30);
-  }
-
-  function closePasteJsonModal() {
-    document.getElementById('pasteJsonModal').classList.remove('open');
-  }
-
-  async function confirmPasteJson() {
-    const raw = document.getElementById('pasteJsonArea').value;
-    const ok = await importFromJsonString(raw);
-    if (ok) closePasteJsonModal();
-  }
-
-  async function importFromJsonString(raw) {
-    let data = null;
-    const text = String(raw || '').trim();
-    if (!text) { toast('Вставьте JSON'); return false; }
-
-    if (text.startsWith('{') || text.startsWith('[')) {
-      try { data = JSON.parse(text); } catch (e) {}
-    }
-    if (!data && text.includes('<script')) {
-      const m = text.match(/<script[^>]*id=["']wp-data["'][^>]*>([\s\S]*?)<\/script>/i);
-      if (m) {
-        try { data = JSON.parse(m[1]); } catch (e) {}
-      }
-    }
-    if (!data && text.includes('"slides"')) {
-      const start = text.indexOf('{');
-      const end = text.lastIndexOf('}');
-      if (start >= 0 && end > start) {
-        try { data = JSON.parse(text.slice(start, end + 1)); } catch (e) {}
-      }
-    }
-
-    if (!data || !Array.isArray(data.slides)) {
-      toast('Неверный формат JSON');
-      return false;
-    }
-
-    const session = getSession();
-    const newFile = {
-      id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-      type: 'slides',
-      title: data.title || 'Импортированная презентация',
-      date: Date.now(),
-      color: data.color ?? Math.floor(Math.random() * PALETTE.length),
-      slides: data.slides,
-    };
-    if (session) newFile.owner = session.username;
-
-    try {
-      await persistFile(newFile);
-      allFiles.unshift(newFile);
-      allFiles.sort((a, b) => b.date - a.date);
-      renderRecent(document.getElementById('search').value);
-      toast(`Импортировано: «${newFile.title}»`);
-      return true;
-    } catch (e) {
-      console.error(e);
-      toast('Ошибка сохранения');
-      return false;
-    }
-  }
-
-  async function importPresentationFile(e) {
-    const file = e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    try {
-      const text = await file.text();
-      await importFromJsonString(text);
-    } catch (err) {
-      console.error(err);
-      toast('Не удалось импортировать файл');
-    }
-  }
-
-  /* ============ СТАРТ ============ */
-  document.addEventListener('DOMContentLoaded', async () => {
-    renderUserBox();
-    renderTemplates();
-
-    try {
-      await loadAllFiles();
-    } catch (e) {
-      console.error('IndexedDB недоступен:', e);
-      toast('Хранилище недоступно');
-    }
-    renderRecent();
-
-    const pending = localStorage.getItem('wp_pending_import');
-    if (pending) {
-      localStorage.removeItem('wp_pending_import');
-      await importFromJsonString(pending);
-    }
-
-    const search = document.getElementById('search');
-    search.addEventListener('input', e => renderRecent(e.target.value));
-
-    const linkModal = document.getElementById('linkModal');
-    linkModal.addEventListener('click', e => {
-      if (e.target.id === 'linkModal') closeLinkModal();
-    });
-
-    const renameModal = document.getElementById('renameModal');
-    renameModal.addEventListener('click', e => {
-      if (e.target.id === 'renameModal') closeRenameModal();
-    });
-
-    const pasteModal = document.getElementById('pasteJsonModal');
-    pasteModal.addEventListener('click', e => {
-      if (e.target.id === 'pasteJsonModal') closePasteJsonModal();
-    });
-  });
+});
 </script>
 </body>
 </html>
