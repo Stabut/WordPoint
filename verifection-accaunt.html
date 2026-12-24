@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPoint — Подтверждённые аккаунты</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--orange:#e44d26;--text:#1a1f36;--muted:#6b7280;--border:#e8eaf0;--bg:#f7f8fc;--blue:#1d9bf0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+       color:var(--text);background:var(--bg);min-height:100vh;line-height:1.5}
+
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  .header-inner{max-width:1000px;margin:0 auto;padding:0 24px;height:64px;
+    display:flex;align-items:center;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;
+        text-decoration:none;color:var(--text)}
+  .logo-mark{width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,#ff8a50,#e44d26);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:17px;
+    box-shadow:0 4px 12px rgba(228,77,38,.3)}
+  .header-nav{margin-left:auto;display:flex;gap:8px}
+  .header-nav a{padding:8px 14px;border-radius:9px;text-decoration:none;
+    color:var(--muted);font-size:13.5px;font-weight:600;transition:.15s}
+  .header-nav a:hover{background:#f0f2f8;color:var(--text)}
+
+  .page{max-width:1000px;margin:0 auto;padding:34px 24px 60px}
+  .page-title{font-size:26px;font-weight:800;letter-spacing:-.6px;margin-bottom:6px}
+  .page-sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+
+  .v-badge{display:inline-block;vertical-align:-3px;margin-left:4px;flex-shrink:0}
+
+  .stats-row{display:flex;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+  .stat-pill{background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:10px 16px;font-size:13px;font-weight:600;color:var(--text);
+    display:inline-flex;align-items:center;gap:8px}
+  .stat-pill b{color:var(--blue)}
+
+  .verified-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+    gap:14px;margin-bottom:34px}
+  .verified-card{background:#fff;border:1px solid var(--border);border-radius:15px;
+    padding:16px;display:flex;align-items:flex-start;gap:12px;
+    box-shadow:0 4px 18px rgba(20,30,60,.04)}
+  .avatar{width:44px;height:44px;border-radius:12px;flex-shrink:0;
+    background:linear-gradient(135deg,#4facfe,#1d9bf0);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:18px}
+  .vc-body{flex:1;min-width:0}
+  .vc-name{font-size:15px;font-weight:700;display:flex;align-items:center;gap:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vc-sub{font-size:12.5px;color:var(--muted);margin-top:3px;word-break:break-word}
+  .vc-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .mini-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--border);
+    background:#fff;font-size:12px;font-weight:600;font-family:inherit;
+    cursor:pointer;color:var(--text);transition:.15s}
+  .mini-btn:hover{background:#f0f2f8;border-color:#cfd4e0}
+  .mini-btn.blue{color:#0369a1;border-color:#bae6fd;background:#f0f9ff}
+  .mini-btn.blue:hover{background:#e0f2fe}
+  .mini-btn.red{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+  .mini-btn.red:hover{background:#fee2e2}
+
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;
+    padding:20px;margin-bottom:20px;box-shadow:0 6px 24px rgba(20,30,60,.05)}
+  .card h2{font-size:16.5px;font-weight:700;margin-bottom:6px}
+  .card .hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .input,textarea.input{width:100%;max-width:420px;padding:11px 14px;border-radius:10px;
+    border:1px solid var(--border);font-size:14px;font-family:inherit;
+    background:#fff;color:var(--text);outline:none;transition:.15s}
+  .input:focus,textarea.input:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
+  textarea.input{max-width:none;min-height:130px;font-family:ui-monospace,Menlo,monospace;
+    font-size:12.5px;background:#f7f8fc;resize:vertical}
+  .btn{padding:11px 18px;border-radius:10px;border:none;font-size:13.5px;
+    font-weight:600;font-family:inherit;cursor:pointer;transition:.15s}
+  .btn-primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;
+    box-shadow:0 5px 16px rgba(228,77,38,.3)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-secondary{background:#fff;border:1px solid var(--border);color:var(--text)}
+  .btn-secondary:hover{background:#f0f2f8}
+  .btn-blue{background:#1d9bf0;color:#fff}
+  .btn-blue:hover{background:#0d8de0}
+
+  .admin-locked{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .admin-panel{display:none}
+  .admin-panel.open{display:block}
+  .admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:16px;flex-wrap:wrap}
+  .admin-tag{background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:20px;
+    font-size:12px;font-weight:700}
+  .admin-block{border-top:1px solid var(--border);padding-top:16px;margin-top:16px}
+  .admin-block h3{font-size:14.5px;font-weight:700;margin-bottom:8px}
+  .admin-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border:1px solid var(--border);border-radius:11px;background:#fff;flex-wrap:wrap}
+  .admin-item-left{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;
+    min-width:0;word-break:break-word}
+  .status-tag{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600}
+  .status-tag.verified{background:#e0f2fe;color:#0369a1}
+  .status-tag.code{background:#fef3c7;color:#92400e}
+  .status-tag.pending{background:#f3f4f6;color:#6b7280}
+
+  .code-out{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
+    background:#f7f8fc;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;
+    color:var(--text);word-break:break-all;margin-top:8px}
+
+  .empty{border:2px dashed var(--border);border-radius:14px;padding:34px 20px;
+    text-align:center;color:var(--muted);background:#fff}
+  .empty .ico{font-size:30px;margin-bottom:8px}
+  .empty .t{font-weight:600;color:var(--text)}
+
+  .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);
+    background:#1a1f36;color:#fff;padding:12px 20px;border-radius:11px;
+    font-size:13.5px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);
+    opacity:0;transition:.3s;z-index:200;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+
+  @media (max-width:640px){
+    .page{padding:24px 16px 50px}
+    .header-inner{padding:0 16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">W</span>
+      <span>WordPoint</span>
+    </a>
+    <nav class="header-nav">
+      <a href="index.html">← В хаб</a>
+      <a href="accaunty.html">Аккаунт</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <h1 class="page-title">Подтверждённые аккаунты</h1>
+  <p class="page-sub">
+    Аккаунты с синей галочкой. Базовый список задаётся в коде этого файла
+    (<code>VERIFIED_IN_CODE</code>), а также пополняется через панель администратора.
+  </p>
+
+  <div class="stats-row">
+    <div class="stat-pill">Подтверждено: <b id="verifiedCount">0</b></div>
+    <div class="stat-pill">В коде: <b id="codeCount">0</b></div>
+    <div class="stat-pill">В базе: <b id="dbCount">0</b></div>
+  </div>
+
+  <div id="verifiedGrid" class="verified-grid"></div>
+
+  <!-- Панель администратора -->
+  <div class="card">
+    <h2>Панель администратора</h2>
+    <p class="hint">
+      Введите код администратора, чтобы подтверждать аккаунты, получать код
+      подтверждения и копировать готовый список для вставки в файл.
+    </p>
+
+    <div id="adminLock" class="admin-locked">
+      <input id="adminCodeInput" class="input" type="password"
+             placeholder="Код администратора"
+             onkeydown="if(event.key==='Enter'){event.preventDefault();openAdminPanel()}">
+      <button class="btn btn-primary" onclick="openAdminPanel()">Войти</button>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+      <div class="admin-head">
+        <span class="admin-tag">Администратор</span>
+        <button class="btn btn-secondary" onclick="adminLogout()">Выйти из панели</button>
+      </div>
+
+      <div class="admin-block">
+        <h3>Подтвердить аккаунт и взять код</h3>
+        <div class="row">
+          <input id="adminUsernameInput" class="input" type="text"
+                 placeholder="Имя пользователя (например, Иван Богатырев)">
+          <button class="btn btn-blue" onclick="adminVerifyUser()">Подтвердить и получить код</button>
+        </div>
+        <input id="generatedCodeOut" class="code-out" readonly
+               placeholder="Здесь появится код подтверждения WP-VERIFY-...">
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-secondary" onclick="copyGeneratedCode()">Копировать код</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <h3>Код для вставки в файл (VERIFIED_IN_CODE)</h3>
+        <p class="hint" style="margin-bottom:8px">
+          Скопируйте этот фрагмент и вставьте в <code>verifection-accaunt.html</code>,
+          заменив существующий массив <code>VERIFIED_IN_CODE</code>.
+        </p>
+        <textarea id="codeSnippetArea" class="input" readonly></textarea>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-secondary" onclick="copyCodeSnippet()">Копировать фрагмент</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <h3>Применить код подтверждения</h3>
+        <div class="row">
+          <input id="applyCodeInput" class="input" type="text"
+                 placeholder="WP-VERIFY-...">
+          <button class="btn btn-primary" onclick="applyVerifyCode()">Применить код</button>
+        </div>
+      </div>
+
+      <div class="admin-block">
+        <h3>Все аккаунты</h3>
+        <div id="allAccountsList" class="admin-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="db.js"></script>
+<script>
+/* ============================================================
+   СПИСОК ПОДТВЕРЖДЁННЫХ АККАУНТОВ В КОДЕ
+   Добавляйте сюда имена пользователей в кавычках.
+   Эти аккаунты всегда показываются с синей галочкой.
+   ============================================================ */
+const VERIFIED_IN_CODE = [
+  'Иван Богатырев',
+];
+
+/* Код администратора для доступа к панели */
+const ADMIN_CODE = 'admin160615';
+
+const LS_SESSION = 'wp_session';
+
+const BADGE_SVG = `<svg class="v-badge" viewBox="0 0 24 24" width="16" height="16" aria-label="Подтверждённый аккаунт"><path fill="#1d9bf0" d="M12 1.8l2.4 2.1 3.2-.3 1 3.1 2.8 1.6-1 3.1 1 3.1-2.8 1.6-1 3.1-3.2-.3L12 22.2l-2.4-2.1-3.2.3-1-3.1L2.6 15.7l1-3.1-1-3.1 2.8-1.6 1-3.1 3.2.3L12 1.8z"/><path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.3l2.3 2.3 4.9-4.9"/></svg>`;
+
+let dbAccounts = [];
+let verifiedItems = [];
+
+/* ---------- УТИЛИТЫ ---------- */
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function getSession() {
+  try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
+  catch (e) { return null; }
+}
+
+function saveSession(session) {
+  localStorage.setItem(LS_SESSION, JSON.stringify(session));
+}
+
+function isInCode(username) {
+  const u = String(username || '').trim().toLowerCase();
+  return VERIFIED_IN_CODE.some(n => n.trim().toLowerCase() === u);
+}
+
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+function utf8ToB64(str) {
+  return btoa(unescape(encodeURIComponent(str)))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64ToUtf8(str) {
+  str = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (str.length % 4) str += '=';
+  return decodeURIComponent(escape(atob(str)));
+}
+
+function makeVerifyCode(username) {
+  const clean = String(username || '').trim();
+  return 'WP-VERIFY-' + utf8ToB64(clean) + '-' + simpleHash(clean + '::wordpoint-verify');
+}
+
+function parseVerifyCode(code) {
+  const raw = String(code || '').trim();
+  if (!raw.startsWith('WP-VERIFY-')) return null;
+  const rest = raw.slice('WP-VERIFY-'.length);
+  const lastDash = rest.lastIndexOf('-');
+  if (lastDash <= 0) return null;
+  const b64Part = rest.slice(0, lastDash);
+  const hashPart = rest.slice(lastDash + 1);
+  try {
+    const username = b64ToUtf8(b64Part);
+    if (simpleHash(username + '::wordpoint-verify') !== hashPart) return null;
+    return username;
+  } catch (e) {
+    return null;
+  }
+}
+
+/* ---------- ЗАГРУЗКА ---------- */
+async function loadAccounts() {
+  try {
+    if (typeof DB !== 'undefined' && DB.getAllAccounts) {
+      await DB.migrateFromLocalStorage();
+      dbAccounts = await DB.getAllAccounts();
+    } else {
+      dbAccounts = JSON.parse(localStorage.getItem('wp_accounts') || '[]');
+    }
+  } catch (e) {
+    console.error(e);
+    dbAccounts = [];
+  }
+}
+
+function buildVerifiedList() {
+  verifiedItems = [];
+  const seen = new Set();
+
+  for (const acc of dbAccounts) {
+    const uname = acc.username || acc.displayName || '';
+    if (!uname) continue;
+    const inCode = isInCode(uname);
+    const isVerified = acc.verified === true || inCode;
+    if (isVerified) {
+      seen.add(uname.toLowerCase());
+      verifiedItems.push({
+        username: uname,
+        displayName: acc.displayName || uname,
+        inCode,
+        dbVerified: acc.verified === true,
+        verifiedBy: acc.verifiedBy || (inCode ? 'code' : 'admin'),
+        verifiedAt: acc.verifiedAt || null,
+        inDb: true
+      });
+    }
+  }
+
+  for (const name of VERIFIED_IN_CODE) {
+    const clean = String(name || '').trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    verifiedItems.push({
+      username: clean,
+      displayName: clean,
+      inCode: true,
+      dbVerified: false,
+      verifiedBy: 'code',
+      verifiedAt: null,
+      inDb: false
+    });
+  }
+
+  verifiedItems.sort((a, b) => {
+    if (a.inCode !== b.inCode) return a.inCode ? -1 : 1;
+    return a.displayName.localeCompare(b.displayName, 'ru');
+  });
+}
+
+/* ---------- РЕНДЕР ---------- */
+function renderVerified() {
+  const grid = document.getElementById('verifiedGrid');
+  document.getElementById('verifiedCount').textContent = verifiedItems.length;
+  document.getElementById('codeCount').textContent =
+    verifiedItems.filter(x => x.inCode).length;
+  document.getElementById('dbCount').textContent = dbAccounts.length;
+
+  if (verifiedItems.length === 0) {
+    grid.innerHTML = `<div class="empty">
+      <div class="ico">🔎</div>
+      <div class="t">Пока нет подтверждённых аккаунтов</div>
+      <div>Добавьте имя в <code>VERIFIED_IN_CODE</code> или подтвердите через админ-панель.</div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = verifiedItems.map(item => {
+    const initial = (item.displayName || item.username || '?').trim().charAt(0).toUpperCase();
+    const source = item.inCode && item.dbVerified
+      ? 'В коде и в базе'
+      : item.inCode
+        ? 'Из кода VERIFIED_IN_CODE'
+        : 'Подтверждён администратором';
+    const code = makeVerifyCode(item.username);
+    return `<div class="verified-card">
+      <div class="avatar">${escapeHtml(initial)}</div>
+      <div class="vc-body">
+        <div class="vc-name" title="${escapeHtml(item.displayName)}">
+          <span style="overflow:hidden;text-overflow:ellipsis">${escapeHtml(item.displayName)}</span>
+          ${BADGE_SVG}
+        </div>
+        <div class="vc-sub">${escapeHtml(item.username)} · ${escapeHtml(source)}</div>
+        <div class="vc-actions">
+          <button class="mini-btn blue" onclick="showCodeFor('${escapeHtml(item.username)}')">Взять код</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAllAccountsAdmin() {
+  const container = document.getElementById('allAccountsList');
+  if (!container) return;
+
+  const list = [];
+  const seen = new Set();
+
+  for (const acc of dbAccounts) {
+    const uname = acc.username || '';
+    if (!uname) continue;
+    seen.add(uname.toLowerCase());
+    list.push({
+      username: uname,
+      displayName: acc.displayName || uname,
+      inDb: true,
+      dbVerified: acc.verified === true,
+      inCode: isInCode(uname),
+      verifiedBy: acc.verifiedBy || ''
+    });
+  }
+
+  for (const name of VERIFIED_IN_CODE) {
+    const clean = String(name || '').trim();
+    if (!clean) continue;
+    if (seen.has(clean.toLowerCase())) continue;
+    seen.add(clean.toLowerCase());
+    list.push({
+      username: clean,
+      displayName: clean,
+      inDb: false,
+      dbVerified: false,
+      inCode: true,
+      verifiedBy: 'code'
+    });
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="empty" style="padding:18px">Аккаунтов пока нет</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(acc => {
+    const isVerified = acc.dbVerified || acc.inCode;
+    let statusHtml = '';
+    if (acc.inCode && acc.dbVerified) statusHtml = '<span class="status-tag verified">Код + база</span>';
+    else if (acc.inCode) statusHtml = '<span class="status-tag code">В коде</span>';
+    else if (acc.dbVerified) statusHtml = '<span class="status-tag verified">Подтверждён</span>';
+    else statusHtml = '<span class="status-tag pending">Обычный</span>';
+
+    const unameEsc = escapeHtml(acc.username);
+    return `<div class="admin-item">
+      <div class="admin-item-left">
+        <span>${escapeHtml(acc.displayName)}</span>
+        ${acc.inCode ? BADGE_SVG : ''}
+        ${statusHtml}
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="mini-btn blue" onclick="showCodeFor('${unameEsc}')">Код</button>
+        ${isVerified
+          ? `<button class="mini-btn red" onclick="unverifyUser('${unameEsc}')">Снять</button>`
+          : `<button class="mini-btn blue" onclick="quickVerify('${unameEsc}')">Подтвердить</button>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateCodeSnippet() {
+  const names = [];
+  const seen = new Set();
+  const pushName = n => {
+    const clean = String(n || '').trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    names.push(clean);
+  };
+
+  for (const n of VERIFIED_IN_CODE) pushName(n);
+  for (const acc of dbAccounts) {
+    if (acc.verified === true) pushName(acc.username);
+  }
+
+  const lines = names.map(n => `  '${n.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}',`);
+  const snippet = `const VERIFIED_IN_CODE = [\n${lines.join('\n')}\n];`;
+  const area = document.getElementById('codeSnippetArea');
+  if (area) area.value = snippet;
+}
+
+function refreshAll() {
+  buildVerifiedList();
+  renderVerified();
+  renderAllAccountsAdmin();
+  updateCodeSnippet();
+}
+
+/* ---------- АДМИН ---------- */
+function openAdminPanel() {
+  const input = document.getElementById('adminCodeInput');
+  const val = input.value.trim();
+  if (!val) { toast('Введите код администратора'); input.focus(); return; }
+  if (val !== ADMIN_CODE) {
+    toast('Неверный код администратора');
+    input.select();
+    return;
+  }
+  document.getElementById('adminLock').style.display = 'none';
+  document.getElementById('adminPanel').classList.add('open');
+  refreshAll();
+}
+
+function adminLogout() {
+  document.getElementById('adminLock').style.display = 'flex';
+  document.getElementById('adminPanel').classList.remove('open');
+  document.getElementById('adminCodeInput').value = '';
+  document.getElementById('generatedCodeOut').value = '';
+  refreshAll();
+}
+
+async function adminVerifyUser() {
+  const input = document.getElementById('adminUsernameInput');
+  const username = input.value.trim();
+  if (!username) { toast('Введите имя пользователя'); input.focus(); return; }
+
+  const code = makeVerifyCode(username);
+  document.getElementById('generatedCodeOut').value = code;
+
+  const found = dbAccounts.find(a =>
+    String(a.username || '').trim().toLowerCase() === username.toLowerCase()
+  );
+
+  if (found) {
+    found.verified = true;
+    found.verifiedBy = 'admin';
+    found.verifiedAt = Date.now();
+    try {
+      if (typeof DB !== 'undefined' && DB.putAccount) {
+        await DB.putAccount(found);
+      }
+    } catch (e) {
+      console.error(e);
+      toast('Ошибка сохранения в базу');
+    }
+    const session = getSession();
+    if (session && String(session.username || '').toLowerCase() === username.toLowerCase()) {
+      session.verified = true;
+      saveSession(session);
+    }
+    toast(`Аккаунт «${found.username}» подтверждён. Код скопирован.`);
+  } else {
+    toast('Аккаунт не найден в базе, но код сформирован. Добавьте имя в VERIFIED_IN_CODE.');
+  }
+
+  input.value = '';
+  refreshAll();
+  try {
+    await navigator.clipboard.writeText(code);
+  } catch (e) {}
+}
+
+async function quickVerify(username) {
+  const found = dbAccounts.find(a =>
+    String(a.username || '').trim().toLowerCase() === String(username).trim().toLowerCase()
+  );
+  if (!found) {
+    toast('Аккаунт отсутствует в базе — можно только добавить в код');
+    return;
+  }
+  found.verified = true;
+  found.verifiedBy = 'admin';
+  found.verifiedAt = Date.now();
+  try {
+    if (typeof DB !== 'undefined' && DB.putAccount) await DB.putAccount(found);
+  } catch (e) { console.error(e); }
+  const session = getSession();
+  if (session && String(session.username || '').toLowerCase() === String(username).toLowerCase()) {
+    session.verified = true;
+    saveSession(session);
+  }
+  refreshAll();
+  toast(`«${found.username}» подтверждён`);
+}
+
+async function unverifyUser(username) {
+  const found = dbAccounts.find(a =>
+    String(a.username || '').trim().toLowerCase() === String(username).trim().toLowerCase()
+  );
+  if (!found) { toast('Аккаунт отсутствует в базе'); return; }
+  found.verified = false;
+  delete found.verifiedBy;
+  delete found.verifiedAt;
+  try {
+    if (typeof DB !== 'undefined' && DB.putAccount) await DB.putAccount(found);
+  } catch (e) { console.error(e); }
+  const session = getSession();
+  if (session && String(session.username || '').toLowerCase() === String(username).toLowerCase()) {
+    session.verified = isInCode(session.username);
+    saveSession(session);
+  }
+  refreshAll();
+  if (isInCode(username)) {
+    toast('Снято в базе, но имя остаётся в VERIFIED_IN_CODE');
+  } else {
+    toast(`Галочка снята с «${found.username}»`);
+  }
+}
+
+function showCodeFor(username) {
+  const code = makeVerifyCode(username);
+  const out = document.getElementById('generatedCodeOut');
+  if (out) out.value = code;
+  const panel = document.getElementById('adminPanel');
+  if (!panel.classList.contains('open')) {
+    panel.classList.add('open');
+    document.getElementById('adminLock').style.display = 'none';
+  }
+  navigator.clipboard && navigator.clipboard.writeText(code).then(
+    () => toast(`Код для «${username}» скопирован`),
+    () => toast(`Код для «${username}»: ${code}`)
+  );
+}
+
+async function applyVerifyCode() {
+  const input = document.getElementById('applyCodeInput');
+  const code = input.value.trim();
+  if (!code) { toast('Вставьте код подтверждения'); input.focus(); return; }
+  const username = parseVerifyCode(code);
+  if (!username) { toast('Неверный код подтверждения'); return; }
+  const found = dbAccounts.find(a =>
+    String(a.username || '').trim().toLowerCase() === username.trim().toLowerCase()
+  );
+  if (!found) {
+    toast(`Код верный для «${username}», но аккаунт не найден в базе. Добавьте имя в VERIFIED_IN_CODE.`);
+    return;
+  }
+  found.verified = true;
+  found.verifiedBy = 'code';
+  found.verifiedAt = Date.now();
+  try {
+    if (typeof DB !== 'undefined' && DB.putAccount) await DB.putAccount(found);
+  } catch (e) { console.error(e); }
+  const session = getSession();
+  if (session && String(session.username || '').toLowerCase() === username.trim().toLowerCase()) {
+    session.verified = true;
+    saveSession(session);
+  }
+  input.value = '';
+  refreshAll();
+  toast(`Аккаунт «${username}» подтверждён по коду`);
+}
+
+async function copyGeneratedCode() {
+  const out = document.getElementById('generatedCodeOut');
+  const val = out && out.value.trim();
+  if (!val) { toast('Сначала сгенерируйте код'); return; }
+  try {
+    await navigator.clipboard.writeText(val);
+    toast('Код скопирован');
+  } catch (e) {
+    out.select();
+    document.execCommand('copy');
+    toast('Код скопирован');
+  }
+}
+
+async function copyCodeSnippet() {
+  const area = document.getElementById('codeSnippetArea');
+  const val = area && area.value;
+  if (!val) return;
+  try {
+    await navigator.clipboard.writeText(val);
+    toast('Фрагмент VERIFIED_IN_CODE скопирован');
+  } catch (e) {
+    area.select();
+    document.execCommand('copy');
+    toast('Фрагмент VERIFIED_IN_CODE скопирован');
+  }
+}
+
+/* ---------- СТАРТ ---------- */
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadAccounts();
+  refreshAll();
+});
+</script>
+</body>
+</html>

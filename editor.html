@@ -25,9 +25,11 @@
   .save-status{font-size:12.5px;color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:6px}
   .save-dot{width:7px;height:7px;border-radius:50%;background:#10b981}
   .user-mini{font-size:12.5px;color:var(--muted);padding:6px 10px;background:#f7f8fc;
-    border-radius:8px;white-space:nowrap;margin-left:8px;max-width:140px;
-    overflow:hidden;text-overflow:ellipsis}
+    border-radius:8px;white-space:nowrap;margin-left:8px;max-width:160px;
+    overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center}
   .user-mini a{color:var(--orange);text-decoration:none;font-weight:600}
+
+  .v-badge{display:inline-block;vertical-align:-3px;margin-left:3px;flex-shrink:0}
 
   .editor-body{flex:1;display:flex;min-height:0}
 
@@ -308,6 +310,9 @@
 
 <script src="db.js"></script>
 <script>
+const VERIFIED_IN_CODE = ['Иван Богатырев'];
+const BADGE_SVG = `<svg class="v-badge" viewBox="0 0 24 24" width="16" height="16" aria-label="Подтверждённый аккаунт"><path fill="#1d9bf0" d="M12 1.8l2.4 2.1 3.2-.3 1 3.1 2.8 1.6-1 3.1 1 3.1-2.8 1.6-1 3.1-3.2-.3L12 22.2l-2.4-2.1-3.2.3-1-3.1L2.6 15.7l1-3.1-1-3.1 2.8-1.6 1-3.1 3.2.3L12 1.8z"/><path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.3l2.3 2.3 4.9-4.9"/></svg>`;
+
 const SLIDE_W = 1280, SLIDE_H = 720;
 const LS_SESSION = 'wp_session';
 
@@ -627,11 +632,19 @@ function getSession() {
   catch (e) { return null; }
 }
 
+function isSessionVerified(session) {
+  if (!session) return false;
+  if (session.verified === true) return true;
+  const u = String(session.username || '').trim().toLowerCase();
+  return VERIFIED_IN_CODE.some(n => n.trim().toLowerCase() === u);
+}
+
 function renderUserMini() {
   const el = document.getElementById('userMini');
   const session = getSession();
   if (session) {
-    el.innerHTML = `👤 ${escapeHtml(session.displayName)}`;
+    const verified = isSessionVerified(session);
+    el.innerHTML = `👤 ${escapeHtml(session.displayName)}${verified ? BADGE_SVG : ''}`;
   } else {
     el.innerHTML = `<a href="accaunty.html">Войти</a>`;
   }
