@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WordPoint — офис в браузере</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --orange:#e44d26;
@@ -223,7 +223,7 @@
   }
   .link-modal-overlay.open{display:flex}
   .link-modal{
-    background:#fff;border-radius:16px;width:100%;max-width:480px;
+    background:#fff;border-radius:16px;width:100%;max-width:500px;
     box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden;
   }
   .link-modal-head{
@@ -237,19 +237,19 @@
   }
   .link-modal-close:hover{background:#e2e5ee}
   .link-modal-body{padding:18px 20px}
-  .link-modal-body p{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  .link-modal-body p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45}
   #linkInput,#renameInput{
     width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
     font-size:14px;font-family:inherit;color:var(--text);
     background:#f7f8fc;outline:none;transition:.15s;
   }
-  #linkInput{font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+  #linkInput{font-size:12px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
   #renameInput{background:#fff}
   #renameInput:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
-  .link-modal-actions{display:flex;gap:10px;margin-top:14px}
+  .link-modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
   .lm-btn{
-    flex:1;padding:11px;border-radius:10px;border:1px solid var(--border);
-    background:#fff;font-size:13.5px;font-weight:600;font-family:inherit;
+    flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid var(--border);
+    background:#fff;font-size:13px;font-weight:600;font-family:inherit;
     cursor:pointer;text-decoration:none;color:var(--text);
     text-align:center;display:inline-flex;align-items:center;justify-content:center;
     transition:.15s;
@@ -313,6 +313,7 @@
     <div class="hero-actions">
       <button class="btn btn-primary" onclick="createFile('slides')">＋ Создать презентацию</button>
       <a class="btn btn-ghost" href="#templates">Смотреть шаблоны</a>
+      <button class="btn btn-ghost" onclick="document.getElementById('importInput').click()">📂 Импорт .json</button>
     </div>
   </section>
 
@@ -349,7 +350,10 @@
   <section class="section" id="recent">
     <div class="section-head">
       <h2>Недавние файлы</h2>
-      <input id="search" class="search" type="text" placeholder="Поиск по названию…">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="user-btn" onclick="document.getElementById('importInput').click()">📂 Импорт</button>
+        <input id="search" class="search" type="text" placeholder="Поиск по названию…">
+      </div>
     </div>
     <div id="recentGrid" class="recent-grid">
       <div class="empty">
@@ -372,7 +376,7 @@
 <footer>
   <div class="footer-inner">
     <span>© 2025 WordPoint — офис в браузере</span>
-    <span><a href="accaunty.html">Аккаунт</a> · v0.5 · IndexedDB</span>
+    <span><a href="accaunty.html">Аккаунт</a> · v0.6 · IndexedDB</span>
   </div>
 </footer>
 
@@ -384,11 +388,12 @@
       <button class="link-modal-close" onclick="closeLinkModal()">✕</button>
     </div>
     <div class="link-modal-body">
-      <p>Отправьте ссылку — презентация откроется в режиме просмотра.</p>
+      <p id="shareHint">Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.</p>
       <input id="linkInput" readonly onclick="this.select()">
       <div class="link-modal-actions">
         <button class="lm-btn primary" onclick="copyLinkValue()">Копировать</button>
         <a class="lm-btn" id="linkOpen" target="_blank" rel="noopener">Открыть</a>
+        <button class="lm-btn" onclick="downloadCurrentShareJson()">Скачать .json</button>
       </div>
     </div>
   </div>
@@ -413,6 +418,7 @@
   </div>
 </div>
 
+<input type="file" id="importInput" accept=".json,application/json" style="display:none" onchange="importPresentationFile(event)">
 <div class="toast" id="toast"></div>
 
 <script src="db.js"></script>
@@ -435,10 +441,9 @@
   ];
 
   const DEFAULT_BG = { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' };
-
-  /* ============ СЕССИЯ ============ */
   const LS_SESSION = 'wp_session';
 
+  /* ============ СЕССИЯ ============ */
   function getSession() {
     try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
     catch (e) { return null; }
@@ -452,6 +457,7 @@
   /* ============ ХРАНИЛИЩЕ (IndexedDB) ============ */
   let allFiles = [];
   let renamingFileId = null;
+  let currentShareFileId = null;
 
   async function loadAllFiles() {
     await DB.migrateFromLocalStorage();
@@ -494,6 +500,80 @@
     t.classList.add('show');
     clearTimeout(t._timer);
     t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  /* ============ СЖАТИЕ ДЛЯ ССЫЛОК ============ */
+  function base64UrlEncode(bytes) {
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  async function compressString(str) {
+    const bytes = new TextEncoder().encode(str);
+    if (typeof CompressionStream !== 'undefined') {
+      try {
+        const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+        const buf = await new Response(stream).arrayBuffer();
+        return 'gz.' + base64UrlEncode(new Uint8Array(buf));
+      } catch (e) { /* fallback */ }
+    }
+    return 'b64.' + base64UrlEncode(bytes);
+  }
+
+  function recompressDataUrl(dataUrl, maxWidth, quality) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxWidth) { h = h * maxWidth / w; w = maxWidth; }
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  }
+
+  async function prepareSlidesForShare(slides) {
+    const clone = JSON.parse(JSON.stringify(slides || []));
+    for (const s of clone) {
+      if (s.background && s.background.type === 'image' &&
+          s.background.value && s.background.value.startsWith('data:image/') &&
+          !s.background.value.startsWith('data:image/svg+xml')) {
+        try { s.background.value = await recompressDataUrl(s.background.value, 800, 0.72); } catch (e) {}
+      }
+      if (Array.isArray(s.elements)) {
+        for (const el of s.elements) {
+          if (el.type === 'image' && el.src &&
+              el.src.startsWith('data:image/') &&
+              !el.src.startsWith('data:image/svg+xml')) {
+            try { el.src = await recompressDataUrl(el.src, 700, 0.72); } catch (e) {}
+          }
+        }
+      }
+    }
+    return clone;
+  }
+
+  async function buildShareUrl(file) {
+    const slides = await prepareSlidesForShare(file.slides || []);
+    const payload = {
+      title: file.title || 'Презентация',
+      color: file.color ?? 0,
+      slides,
+      sharedAt: Date.now(),
+      author: file.owner || ''
+    };
+    const compressed = await compressString(JSON.stringify(payload));
+    const url = new URL('editor.html', location.href);
+    url.hash = 'p=' + compressed;
+    return url.href;
   }
 
   /* ============ USER BOX ============ */
@@ -660,41 +740,49 @@
   }
 
   /* ============ ССЫЛКИ ============ */
-  function ensureShareToken(file) {
-    if (!file.shareToken) {
-      file.shareToken = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-    }
-    return file.shareToken;
-  }
-
-  function buildShareUrl(file) {
-    const url = new URL('editor.html', location.href);
-    url.searchParams.set('id', file.id);
-    url.searchParams.set('share', file.shareToken);
-    return url.href;
-  }
-
   async function openShareModal(id) {
     const file = allFiles.find(f => f.id === id);
     if (!file) return;
-    ensureShareToken(file);
-    try { await DB.put(file); } catch (e) { console.error(e); }
+    currentShareFileId = id;
 
-    const href = buildShareUrl(file);
     const input = document.getElementById('linkInput');
-    input.value = href;
-    document.getElementById('linkOpen').href = href;
+    const hint = document.getElementById('shareHint');
+    input.value = 'Генерация ссылки…';
+    hint.style.color = '';
+    hint.textContent = 'Подготовка данных презентации…';
     document.getElementById('linkModal').classList.add('open');
-    input.focus();
-    input.select();
+
+    try {
+      const href = await buildShareUrl(file);
+      input.value = href;
+      document.getElementById('linkOpen').href = href;
+
+      if (href.length > 60000) {
+        hint.style.color = '#b45309';
+        hint.textContent = `Ссылка содержит данные (${href.length.toLocaleString('ru-RU')} символов). Некоторые мессенджеры могут её обрезать — тогда используйте «Скачать .json».`;
+      } else {
+        hint.style.color = '';
+        hint.textContent = 'Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.';
+      }
+
+      input.focus();
+      input.select();
+    } catch (e) {
+      console.error(e);
+      input.value = '';
+      hint.style.color = '#b91c1c';
+      hint.textContent = 'Не удалось сформировать ссылку.';
+    }
   }
 
   function closeLinkModal() {
+    currentShareFileId = null;
     document.getElementById('linkModal').classList.remove('open');
   }
 
   async function copyLinkValue() {
     const input = document.getElementById('linkInput');
+    if (!input.value || input.value === 'Генерация ссылки…') return;
     try {
       await navigator.clipboard.writeText(input.value);
       toast('Ссылка скопирована');
@@ -702,6 +790,66 @@
       input.select();
       document.execCommand('copy');
       toast('Ссылка скопирована');
+    }
+  }
+
+  function downloadCurrentShareJson() {
+    if (!currentShareFileId) return;
+    const file = allFiles.find(f => f.id === currentShareFileId);
+    if (!file) return;
+    downloadJsonFile({
+      type: 'wordpoint-presentation',
+      version: 1,
+      title: file.title,
+      color: file.color ?? 0,
+      slides: file.slides || [],
+    }, file.title || 'presentation');
+  }
+
+  function downloadJsonFile(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (filename || 'presentation').replace(/[\\/:*?"<>|]/g, '_') + '.wp.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* ============ ИМПОРТ .JSON ============ */
+  async function importPresentationFile(e) {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!data || !Array.isArray(data.slides)) {
+        toast('Неверный формат файла');
+        return;
+      }
+      const session = getSession();
+      const newFile = {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        type: 'slides',
+        title: (data.title || file.name.replace(/\.wp\.json$|\.json$/i, '') || 'Импортированная презентация'),
+        date: Date.now(),
+        color: data.color ?? Math.floor(Math.random() * PALETTE.length),
+        slides: data.slides,
+      };
+      if (session) newFile.owner = session.username;
+
+      await persistFile(newFile);
+      allFiles.unshift(newFile);
+      allFiles.sort((a, b) => b.date - a.date);
+      renderRecent(document.getElementById('search').value);
+      toast(`Импортировано: «${newFile.title}»`);
+    } catch (err) {
+      console.error(err);
+      toast('Не удалось импортировать файл');
     }
   }
 
