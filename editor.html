@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WordPoint — Редактор</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>
   :root{--orange:#e44d26;--text:#1a1f36;--muted:#6b7280;--border:#e8eaf0;--bg:#f7f8fc}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -102,7 +102,7 @@
   body.readonly .slide-el{cursor:default}
   body.readonly .slide-el.selected{border-color:transparent;box-shadow:none}
   body.readonly .resize-handle{display:none!important}
-  body.readonly .toolbar .tool-btn:not(.present-btn){display:none}
+  body.readonly .toolbar .tool-btn:not(.present-btn):not(#saveCopyBtn){display:none}
 
   /* ---- MODAL ---- */
   .modal-overlay{position:fixed;inset:0;background:rgba(20,30,60,.45);display:none;
@@ -140,11 +140,11 @@
     color:var(--text);cursor:pointer;transition:.15s}
   .upload-btn:hover{border-color:var(--orange);color:var(--orange);background:#fff7f4}
 
-  .share-hint{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  .share-hint{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45}
   #shareInput{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
-    font-size:12.5px;font-family:ui-monospace,Menlo,monospace;background:#f7f8fc;
-    outline:none;color:var(--text)}
-  .share-actions{display:flex;gap:10px;margin-top:14px}
+    font-size:12px;font-family:ui-monospace,Menlo,monospace;background:#f7f8fc;
+    outline:none;color:var(--text);word-break:break-all}
+  .share-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 
   /* ---- SLIDESHOW ---- */
   .slideshow{
@@ -249,6 +249,7 @@
       <button class="tool-btn" onclick="openBgModal()">🎨&nbsp; Фон</button>
       <button class="tool-btn" onclick="openShareModal()">🔗&nbsp; Ссылка</button>
       <button class="tool-btn present-btn" onclick="startSlideshow()">▶&nbsp; Запустить</button>
+      <button class="tool-btn" id="saveCopyBtn" onclick="saveSharedCopy()" style="display:none">💾&nbsp; Сохранить копию</button>
       <div class="tool-spacer"></div>
       <button class="tool-btn danger" id="delElBtn" onclick="deleteSelected()" style="display:none">Удалить элемент</button>
     </div>
@@ -277,18 +278,19 @@
 
 <!-- Модалка ссылки -->
 <div class="modal-overlay" id="shareModal">
-  <div class="modal" style="max-width:480px">
+  <div class="modal" style="max-width:500px">
     <div class="modal-head">
       <h3>Ссылка на презентацию</h3>
       <button class="modal-close" onclick="closeShareModal()">✕</button>
     </div>
     <div class="modal-body">
-      <p class="share-hint">По этой ссылке презентация откроется в режиме просмотра.</p>
+      <p class="share-hint" id="shareHint">Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.</p>
       <input id="shareInput" readonly onclick="this.select()">
       <div class="share-actions">
         <button class="tool-btn" style="flex:1;justify-content:center" onclick="copyShareLink()">Копировать</button>
         <a class="tool-btn" id="shareOpen" target="_blank" rel="noopener"
            style="flex:1;justify-content:center">Открыть</a>
+        <button class="tool-btn" style="flex:1;justify-content:center" onclick="downloadShareJson()">Скачать .json</button>
       </div>
     </div>
   </div>
@@ -691,27 +693,139 @@ function scheduleSave(){
 
 const setSaveStatus = t => document.getElementById('saveText').textContent = t;
 
-/* ==================== ССЫЛКА ==================== */
-function ensureShareToken() {
-  if (!pres.shareToken) {
-    pres.shareToken = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+/* ==================== СЖАТИЕ ДЛЯ ССЫЛОК ==================== */
+function base64UrlEncode(bytes) {
+  let binary = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
   }
-  return pres.shareToken;
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+function base64UrlDecode(str) {
+  str = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (str.length % 4) str += '=';
+  const binary = atob(str);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+async function compressString(str) {
+  const bytes = new TextEncoder().encode(str);
+  if (typeof CompressionStream !== 'undefined') {
+    try {
+      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      const buf = await new Response(stream).arrayBuffer();
+      return 'gz.' + base64UrlEncode(new Uint8Array(buf));
+    } catch (e) { /* fallback */ }
+  }
+  return 'b64.' + base64UrlEncode(bytes);
+}
+
+async function decompressString(encoded) {
+  if (encoded.startsWith('gz.')) {
+    if (typeof DecompressionStream === 'undefined') {
+      throw new Error('DecompressionStream не поддерживается браузером');
+    }
+    const bytes = base64UrlDecode(encoded.slice(3));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const buf = await new Response(stream).arrayBuffer();
+    return new TextDecoder().decode(buf);
+  }
+  if (encoded.startsWith('b64.')) {
+    const bytes = base64UrlDecode(encoded.slice(4));
+    return new TextDecoder().decode(bytes);
+  }
+  const bytes = base64UrlDecode(encoded);
+  return new TextDecoder().decode(bytes);
+}
+
+function recompressDataUrl(dataUrl, maxWidth, quality) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > maxWidth) { h = h * maxWidth / w; w = maxWidth; }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      resolve(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = reject;
+    img.src = dataUrl;
+  });
+}
+
+async function prepareSlidesForShare(slides) {
+  const clone = JSON.parse(JSON.stringify(slides || []));
+  for (const s of clone) {
+    if (s.background && s.background.type === 'image' &&
+        s.background.value && s.background.value.startsWith('data:image/') &&
+        !s.background.value.startsWith('data:image/svg+xml')) {
+      try { s.background.value = await recompressDataUrl(s.background.value, 800, 0.72); } catch (e) {}
+    }
+    if (Array.isArray(s.elements)) {
+      for (const el of s.elements) {
+        if (el.type === 'image' && el.src &&
+            el.src.startsWith('data:image/') &&
+            !el.src.startsWith('data:image/svg+xml')) {
+          try { el.src = await recompressDataUrl(el.src, 700, 0.72); } catch (e) {}
+        }
+      }
+    }
+  }
+  return clone;
+}
+
+async function buildShareUrl(file) {
+  const slides = await prepareSlidesForShare(file.slides || []);
+  const payload = {
+    title: file.title || 'Презентация',
+    color: file.color ?? 0,
+    slides,
+    sharedAt: Date.now(),
+    author: file.owner || ''
+  };
+  const compressed = await compressString(JSON.stringify(payload));
+  const url = new URL('editor.html', location.href);
+  url.hash = 'p=' + compressed;
+  return url.href;
+}
+
+/* ==================== ССЫЛКА ==================== */
 async function openShareModal() {
   finishEditing();
-  const token = ensureShareToken();
-  await savePres();
-  const url = new URL('editor.html', location.href);
-  url.searchParams.set('id', pres.id);
-  url.searchParams.set('share', token);
+  if (!readOnly) await savePres();
   const input = document.getElementById('shareInput');
-  input.value = url.href;
-  document.getElementById('shareOpen').href = url.href;
+  const hint = document.getElementById('shareHint');
+  input.value = 'Генерация ссылки…';
+  hint.style.color = '';
+  hint.textContent = 'Подготовка данных презентации…';
   document.getElementById('shareModal').classList.add('open');
-  input.focus();
-  input.select();
+
+  try {
+    const href = await buildShareUrl(pres);
+    input.value = href;
+    document.getElementById('shareOpen').href = href;
+
+    if (href.length > 60000) {
+      hint.style.color = '#b45309';
+      hint.textContent = `Ссылка содержит данные (${href.length.toLocaleString('ru-RU')} символов). Некоторые мессенджеры могут её обрезать — тогда используйте «Скачать .json».`;
+    } else {
+      hint.style.color = '';
+      hint.textContent = 'Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.';
+    }
+
+    input.focus();
+    input.select();
+  } catch (e) {
+    console.error(e);
+    input.value = '';
+    hint.style.color = '#b91c1c';
+    hint.textContent = 'Не удалось сформировать ссылку.';
+  }
 }
 
 function closeShareModal() {
@@ -720,6 +834,7 @@ function closeShareModal() {
 
 async function copyShareLink() {
   const input = document.getElementById('shareInput');
+  if (!input.value || input.value === 'Генерация ссылки…') return;
   try {
     await navigator.clipboard.writeText(input.value);
     toast('Ссылка скопирована');
@@ -727,6 +842,47 @@ async function copyShareLink() {
     input.select();
     document.execCommand('copy');
     toast('Ссылка скопирована');
+  }
+}
+
+function downloadShareJson() {
+  if (!pres) return;
+  const blob = new Blob([JSON.stringify({
+    type: 'wordpoint-presentation',
+    version: 1,
+    title: pres.title || 'Презентация',
+    color: pres.color ?? 0,
+    slides: pres.slides || [],
+  }, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (pres.title || 'presentation').replace(/[\\/:*?"<>|]/g, '_') + '.wp.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function saveSharedCopy() {
+  if (!pres) return;
+  const session = getSession();
+  const newId = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const copy = JSON.parse(JSON.stringify(pres));
+  copy.id = newId;
+  copy.date = Date.now();
+  copy.title = (copy.title || 'Презентация') + ' (копия)';
+  delete copy.shareToken;
+  if (session) copy.owner = session.username;
+  else delete copy.owner;
+
+  try {
+    await DB.put(copy);
+    toast('Копия сохранена');
+    location.href = 'editor.html?id=' + encodeURIComponent(newId);
+  } catch (e) {
+    console.error(e);
+    toast('Не удалось сохранить копию');
   }
 }
 
@@ -744,9 +900,50 @@ document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(location.search);
   const id = params.get('id');
   const share = params.get('share');
-  const loaded = await loadPres(id);
 
-  if (loaded) {
+  // 1. Проверяем данные в hash (новая самодостаточная ссылка #p=...)
+  let loadedFromHash = null;
+  let hashError = false;
+  const hashStr = location.hash.startsWith('#') ? location.hash.slice(1) : '';
+  if (hashStr) {
+    const hp = new URLSearchParams(hashStr);
+    const p = hp.get('p');
+    if (p) {
+      try {
+        const json = await decompressString(p);
+        loadedFromHash = JSON.parse(json);
+      } catch (e) {
+        console.error('Ошибка чтения данных из ссылки:', e);
+        hashError = true;
+      }
+    }
+  }
+
+  if (hashError) {
+    alert('Не удалось прочитать данные презентации из ссылки. Возможно, ссылка повреждена или обрезана.');
+    location.href = 'index.html';
+    return;
+  }
+
+  // 2. Если не hash — пробуем локальную IndexedDB
+  let loaded = null;
+  if (loadedFromHash) {
+    loaded = loadedFromHash;
+  } else if (id) {
+    loaded = await loadPres(id);
+    if (!loaded) {
+      alert('Презентация не найдена на этом устройстве.\n\nЕсли ссылка была создана в старом формате (без данных внутри), попросите отправителя создать ссылку заново в WordPoint.');
+      location.href = 'index.html';
+      return;
+    }
+  }
+
+  let openedFromLink = false;
+
+  if (loadedFromHash) {
+    openedFromLink = true;
+    readOnly = true;
+  } else if (loaded) {
     const session = getSession();
     const isOwner = session && loaded.owner && session.username === loaded.owner;
 
@@ -757,6 +954,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return;
       }
       readOnly = loaded.owner ? !isOwner : false;
+      openedFromLink = readOnly;
     } else if (loaded.owner) {
       if (!isOwner) {
         alert('Этот файл принадлежит другому пользователю. Войдите под нужным аккаунтом.');
@@ -767,7 +965,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   pres = loaded ? normalizePres(loaded) : makeEmptyPresentation('Новая презентация');
-  if(!pres.slides || pres.slides.length === 0) pres.slides = [makeSlide()];
+  if (!pres.id) pres.id = 'shared-' + Date.now().toString(36);
+  if (!pres.slides || pres.slides.length === 0) pres.slides = [makeSlide()];
 
   currentSlideIdx = 0;
   const titleInput = document.getElementById('titleInput');
@@ -787,13 +986,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   if (readOnly) {
-    applyReadOnly();
+    applyReadOnly(openedFromLink);
   } else {
     bindSlideEvents();
     initFileInput();
   }
 
-  if(!loaded) savePres();
+  if (!loaded) savePres();
 
   // События полноэкранного просмотра
   document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -819,9 +1018,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       if(dx < 0) slideshowNext(); else slideshowPrev();
     }
   }, {passive:true});
+
+  if (openedFromLink) toast('Открыта общая презентация в режиме просмотра');
 });
 
-function applyReadOnly() {
+function applyReadOnly(openedFromLink = false) {
   document.body.classList.add('readonly');
   const footer = document.querySelector('.slides-panel-footer');
   if (footer) footer.style.display = 'none';
@@ -830,6 +1031,12 @@ function applyReadOnly() {
   document.getElementById('saveText').textContent = 'Режим просмотра';
   const userMini = document.getElementById('userMini');
   if (userMini) userMini.innerHTML = '👁 Просмотр';
+
+  const saveCopyBtn = document.getElementById('saveCopyBtn');
+  if (saveCopyBtn && openedFromLink) {
+    saveCopyBtn.style.display = 'inline-flex';
+  }
+
   renderSlidesList();
 }
 
@@ -1279,7 +1486,6 @@ function startSlideshow(){
 
   renderSlideshowSlide();
 
-  // Пробуем открыть на весь экран
   try {
     if (el.requestFullscreen) {
       const p = el.requestFullscreen();
