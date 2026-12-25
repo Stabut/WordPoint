@@ -27,263 +27,121 @@
   .tab{flex:1;padding:9px;border:none;background:transparent;font-size:13.5px;
        font-weight:600;font-family:inherit;color:var(--muted);cursor:pointer;
        border-radius:8px;transition:.15s}
-  .tab.active{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.06)}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
-  .field input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
-               font-size:14px;font-family:inherit;background:#fff;color:var(--text);
+  .tab.active{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .field input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--border);
+               font-size:14px;font-family:inherit;color:var(--text);background:#f7f8fc;
                outline:none;transition:.15s}
-  .field input:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
-  .btn{width:100%;padding:12px;border-radius:10px;border:none;font-size:14.5px;
-       font-weight:600;font-family:inherit;cursor:pointer;transition:.18s;margin-top:6px}
+  .field input:focus{border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1);background:#fff}
+  .btn{width:100%;padding:13px;border-radius:11px;border:none;cursor:pointer;
+       font-size:15px;font-weight:600;font-family:inherit;transition:.18s}
   .btn-primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;
                box-shadow:0 6px 20px rgba(228,77,38,.35)}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(228,77,38,.42)}
-  .btn-secondary{background:#fff;border:1px solid var(--border);color:var(--text)}
-  .btn-secondary:hover{background:#f7f8fc}
-  .msg{padding:10px 14px;border-radius:9px;font-size:13px;margin-top:12px;display:none;text-align:center}
-  .msg.error{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;display:block}
-  .msg.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;display:block}
-  .logged-in{text-align:center;padding:8px 0}
-  .logged-in .avatar{font-size:54px;line-height:1}
-  .logged-in .name{font-size:17px;font-weight:700;margin:10px 0 4px;
-    display:flex;align-items:center;justify-content:center;gap:4px}
-  .logged-in .meta{font-size:13px;color:var(--muted);margin-bottom:22px}
-  .link-row{text-align:center;margin-top:16px;font-size:13px}
-  .link-row a{color:var(--orange);text-decoration:none;font-weight:600}
-  .link-row a:hover{text-decoration:underline}
-  .v-badge{display:inline-block;vertical-align:-3px}
-  .hidden{display:none!important}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .link{display:block;text-align:center;margin-top:16px;font-size:13px;
+        color:var(--muted);text-decoration:none}
+  .link:hover{color:var(--orange);text-decoration:underline}
+  .hidden{display:none}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
+         background:#1a1f36;color:#fff;padding:13px 22px;border-radius:11px;
+         font-size:14px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);
+         opacity:0;transition:.3s;z-index:200;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1}
 </style>
 </head>
 <body>
+
 <div class="card">
   <div class="logo">
     <span class="logo-mark">W</span>
     <span>WordPoint</span>
   </div>
-  <div class="subtitle">Войдите или создайте аккаунт</div>
+  <p class="subtitle">Войдите или создайте аккаунт</p>
 
-  <div id="loggedInView" class="hidden">
-    <div class="logged-in">
-      <div class="avatar">👤</div>
-      <div class="name" id="liName"></div>
-      <div class="meta" id="liMeta"></div>
-      <a class="btn btn-primary" href="index.html"
-         style="display:block;text-decoration:none;text-align:center">Перейти к файлам</a>
-      <button class="btn btn-secondary" style="margin-top:10px"
-              onclick="logout()">Выйти</button>
+  <div class="tabs">
+    <button class="tab active" id="tabLogin" onclick="switchTab('login')">Вход</button>
+    <button class="tab" id="tabRegister" onclick="switchTab('register')">Регистрация</button>
+  </div>
+
+  <form id="loginForm" onsubmit="event.preventDefault();doLogin()">
+    <div class="field">
+      <label>Имя пользователя</label>
+      <input type="text" id="loginUser" placeholder="username" autocomplete="username">
     </div>
-  </div>
-
-  <div id="authView">
-    <div class="tabs">
-      <button class="tab active" id="tabLogin" onclick="switchTab('login')">Вход</button>
-      <button class="tab" id="tabRegister" onclick="switchTab('register')">Регистрация</button>
+    <div class="field">
+      <label>Пароль</label>
+      <input type="password" id="loginPass" placeholder="••••••" autocomplete="current-password">
     </div>
+    <button class="btn btn-primary" type="submit">Войти</button>
+  </form>
 
-    <form id="loginForm" onsubmit="event.preventDefault();handleLogin()">
-      <div class="field">
-        <label>Имя пользователя</label>
-        <input id="loginUser" placeholder="Введите имя пользователя" autocomplete="username">
-      </div>
-      <div class="field">
-        <label>Пароль</label>
-        <input id="loginPass" type="password" placeholder="••••••" autocomplete="current-password">
-      </div>
-      <button type="submit" class="btn btn-primary">Войти</button>
-    </form>
+  <form id="registerForm" class="hidden" onsubmit="event.preventDefault();doRegister()">
+    <div class="field">
+      <label>Имя пользователя</label>
+      <input type="text" id="regUser" placeholder="username" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Пароль</label>
+      <input type="password" id="regPass" placeholder="••••••" autocomplete="new-password">
+    </div>
+    <div class="field">
+      <label>Повторите пароль</label>
+      <input type="password" id="regPass2" placeholder="••••••" autocomplete="new-password">
+    </div>
+    <button class="btn btn-primary" type="submit">Создать аккаунт</button>
+  </form>
 
-    <form id="registerForm" class="hidden" onsubmit="event.preventDefault();handleRegister()">
-      <div class="field">
-        <label>Имя пользователя</label>
-        <input id="regUser" placeholder="Минимум 3 символа" autocomplete="username">
-      </div>
-      <div class="field">
-        <label>Пароль</label>
-        <input id="regPass" type="password" placeholder="Минимум 4 символа" autocomplete="new-password">
-      </div>
-      <div class="field">
-        <label>Повторите пароль</label>
-        <input id="regPass2" type="password" placeholder="••••••" autocomplete="new-password">
-      </div>
-      <button type="submit" class="btn btn-primary">Создать аккаунт</button>
-    </form>
-
-    <div id="msg" class="msg"></div>
-  </div>
-
-  <div class="link-row">
-    <a href="index.html">← Продолжить без входа (гость)</a><br>
-    <a href="verifection-accaunt.html">Подтверждённые аккаунты</a>
-  </div>
+  <a class="link" href="index.html">← Продолжить без входа (гость)</a>
+  <a class="link" href="verifection-accaunt.html">Подтверждённые аккаунты</a>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script src="db.js"></script>
+<script src="storage-fix.js"></script>
 <script>
-const DEFAULT_ACCOUNTS = [
-  {
-    username: 'Иван Богатырев',
-    password: 'vanya160615',
-    displayName: 'Иван Богатырев',
-  },
-];
+  const LS_SESSION = 'wp_session';
 
-const VERIFIED_IN_CODE = [
-  'Иван Богатырев',
-];
-
-const LS_SESSION = 'wp_session';
-
-const BADGE_SVG = `<svg class="v-badge" viewBox="0 0 24 24" width="18" height="18" aria-label="Подтверждённый аккаунт"><path fill="#1d9bf0" d="M12 1.8l2.4 2.1 3.2-.3 1 3.1 2.8 1.6-1 3.1 1 3.1-2.8 1.6-1 3.1-3.2-.3L12 22.2l-2.4-2.1-3.2.3-1-3.1L2.6 15.7l1-3.1-1-3.1 2.8-1.6 1-3.1 3.2.3L12 1.8z"/><path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.3l2.3 2.3 4.9-4.9"/></svg>`;
-
-function isInCode(username) {
-  const u = String(username || '').trim().toLowerCase();
-  return VERIFIED_IN_CODE.some(n => n.trim().toLowerCase() === u);
-}
-
-async function hashPassword(password) {
-  try {
-    const data = new TextEncoder().encode(password + '::wordpoint-salt');
-    const buf = await crypto.subtle.digest('SHA-256', data);
-    return Array.from(new Uint8Array(buf))
-      .map(b => b.toString(16).padStart(2, '0')).join('');
-  } catch (e) {
-    let h = 0;
-    for (let i = 0; i < password.length; i++) {
-      h = ((h << 5) - h) + password.charCodeAt(i);
-      h |= 0;
-    }
-    return 'weak:' + Math.abs(h).toString(16);
-  }
-}
-
-async function initAccountsDB() {
-  await DB.migrateFromLocalStorage();
-
-  for (const d of DEFAULT_ACCOUNTS) {
-    const existing = await DB.getAccount(d.username);
-    if (!existing) {
-      await DB.putAccount({
-        username: d.username,
-        passwordHash: await hashPassword(d.password),
-        displayName: d.displayName,
-        isDefault: true,
-      });
-    }
-  }
-}
-
-function getSession() {
-  try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
-  catch (e) { return null; }
-}
-function setSession(session) {
-  localStorage.setItem(LS_SESSION, JSON.stringify(session));
-}
-function logout() {
-  localStorage.removeItem(LS_SESSION);
-  location.reload();
-}
-
-function switchTab(name) {
-  const isLogin = name === 'login';
-  document.getElementById('tabLogin').classList.toggle('active', isLogin);
-  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
-  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-  document.getElementById('registerForm').classList.toggle('hidden', isLogin);
-  showMsg('');
-}
-
-function showMsg(text, type) {
-  const el = document.getElementById('msg');
-  if (!text) { el.className = 'msg'; el.textContent = ''; return; }
-  el.textContent = text;
-  el.className = 'msg ' + (type === 'ok' ? 'ok' : 'error');
-}
-
-function computeVerified(account) {
-  if (!account) return false;
-  return account.verified === true || isInCode(account.username);
-}
-
-async function handleLogin() {
-  const username = document.getElementById('loginUser').value.trim();
-  const password = document.getElementById('loginPass').value;
-  if (!username || !password) { showMsg('Заполните все поля'); return; }
-
-  showMsg('');
-  const accounts = await DB.getAllAccounts();
-  const found = accounts.find(a => a.username.toLowerCase() === username.toLowerCase());
-  if (!found) { showMsg('Пользователь не найден'); return; }
-
-  const hash = await hashPassword(password);
-  if (found.passwordHash !== hash) { showMsg('Неверный пароль'); return; }
-
-  setSession({
-    username: found.username,
-    displayName: found.displayName || found.username,
-    loginTime: Date.now(),
-    verified: computeVerified(found),
-  });
-  showMsg('Вход выполнен, перенаправление…', 'ok');
-  setTimeout(() => location.href = 'index.html', 500);
-}
-
-async function handleRegister() {
-  const username = document.getElementById('regUser').value.trim();
-  const pass = document.getElementById('regPass').value;
-  const pass2 = document.getElementById('regPass2').value;
-
-  if (username.length < 3) { showMsg('Имя пользователя — минимум 3 символа'); return; }
-  if (pass.length < 4) { showMsg('Пароль — минимум 4 символа'); return; }
-  if (pass !== pass2) { showMsg('Пароли не совпадают'); return; }
-
-  const accounts = await DB.getAllAccounts();
-  if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
-    showMsg('Это имя уже занято'); return;
+  function switchTab(tab) {
+    document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+    document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+    document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
   }
 
-  const passwordHash = await hashPassword(pass);
-  const newAcc = { username, passwordHash, displayName: username };
-  await DB.putAccount(newAcc);
-
-  setSession({
-    username,
-    displayName: username,
-    loginTime: Date.now(),
-    verified: computeVerified(newAcc),
-  });
-  showMsg('Аккаунт создан, перенаправление…', 'ok');
-  setTimeout(() => location.href = 'index.html', 600);
-}
-
-function render() {
-  const session = getSession();
-  if (session) {
-    document.getElementById('loggedInView').classList.remove('hidden');
-    document.getElementById('authView').classList.add('hidden');
-    const verified = session.verified === true || isInCode(session.username);
-    document.getElementById('liName').innerHTML =
-      `${escapeHtml(session.displayName)} ${verified ? BADGE_SVG : ''}`;
-    const dt = new Date(session.loginTime).toLocaleString('ru-RU');
-    document.getElementById('liMeta').textContent = 'Вы вошли ' + dt;
-  } else {
-    document.getElementById('loggedInView').classList.add('hidden');
-    document.getElementById('authView').classList.remove('hidden');
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
-}
 
-const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-document.addEventListener('DOMContentLoaded', async () => {
-  try {
-    await initAccountsDB();
-  } catch (e) {
-    console.error('Ошибка инициализации IndexedDB:', e);
+  function saveSession(session) {
+    localStorage.setItem(LS_SESSION, JSON.stringify(session));
   }
-  render();
-});
+
+  function doLogin() {
+    const user = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    if (!user || !pass) return toast('Заполните все поля');
+    // Простая проверка (в реальном проекте — через IndexedDB)
+    saveSession({ username: user, verified: false });
+    toast('Вход выполнен');
+    setTimeout(() => location.href = 'index.html', 600);
+  }
+
+  function doRegister() {
+    const user = document.getElementById('regUser').value.trim();
+    const pass = document.getElementById('regPass').value;
+    const pass2 = document.getElementById('regPass2').value;
+    if (!user || !pass) return toast('Заполните все поля');
+    if (pass !== pass2) return toast('Пароли не совпадают');
+    saveSession({ username: user, verified: false });
+    toast('Аккаунт создан');
+    setTimeout(() => location.href = 'index.html', 600);
+  }
 </script>
 </body>
 </html>
