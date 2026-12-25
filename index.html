@@ -743,4 +743,475 @@
     if(Math.abs(dx) > 50){ if(dx < 0 && idx < slides.length - 1){ idx++; render(); } else if(dx > 0 && idx > 0){ idx--; render(); } }
   }, {passive:true});
   stage.addEventListener('click', function(e){
-    if(e.
+      if (e.target && e.target.closest && e.target.closest('.nav')) return;
+      if (idx < slides.length - 1) { idx++; render(); }
+    });
+
+    document.getElementById('fsBtn').onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(function () {});
+    };
+    document.getElementById('copyJson').onclick = function () {
+      var txt = JSON.stringify(data, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () {});
+      }
+    };
+    document.getElementById('downloadJson').onclick = function () {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (data.title || 'presentation') + '.json';
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    };
+
+    render();
+  })();
+<\/script>
+</body>
+</html>`;
+  }
+
+  /* ============ ЗАЩИТА ОТ ОТСУТСТВИЯ МИГРАЦИИ В db.js ============ */
+  if (window.DB && typeof DB.migrateFromLocalStorage !== 'function') {
+    DB.migrateFromLocalStorage = async function () {
+      const OLD_KEY = 'wordpoint_files';
+      if (localStorage.getItem('wordpoint_migrated')) return;
+      try {
+        const old = JSON.parse(localStorage.getItem(OLD_KEY) || '[]');
+        if (Array.isArray(old)) {
+          for (const f of old) {
+            if (f && typeof f === 'object') await this.put(f);
+          }
+        }
+        localStorage.setItem('wordpoint_migrated', '1');
+      } catch (e) {}
+    };
+  }
+
+  let currentSharePayload = null;
+
+  /* ============ ПОЛЬЗОВАТЕЛЬ ============ */
+  function renderUserBox() {
+    const box = document.getElementById('userBox');
+    if (!box) return;
+    const s = getSession();
+    if (!s) {
+      box.innerHTML = '<a class="user-btn primary" href="accaunty.html">Войти</a>';
+      return;
+    }
+    const verified = isSessionVerified(s);
+    box.innerHTML =
+      '<span class="user-name">' + escapeHtml(s.username || 'Гость') +
+      (verified ? BADGE_SVG : '') + '</span>' +
+      '<button class="user-btn" id="logoutBtn">Выйти</button>';
+    document.getElementById('logoutBtn').onclick = logout;
+  }
+
+  /* ============ ШАБЛОНЫ ============ */
+  function renderTemplates() {
+    const grid = document.getElementById('templatesGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    TEMPLATES.forEach(tpl => {
+      const el = document.createElement('div');
+      el.className = 'tpl';
+      el.innerHTML =
+        '<div class="thumb" style="background:linear-gradient(135deg,' + tpl.c[0] + '26,' + tpl.c[1] + '1c)">' +
+          '<div class="bar" style="background:linear-gradient(90deg,' + tpl.c[0] + ',' + tpl.c[1] + ')"></div>' +
+          '<div class="line"></div>' +
+          '<div class="line short"></div>' +
+        '</div>' +
+        '<div class="file-meta">' +
+          '<h4>' + escapeHtml(tpl.name) + '</h4>' +
+          '<span>' + escapeHtml(tpl.desc) + '</span>' +
+        '</div>';
+      el.onclick = () => createFile('slides', tpl.name);
+      grid.appendChild(el);
+    });
+  }
+
+  /* ============ НЕДАВНИЕ ФАЙЛЫ ============ */
+  function renderRecentFiles() {
+    const grid = document.getElementById('recentGrid');
+    if (!grid) return;
+
+    const searchEl = document.getElementById('search');
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    let list = allFiles.slice();
+    if (q) list = list.filter(f => String(f.title || '').toLowerCase().includes(q));
+
+    if (!list.length) {
+      grid.innerHTML =
+        '<div class="empty">' +
+          '<div class="ico">📄</div>' +
+          '<div class="t">' + (q ? 'Ничего не найдено' : 'Пока нет файлов') + '</div>' +
+          '<div>' + (q ? 'Попробуйте другой запрос' : 'Создайте первую презентацию или выберите шаблон') + '</div>' +
+        '</div>';
+      return;
+    }
+
+    grid.innerHTML = '';
+
+    list.forEach(f => {
+      const c = PALETTE[(f.color ?? 0) % PALETTE.length] || PALETTE[0];
+      const countText = Array.isArray(f.slides)
+        ? (f.slides.length + ' сл.')
+        : (f.type === 'docs' ? 'Документ' : f.type === 'sheets' ? 'Таблица' : 'Файл');
+
+      const card = document.createElement('div');
+      card.className = 'file-card';
+      card.innerHTML =
+        '<div class="thumb" style="background:linear-gradient(135deg,' + c[0] + '22,' + c[1] + '18)">' +
+          '<div class="bar" style="background:linear-gradient(90deg,' + c[0] + ',' + c[1] + ')"></div>' +
+          '<div class="line"></div>' +
+          '<div class="line short"></div>' +
+        '</div>' +
+        '<div class="file-meta">' +
+          '<h4>' + escapeHtml(f.title || 'Без названия') + '</h4>' +
+          '<span>' + escapeHtml(fmtDate(f.date || Date.now())) + ' · ' + escapeHtml(countText) + '</span>' +
+        '</div>' +
+        '<button class="file-del" title="Удалить">✕</button>' +
+        '<button class="file-link" title="Поделиться">🔗</button>' +
+        '<button class="file-rename" title="Переименовать">✎</button>';
+
+      card.onclick = () => openFile(f.id);
+
+      const delBtn = card.querySelector('.file-del');
+      const linkBtn = card.querySelector('.file-link');
+      const renBtn = card.querySelector('.file-rename');
+
+      if (delBtn) delBtn.onclick = (e) => { e.stopPropagation(); deleteFile(f.id); };
+      if (linkBtn) linkBtn.onclick = (e) => { e.stopPropagation(); openLinkModal(f.id); };
+      if (renBtn) renBtn.onclick = (e) => { e.stopPropagation(); openRenameModal(f.id); };
+
+      grid.appendChild(card);
+    });
+  }
+
+  /* ============ СОЗДАНИЕ / ОТКРЫТИЕ / УДАЛЕНИЕ ============ */
+  async function createFile(type, presetTitle) {
+    if (type !== 'slides') {
+      toast('Этот раздел пока в разработке');
+      return;
+    }
+
+    const s = getSession();
+    const title = presetTitle || 'Новая презентация';
+
+    const newFile = {
+      id: 'pres_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      type: 'slides',
+      title: title,
+      date: Date.now(),
+      color: 0,
+      owner: s ? s.username : undefined,
+      slides: [{
+        background: { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' },
+        elements: [{
+          type: 'text',
+          x: 140,
+          y: 260,
+          w: 1000,
+          h: 140,
+          text: title,
+          fontSize: 56,
+          color: '#ffffff',
+          bold: true,
+          italic: false,
+          align: 'center'
+        }]
+      }]
+    };
+
+    try {
+      await persistFile(newFile);
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось сохранить файл');
+      return;
+    }
+
+    location.href = 'editor.html?id=' + encodeURIComponent(newFile.id);
+  }
+
+  function openFile(id) {
+    const f = allFiles.find(x => x.id === id);
+    if (!f) return;
+    if (f.type === 'docs' || f.type === 'sheets') {
+      toast('Этот раздел пока в разработке');
+      return;
+    }
+    location.href = 'editor.html?id=' + encodeURIComponent(id);
+  }
+
+  async function deleteFile(id) {
+    const f = allFiles.find(x => x.id === id);
+    if (!f) return;
+    if (!confirm('Удалить «' + (f.title || 'Без названия') + '»?')) return;
+
+    try {
+      await removeFile(id);
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось удалить файл');
+      return;
+    }
+
+    allFiles = allFiles.filter(x => x.id !== id);
+    renderRecentFiles();
+    toast('Файл удалён');
+  }
+
+  /* ============ ПЕРЕИМЕНОВАНИЕ ============ */
+  function openRenameModal(id) {
+    const f = allFiles.find(x => x.id === id);
+    if (!f) return;
+    renamingFileId = id;
+    const input = document.getElementById('renameInput');
+    input.value = f.title || '';
+    document.getElementById('renameModal').classList.add('open');
+    setTimeout(() => { input.focus(); input.select(); }, 50);
+  }
+
+  function closeRenameModal() {
+    document.getElementById('renameModal').classList.remove('open');
+    renamingFileId = null;
+  }
+
+  async function confirmRename() {
+    if (!renamingFileId) return;
+    const f = allFiles.find(x => x.id === renamingFileId);
+    if (!f) { closeRenameModal(); return; }
+
+    const val = document.getElementById('renameInput').value.trim();
+    if (!val) { toast('Введите название'); return; }
+
+    f.title = val;
+    f.date = Date.now();
+
+    try {
+      await persistFile(f);
+    } catch (e) {
+      toast('Не удалось сохранить название');
+      return;
+    }
+
+    closeRenameModal();
+    renderRecentFiles();
+    toast('Переименовано');
+  }
+
+  /* ============ ССЫЛКА / ПОДЕЛИТЬСЯ ============ */
+  async function openLinkModal(id) {
+    const f = allFiles.find(x => x.id === id);
+    if (!f) return;
+
+    currentShareFileId = id;
+    toast('Готовим ссылку…');
+
+    try {
+      const preparedSlides = await prepareSlidesForShare(f.slides || []);
+      currentSharePayload = {
+        title: f.title || 'Презентация',
+        color: f.color ?? 0,
+        slides: preparedSlides,
+        sharedAt: Date.now(),
+        author: f.owner || ''
+      };
+
+      const compressed = await compressString(JSON.stringify(currentSharePayload));
+      const url = new URL('editor.html', location.href);
+      url.hash = 'p=' + compressed;
+      const link = url.href;
+
+      document.getElementById('linkInput').value = link;
+      document.getElementById('linkOpen').href = link;
+      document.getElementById('linkModal').classList.add('open');
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось подготовить ссылку');
+    }
+  }
+
+  function closeLinkModal() {
+    document.getElementById('linkModal').classList.remove('open');
+  }
+
+  function copyLinkValue() {
+    const input = document.getElementById('linkInput');
+    if (!input || !input.value) return;
+
+    input.select();
+    input.setSelectionRange(0, input.value.length);
+
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) {}
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(input.value)
+        .then(() => toast('Ссылка скопирована'))
+        .catch(() => toast(copied ? 'Ссылка скопирована' : 'Не удалось скопировать'));
+    } else {
+      toast(copied ? 'Ссылка скопирована' : 'Не удалось скопировать');
+    }
+  }
+
+  function downloadCurrentShareHtml() {
+    if (!currentSharePayload) return toast('Нет данных для экспорта');
+    try {
+      const html = buildStandaloneHtml(currentSharePayload);
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (currentSharePayload.title || 'presentation') + '.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось скачать HTML');
+    }
+  }
+
+  function downloadCurrentShareJson() {
+    if (!currentSharePayload) return toast('Нет данных для экспорта');
+    try {
+      const blob = new Blob([JSON.stringify(currentSharePayload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (currentSharePayload.title || 'presentation') + '.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось скачать JSON');
+    }
+  }
+
+  /* ============ ВСТАВКА JSON ============ */
+  function openPasteJsonModal() {
+    const area = document.getElementById('pasteJsonArea');
+    if (area) area.value = '';
+    document.getElementById('pasteJsonModal').classList.add('open');
+    setTimeout(() => { if (area) area.focus(); }, 50);
+  }
+
+  function closePasteJsonModal() {
+    document.getElementById('pasteJsonModal').classList.remove('open');
+  }
+
+  async function confirmPasteJson() {
+    const area = document.getElementById('pasteJsonArea');
+    const raw = (area ? area.value : '').trim();
+    if (!raw) return toast('Вставьте JSON');
+
+    let obj;
+    try {
+      obj = JSON.parse(raw);
+    } catch (e) {
+      return toast('Некорректный JSON');
+    }
+
+    const ok = await importObject(obj);
+    if (ok) closePasteJsonModal();
+  }
+
+  /* ============ ИМПОРТ ФАЙЛОВ ============ */
+  async function importObject(obj) {
+    if (!obj || typeof obj !== 'object') {
+      toast('Неверный формат данных');
+      return false;
+    }
+
+    const s = getSession();
+    const slides = Array.isArray(obj.slides) ? obj.slides : [];
+    const exists = obj.id && allFiles.some(f => f.id === obj.id);
+
+    const newFile = {
+      id: (obj.id && !exists)
+        ? String(obj.id)
+        : 'pres_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      type: 'slides',
+      title: obj.title || 'Импортированная презентация',
+      date: Date.now(),
+      color: typeof obj.color === 'number' ? obj.color : 0,
+      owner: s ? s.username : undefined,
+      slides: slides.length
+        ? slides
+        : [{ background: DEFAULT_BG, elements: [] }]
+    };
+
+    try {
+      await persistFile(newFile);
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось сохранить импорт');
+      return false;
+    }
+
+    await refreshFiles();
+    toast('Презентация импортирована');
+    return true;
+  }
+
+  async function importPresentationFile(event) {
+    const input = event.target;
+    const fileObj = input.files && input.files[0];
+    input.value = '';
+    if (!fileObj) return;
+
+    try {
+      const text = await fileObj.text();
+      const trimmed = text.trim();
+      let obj;
+
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        obj = JSON.parse(trimmed);
+      } else {
+        const m = trimmed.match(/<script[^>]*id=["']wp-data["'][^>]*>([\s\S]*?)<\/script>/i);
+        if (m) {
+          obj = JSON.parse(m[1].trim());
+        } else {
+          const m2 = trimmed.match(/<script[^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/i);
+          if (m2) obj = JSON.parse(m2[1].trim());
+          else throw new Error('JSON не найден в HTML');
+        }
+      }
+
+      if (Array.isArray(obj)) {
+        for (const item of obj) await importObject(item);
+      } else {
+        await importObject(obj);
+      }
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось импортировать файл');
+    }
+  }
+
+  /* ============ ОБНОВЛЕНИЕ СПИСКА ============ */
+  async function refreshFiles() {
+    try {
+      await loadAllFiles();
+    } catch (e) {
+      console.error(e);
+      allFiles = [];
+      toast('Не удалось загрузить файлы');
+    }
+    renderRecentFiles();
+  }
+
+  /* ============ СТАРТ ============ */
+  (async function init() {
+    renderUserBox();
+    renderTemplates();
+
+    const searchEl = document.getElementById('search');
+    if (searchEl) searchEl.addEventListener('input', renderRecentFiles);
+
+    await refreshFiles();
+  })();
+</script>
+</body>
+</html>
