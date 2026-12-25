@@ -24,233 +24,127 @@
   .title-input[readonly]{background:transparent;border-color:transparent;cursor:default}
   .save-status{font-size:12.5px;color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:6px}
   .save-dot{width:7px;height:7px;border-radius:50%;background:#10b981}
-  .user-mini{font-size:12.5px;color:var(--muted);padding:6px 10px;background:#f7f8fc;
-    border-radius:8px;white-space:nowrap;margin-left:8px;max-width:160px;
-    overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center}
-  .user-mini a{color:var(--orange);text-decoration:none;font-weight:600}
+  .user-mini{font-size:12.5px;color:var(--muted);padding:6px 10px;border-radius:8px;background:#f7f8fc}
 
-  .v-badge{display:inline-block;vertical-align:-3px;margin-left:3px;flex-shrink:0}
-
-  .editor-body{flex:1;display:flex;min-height:0}
-
-  .slides-panel{width:190px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);
-    display:flex;flex-direction:column;overflow:hidden}
-  .slides-list{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
-  .slide-thumb{position:relative;aspect-ratio:16/9;border-radius:8px;border:2px solid var(--border);
-    cursor:pointer;overflow:hidden;background:#fff;transition:.15s;flex-shrink:0;background-size:cover!important;background-position:center!important}
-  .slide-thumb:hover{border-color:#cfd4e0}
-  .slide-thumb.active{border-color:var(--orange);box-shadow:0 0 0 3px rgba(228,77,38,.15)}
-  .slide-thumb-num{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.55);color:#fff;
-    font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px}
-  .slide-thumb-del{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:6px;
-    border:none;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:11px;display:none;place-items:center}
-  .slide-thumb:hover .slide-thumb-del{display:grid}
-  .slide-thumb-del:hover{background:#b91c1c}
-  .slides-panel-footer{padding:12px;border-top:1px solid var(--border);flex-shrink:0}
-  .add-slide-btn{width:100%;padding:10px;border-radius:9px;border:1px dashed #cfd4e0;background:#fff;
-    color:var(--text);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
-  .add-slide-btn:hover{border-color:var(--orange);color:var(--orange);background:#fff7f4}
-
-  .canvas-area{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
-  .toolbar{height:48px;flex-shrink:0;display:flex;align-items:center;gap:8px;padding:0 16px;
-    background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
-  .tool-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;
-    border:1px solid var(--border);background:#fff;color:var(--text);font-size:13.5px;font-weight:600;
-    cursor:pointer;font-family:inherit;white-space:nowrap;transition:.15s;text-decoration:none}
+  .toolbar{height:52px;flex-shrink:0;display:flex;align-items:center;gap:8px;
+    padding:0 16px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
+  .tool-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;
+    border:1px solid var(--border);background:#fff;color:var(--text);font-size:13px;
+    font-weight:600;font-family:inherit;cursor:pointer;transition:.15s;white-space:nowrap}
   .tool-btn:hover{background:#f0f2f8;border-color:#cfd4e0}
+  .tool-btn.primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none;
+    box-shadow:0 4px 12px rgba(228,77,38,.3)}
+  .tool-btn.primary:hover{transform:translateY(-1px)}
   .tool-btn.danger{color:#b91c1c}
-  .tool-btn.danger:hover{background:#fef2f2;border-color:#fecaca}
-  .tool-btn.present-btn{
-    background:linear-gradient(135deg,#ff7a45,#e44d26);
-    color:#fff;border:none;box-shadow:0 4px 12px rgba(228,77,38,.3);
-  }
-  .tool-btn.present-btn:hover{
-    background:linear-gradient(135deg,#ff7a45,#e44d26);
-    transform:translateY(-1px);box-shadow:0 6px 16px rgba(228,77,38,.4);
-  }
-  .tool-spacer{flex:1}
-  .slide-wrap{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
-    background:repeating-conic-gradient(#e9ecf3 0% 25%,#f7f8fc 0% 50%) 50%/24px 24px}
-  .slide{width:1280px;height:720px;position:relative;flex-shrink:0;transform-origin:center center;
-    box-shadow:0 12px 40px rgba(20,30,60,.18);border-radius:6px;overflow:hidden;background:#fff}
+  .tool-btn.danger:hover{background:#fef2f2}
 
-  .slide-el{position:absolute;cursor:move;user-select:none;border:2px solid transparent;
-    border-radius:4px;transition:border-color .1s}
-  .slide-el.selected{border-color:var(--orange);box-shadow:0 0 0 1px rgba(228,77,38,.2)}
-  .slide-el-text{display:flex;align-items:center;padding:6px 10px;overflow:visible;
-    line-height:1.25;word-break:break-word;white-space:pre-wrap}
-  .text-content{
-    width:100%;outline:none;white-space:pre-wrap;word-break:break-word;line-height:1.25;
-    min-height:1em;
-  }
-  .slide-el-text.editing,
-  .slide-el-text.editing .text-content{
-    user-select:text !important;
-    -webkit-user-select:text !important;
-    cursor:text;
-  }
-  .slide-el-image img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px;pointer-events:none}
-  .resize-handle{position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;border-radius:50%;
-    background:var(--orange);border:2px solid #fff;cursor:nwse-resize;display:none;
-    box-shadow:0 1px 4px rgba(0,0,0,.2)}
-  .slide-el.selected .resize-handle{display:block}
+  .workspace{flex:1;display:flex;min-height:0;overflow:hidden}
+  .slide-panel{width:220px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);
+    overflow-y:auto;padding:12px}
+  .slide-thumb{position:relative;margin-bottom:10px;border-radius:8px;overflow:hidden;
+    border:2px solid transparent;cursor:pointer;transition:.15s;background:#fff}
+  .slide-thumb:hover{border-color:#ffb08a}
+  .slide-thumb.active{border-color:var(--orange);box-shadow:0 0 0 3px rgba(228,77,38,.15)}
+  .slide-thumb-inner{aspect-ratio:16/9;background:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:12px;color:var(--muted);position:relative}
+  .slide-num{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.5);color:#fff;
+    font-size:11px;padding:2px 6px;border-radius:4px}
+  .slide-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:6px;
+    border:none;background:rgba(255,255,255,.9);cursor:pointer;font-size:11px;color:#b91c1c;
+    display:grid;place-items:center;opacity:0;transition:.15s}
+  .slide-thumb:hover .slide-del{opacity:1}
 
-  body.readonly .slide-el{cursor:default}
-  body.readonly .slide-el.selected{border-color:transparent;box-shadow:none}
-  body.readonly .resize-handle{display:none!important}
-  body.readonly .toolbar .tool-btn:not(.present-btn):not(#saveCopyBtn):not(.share-btn){display:none}
+  .canvas-area{flex:1;display:flex;flex-direction:column;min-width:0;background:#e9ecf3;
+    align-items:center;justify-content:center;padding:24px;overflow:auto}
+  .canvas-wrap{position:relative;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);
+    border-radius:4px;overflow:hidden}
+  .canvas{width:1280px;height:720px;position:relative;transform-origin:top left}
+  .canvas .el{position:absolute;border-radius:4px;cursor:move;user-select:none}
+  .canvas .el.selected{outline:2px solid var(--orange);outline-offset:2px}
+  .canvas .el.text{display:flex;align-items:center;padding:6px 10px;line-height:1.25;
+    word-break:break-word;white-space:pre-wrap}
+  .canvas .el.image img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .resize-handle{position:absolute;width:10px;height:10px;border-radius:2px;
+    background:#fff;border:2px solid var(--orange);z-index:5}
+  .resize-handle.se{right:-5px;bottom:-5px;cursor:nwse-resize}
+  .resize-handle.sw{left:-5px;bottom:-5px;cursor:nesw-resize}
+  .resize-handle.ne{right:-5px;top:-5px;cursor:nesw-resize}
+  .resize-handle.nw{left:-5px;top:-5px;cursor:nwse-resize}
 
-  .modal-overlay{position:fixed;inset:0;background:rgba(20,30,60,.45);display:none;
-    align-items:center;justify-content:center;z-index:100;padding:20px}
-  .modal-overlay.open{display:flex}
-  .modal{background:#fff;border-radius:16px;width:100%;max-width:620px;max-height:85vh;
-    overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.3)}
-  .modal-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;
-    align-items:center;justify-content:space-between}
-  .modal-head h3{font-size:17px;font-weight:700}
-  .modal-close{width:32px;height:32px;border-radius:8px;border:none;background:#f0f2f8;cursor:pointer;
-    font-size:15px;color:var(--muted);display:grid;place-items:center}
-  .modal-close:hover{background:#e2e5ee}
-  .modal-tabs{display:flex;gap:4px;padding:12px 22px 0;border-bottom:1px solid var(--border)}
-  .modal-tab{padding:9px 14px;border:none;background:none;font-size:13.5px;font-weight:600;
-    font-family:inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;
-    margin-bottom:-1px;transition:.15s}
-  .modal-tab:hover{color:var(--text)}
-  .modal-tab.active{color:var(--orange);border-bottom-color:var(--orange)}
-  .modal-body{padding:20px 22px;overflow-y:auto;flex:1}
-  .bg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-  .bg-swatch{aspect-ratio:16/10;border-radius:9px;cursor:pointer;border:2px solid transparent;
-    background-size:cover;background-position:center;transition:.15s;position:relative;overflow:hidden}
-  .bg-swatch:hover{transform:scale(1.03);border-color:#cfd4e0}
-  .bg-swatch.active{border-color:var(--orange)}
-  .bg-swatch-label{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,.65));
-    color:#fff;font-size:11px;padding:14px 8px 5px;font-weight:600;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .custom-color-row{display:flex;gap:10px;align-items:center;margin-bottom:14px}
-  .custom-color-row label{font-size:13px;color:var(--muted);font-weight:500}
-  .color-input{width:48px;height:36px;border-radius:8px;border:1px solid var(--border);
-    cursor:pointer;padding:2px;background:#fff}
-  .upload-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;
-    border:1px dashed #cfd4e0;background:#fff;font-size:13.5px;font-weight:600;font-family:inherit;
-    color:var(--text);cursor:pointer;transition:.15s}
-  .upload-btn:hover{border-color:var(--orange);color:var(--orange);background:#fff7f4}
+  .props-panel{width:260px;flex-shrink:0;background:#fff;border-left:1px solid var(--border);
+    overflow-y:auto;padding:16px}
+  .props-panel h4{font-size:13px;font-weight:700;margin-bottom:10px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.5px}
+  .prop-row{margin-bottom:12px}
+  .prop-row label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+  .prop-row input[type="text"],.prop-row input[type="number"],.prop-row select,.prop-row textarea{
+    width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);
+    font-size:13px;font-family:inherit;color:var(--text);background:#f7f8fc;outline:none;transition:.15s}
+  .prop-row input:focus,.prop-row select:focus,.prop-row textarea:focus{
+    border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1);background:#fff}
+  .prop-row textarea{resize:vertical;min-height:70px}
+  .prop-row input[type="color"]{width:100%;height:36px;border-radius:8px;border:1px solid var(--border);
+    cursor:pointer;background:#fff;padding:2px}
+  .prop-row input[type="range"]{width:100%}
+  .prop-actions{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+  .prop-actions .tool-btn{flex:1;min-width:90px;justify-content:center}
 
-  .share-hint{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45}
-  #shareInput{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--border);
-    font-size:12px;font-family:ui-monospace,Menlo,monospace;background:#f7f8fc;
-    outline:none;color:var(--text);word-break:break-all}
-  .share-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-
-  .slideshow{
-    position:fixed;inset:0;z-index:500;background:#05070d;
-    display:none;flex-direction:column;align-items:center;justify-content:center;
-    user-select:none;
-  }
-  .slideshow.open{display:flex}
-  .ss-stage{
-    position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;
-    overflow:hidden;min-height:0;
-  }
-  .ss-slide{
-    width:1280px;height:720px;position:relative;flex-shrink:0;
-    transform-origin:center center;overflow:hidden;background:#fff;
-    box-shadow:0 20px 80px rgba(0,0,0,.65);border-radius:4px;
-  }
-  .ss-el{position:absolute;border-radius:4px}
-  .ss-el-text{
-    display:flex;align-items:center;padding:6px 10px;overflow:visible;
-    line-height:1.25;word-break:break-word;white-space:pre-wrap;
-  }
-  .ss-el-image img{
-    width:100%;height:100%;object-fit:cover;display:block;border-radius:2px;
-  }
-  .ss-top{
-    position:absolute;top:0;left:0;right:0;padding:14px 18px;
-    display:flex;align-items:center;justify-content:space-between;
-    background:linear-gradient(rgba(0,0,0,.5),transparent);
-    z-index:10;pointer-events:none;
-  }
-  .ss-top > *{pointer-events:auto}
-  .ss-title{
-    color:rgba(255,255,255,.88);font-size:13.5px;font-weight:600;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw;
-  }
-  .ss-close{
-    width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
-    background:rgba(0,0,0,.45);color:#fff;cursor:pointer;font-size:16px;
-    display:grid;place-items:center;transition:.15s;
-  }
-  .ss-close:hover{background:rgba(228,77,38,.85);border-color:transparent}
-  .ss-nav{
-    position:absolute;top:50%;transform:translateY(-50%);
-    width:48px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
-    background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:26px;
-    display:grid;place-items:center;transition:.15s;z-index:10;
-  }
-  .ss-nav:hover{background:rgba(255,255,255,.18)}
-  .ss-nav:disabled{opacity:.25;cursor:default}
-  .ss-nav.prev{left:16px}
-  .ss-nav.next{right:16px}
-  .ss-bottom{
-    position:absolute;left:0;right:0;bottom:0;padding:14px 20px;
-    display:flex;align-items:center;justify-content:center;gap:16px;
-    background:linear-gradient(transparent,rgba(0,0,0,.55));
-    color:#fff;font-size:13.5px;z-index:10;pointer-events:none;
-  }
-  .ss-counter{
-    padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.45);
-    font-weight:600;font-variant-numeric:tabular-nums;
-  }
-  .ss-progress{
-    position:absolute;left:0;bottom:0;height:3px;width:0;
-    background:linear-gradient(90deg,#ff7a45,#e44d26);
-    transition:width .25s ease;z-index:11;
-  }
-
-  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);background:#1a1f36;
-    color:#fff;padding:13px 22px;border-radius:11px;font-size:14px;font-weight:500;
-    box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transition:.3s;z-index:600;pointer-events:none}
+  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
+    background:#1a1f36;color:#fff;padding:13px 22px;border-radius:11px;
+    font-size:14px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);
+    opacity:0;transition:.3s;z-index:200;pointer-events:none}
   .toast.show{transform:translate(-50%,0);opacity:1}
 
-  @media (max-width:720px){
-    .slides-panel{width:120px}
-    .title-input{max-width:none}
-    .user-mini{display:none}
-  }
+  .modal-overlay{position:fixed;inset:0;background:rgba(20,30,60,.45);
+    display:none;align-items:center;justify-content:center;z-index:150;padding:20px}
+  .modal-overlay.open{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:540px;
+    box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden}
+  .modal-head{padding:16px 20px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between}
+  .modal-head h3{font-size:16px;font-weight:700}
+  .modal-close{width:30px;height:30px;border-radius:8px;border:none;background:#f0f2f8;
+    cursor:pointer;font-size:14px;color:var(--muted);display:grid;place-items:center}
+  .modal-close:hover{background:#e2e5ee}
+  .modal-body{padding:18px 20px}
+  .modal-body p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45}
+  .modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .lm-btn{flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid var(--border);
+    background:#fff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;
+    text-decoration:none;color:var(--text);text-align:center;display:inline-flex;
+    align-items:center;justify-content:center;transition:.15s}
+  .lm-btn.primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none}
+  .lm-btn:hover{transform:translateY(-1px)}
 </style>
 </head>
 <body>
 
-<header class="editor-header">
-  <button class="back-btn" onclick="goBack()" title="Назад к файлам">←</button>
-  <input id="titleInput" class="title-input" value="Презентация">
-  <div class="save-status"><span class="save-dot"></span><span id="saveText">Сохранено</span></div>
-  <div class="user-mini" id="userMini"></div>
-</header>
+<div class="editor-header">
+  <button class="back-btn" onclick="location.href='index.html'">←</button>
+  <input class="title-input" id="titleInput" type="text" placeholder="Название презентации">
+  <div class="save-status"><span class="save-dot" id="saveDot"></span><span id="saveText">Сохранено</span></div>
+  <span class="user-mini" id="userMini"></span>
+</div>
 
-<div class="editor-body">
-  <aside class="slides-panel">
-    <div class="slides-list" id="slidesList"></div>
-    <div class="slides-panel-footer">
-      <button class="add-slide-btn" onclick="addSlide()">+ Слайд</button>
-    </div>
-  </aside>
+<div class="toolbar">
+  <button class="tool-btn primary" onclick="addSlide()">+ Слайд</button>
+  <button class="tool-btn" onclick="addElement('text')">T Текст</button>
+  <button class="tool-btn" onclick="addElement('image')">🖼 Картинка</button>
+  <button class="tool-btn" onclick="openBgModal()">🎨 Фон</button>
+  <button class="tool-btn" onclick="openShareModal()">🔗 Поделиться</button>
+  <button class="tool-btn" onclick="startPresentation()">▶ Запустить</button>
+  <button class="tool-btn" onclick="saveCopy()">💾 Сохранить копию</button>
+  <button class="tool-btn danger" onclick="deleteSelected()">🗑 Удалить элемент</button>
+</div>
 
-  <main class="canvas-area">
-    <div class="toolbar">
-      <button class="tool-btn" onclick="addText()">T&nbsp; Текст</button>
-      <button class="tool-btn" onclick="addImagePrompt()">🖼&nbsp; Картинка</button>
-      <button class="tool-btn" onclick="openBgModal()">🎨&nbsp; Фон</button>
-      <button class="tool-btn share-btn" onclick="openShareModal()">🔗&nbsp; Поделиться</button>
-      <button class="tool-btn present-btn" onclick="startSlideshow()">▶&nbsp; Запустить</button>
-      <button class="tool-btn" id="saveCopyBtn" onclick="saveSharedCopy()" style="display:none">💾&nbsp; Сохранить копию</button>
-      <div class="tool-spacer"></div>
-      <button class="tool-btn danger" id="delElBtn" onclick="deleteSelected()" style="display:none">Удалить элемент</button>
+<div class="workspace">
+  <div class="slide-panel" id="slidePanel"></div>
+  <div class="canvas-area" id="canvasArea">
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="canvas" id="canvas"></div>
     </div>
-    <div class="slide-wrap" id="slideWrap">
-      <div class="slide" id="slide"></div>
-    </div>
-  </main>
+  </div>
+  <div class="props-panel" id="propsPanel"></div>
 </div>
 
 <div class="modal-overlay" id="bgModal">
@@ -259,1573 +153,340 @@
       <h3>Фон слайда</h3>
       <button class="modal-close" onclick="closeBgModal()">✕</button>
     </div>
-    <div class="modal-tabs">
-      <button class="modal-tab active" data-tab="photos" onclick="switchTab('photos')">Фото</button>
-      <button class="modal-tab" data-tab="gradients" onclick="switchTab('gradients')">Градиенты</button>
-      <button class="modal-tab" data-tab="colors" onclick="switchTab('colors')">Цвета</button>
-      <button class="modal-tab" data-tab="upload" onclick="switchTab('upload')">Загрузить</button>
+    <div class="modal-body">
+      <p>Выберите тип фона и настройте его.</p>
+      <div id="bgModalContent"></div>
+      <div class="modal-actions">
+        <button class="lm-btn primary" onclick="applyBg()">Применить</button>
+        <button class="lm-btn" onclick="closeBgModal()">Отмена</button>
+      </div>
     </div>
-    <div class="modal-body" id="bgModalBody"></div>
   </div>
 </div>
 
 <div class="modal-overlay" id="shareModal">
-  <div class="modal" style="max-width:540px">
+  <div class="modal">
     <div class="modal-head">
       <h3>Поделиться презентацией</h3>
       <button class="modal-close" onclick="closeShareModal()">✕</button>
     </div>
     <div class="modal-body">
-      <p class="share-hint" id="shareHint">Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.</p>
-      <input id="shareInput" readonly onclick="this.select()">
-      <div class="share-actions">
-        <button class="tool-btn" style="flex:1;justify-content:center" onclick="copyShareLink()">Копировать ссылку</button>
-        <a class="tool-btn" id="shareOpen" target="_blank" rel="noopener"
-           style="flex:1;justify-content:center">Открыть</a>
-        <button class="tool-btn" style="flex:1;justify-content:center" onclick="downloadShareHtml()">Скачать HTML</button>
-        <button class="tool-btn" style="flex:1;justify-content:center" onclick="downloadShareJson()">Скачать .json</button>
+      <p id="shareHint">Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.</p>
+      <input id="shareLink" readonly onclick="this.select()">
+      <div class="modal-actions">
+        <button class="lm-btn primary" onclick="copyShareLink()">Копировать ссылку</button>
+        <a class="lm-btn" id="shareOpen" target="_blank" rel="noopener">Открыть</a>
+        <button class="lm-btn" onclick="downloadShareHtml()">Скачать HTML</button>
+        <button class="lm-btn" onclick="downloadShareJson()">Скачать .json</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="slideshow" id="slideshow">
-  <div class="ss-top">
-    <div class="ss-title" id="ssTitle"></div>
-    <button class="ss-close" onclick="exitSlideshow()" title="Выйти (Esc)">✕</button>
-  </div>
-  <div class="ss-stage" id="ssStage">
-    <button class="ss-nav prev" id="ssPrev" onclick="slideshowPrev()" title="Назад (←)">‹</button>
-    <div class="ss-slide" id="ssSlide"></div>
-    <button class="ss-nav next" id="ssNext" onclick="slideshowNext()" title="Вперёд (→)">›</button>
-  </div>
-  <div class="ss-bottom">
-    <span class="ss-counter" id="ssCounter">1 / 1</span>
-  </div>
-  <div class="ss-progress" id="ssProgress"></div>
-</div>
-
-<input type="file" id="fileInput" accept="image/*" style="display:none">
 <div class="toast" id="toast"></div>
 
 <script src="db.js"></script>
+<script src="storage-fix.js"></script>
 <script>
-const VERIFIED_IN_CODE = ['Иван Богатырев'];
-const BADGE_SVG = `<svg class="v-badge" viewBox="0 0 24 24" width="16" height="16" aria-label="Подтверждённый аккаунт"><path fill="#1d9bf0" d="M12 1.8l2.4 2.1 3.2-.3 1 3.1 2.8 1.6-1 3.1 1 3.1-2.8 1.6-1 3.1-3.2-.3L12 22.2l-2.4-2.1-3.2.3-1-3.1L2.6 15.7l1-3.1-1-3.1 2.8-1.6 1-3.1 3.2.3L12 1.8z"/><path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.4 12.3l2.3 2.3 4.9-4.9"/></svg>`;
+  /* ============ СОСТОЯНИЕ ============ */
+  const SLIDE_W = 1280, SLIDE_H = 720;
+  let file = null;
+  let slides = [];
+  let currentSlide = 0;
+  let selectedEl = null;
+  let dirty = false;
 
-const SLIDE_W = 1280, SLIDE_H = 720;
-const LS_SESSION = 'wp_session';
-
-const GRADIENTS = [
-  'linear-gradient(135deg,#667eea,#764ba2)',
-  'linear-gradient(135deg,#f093fb,#f5576c)',
-  'linear-gradient(135deg,#4facfe,#00f2fe)',
-  'linear-gradient(135deg,#43e97b,#38f9d7)',
-  'linear-gradient(135deg,#fa709a,#fee140)',
-  'linear-gradient(135deg,#30cfd0,#330867)',
-  'linear-gradient(135deg,#a8edea,#fed6e3)',
-  'linear-gradient(135deg,#ff9a9e,#fecfef)',
-  'linear-gradient(135deg,#ffecd2,#fcb69f)',
-  'linear-gradient(135deg,#f6d365,#fda085)',
-  'linear-gradient(135deg,#2b5876,#4e4376)',
-  'linear-gradient(135deg,#0f2027,#203a43,#2c5364)',
-];
-
-const SOLID_COLORS = [
-  '#ffffff','#f7f8fc','#1a1f36','#e44d26','#2b579a','#059669',
-  '#7c3aed','#f59e0b','#db2777','#000000','#fef3c7','#dbeafe',
-];
-
-const toSvgUrl = svg => 'data:image/svg+xml;base64,' + btoa(svg);
-
-const PHOTO_BACKGROUNDS = [
-  {
-    name: 'Закат в горах',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1e1b4b"/>
-          <stop offset="45%" stop-color="#7c3aed"/>
-          <stop offset="78%" stop-color="#f97316"/>
-          <stop offset="100%" stop-color="#fde68a"/>
-        </linearGradient>
-        <radialGradient id="sun1" cx="72%" cy="56%" r="26%">
-          <stop offset="0%" stop-color="#fff7ed" stop-opacity="0.95"/>
-          <stop offset="45%" stop-color="#fdba74" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#s1)"/>
-      <rect width="1600" height="1000" fill="url(#sun1)"/>
-      <circle cx="1150" cy="560" r="85" fill="#fff7ed" opacity="0.9"/>
-      <polygon points="0,780 280,520 560,720 860,470 1160,700 1380,540 1600,740 1600,1000 0,1000" fill="#4c1d95" opacity="0.85"/>
-      <polygon points="0,860 340,650 640,810 980,600 1280,790 1600,660 1600,1000 0,1000" fill="#2e1065" opacity="0.92"/>
-      <polygon points="0,930 440,790 820,900 1240,750 1600,860 1600,1000 0,1000" fill="#13072e"/>
-    </svg>`)
-  },
-  {
-    name: 'Океан и волны',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0f2027"/>
-          <stop offset="55%" stop-color="#2c5364"/>
-          <stop offset="100%" stop-color="#f6d365"/>
-        </linearGradient>
-        <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0369a1"/>
-          <stop offset="45%" stop-color="#0c4a6e"/>
-          <stop offset="100%" stop-color="#082f49"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="520" fill="url(#sky2)"/>
-      <circle cx="800" cy="500" r="110" fill="#fef3c7" opacity="0.85"/>
-      <rect y="500" width="1600" height="500" fill="url(#sea2)"/>
-      <ellipse cx="800" cy="520" rx="260" ry="24" fill="#fde68a" opacity="0.55"/>
-      <path d="M0 620 Q 260 560 520 630 T 1040 610 T 1600 640 L1600 720 L0 720 Z" fill="#0284c7" opacity="0.45"/>
-      <path d="M0 740 Q 320 680 640 750 T 1280 730 T 1600 760 L1600 840 L0 840 Z" fill="#0ea5e9" opacity="0.3"/>
-      <path d="M0 870 Q 400 810 800 880 T 1600 860 L1600 1000 L0 1000 Z" fill="#082f49" opacity="0.85"/>
-    </svg>`)
-  },
-  {
-    name: 'Ночное небо',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="n3" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#020111"/>
-          <stop offset="55%" stop-color="#18162e"/>
-          <stop offset="100%" stop-color="#312e81"/>
-        </linearGradient>
-        <radialGradient id="mw3" cx="55%" cy="35%" r="45%">
-          <stop offset="0%" stop-color="#818cf8" stop-opacity="0.35"/>
-          <stop offset="60%" stop-color="#4f46e5" stop-opacity="0.1"/>
-          <stop offset="100%" stop-color="#000" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#n3)"/>
-      <rect width="1600" height="1000" fill="url(#mw3)"/>
-      <g fill="#fff">
-        <circle cx="180" cy="160" r="2.2" opacity="0.9"/><circle cx="340" cy="90" r="1.5" opacity="0.7"/>
-        <circle cx="520" cy="210" r="2.5" opacity="0.85"/><circle cx="720" cy="120" r="1.8" opacity="0.8"/>
-        <circle cx="910" cy="190" r="2.8" opacity="0.95"/><circle cx="1120" cy="95" r="1.6" opacity="0.7"/>
-        <circle cx="1320" cy="170" r="2.1" opacity="0.85"/><circle cx="1460" cy="240" r="1.7" opacity="0.75"/>
-        <circle cx="260" cy="340" r="1.9" opacity="0.8"/><circle cx="610" cy="330" r="2.3" opacity="0.9"/>
-        <circle cx="840" cy="290" r="1.6" opacity="0.75"/><circle cx="1050" cy="360" r="2.4" opacity="0.9"/>
-        <circle cx="1240" cy="300" r="1.8" opacity="0.8"/><circle cx="420" cy="460" r="1.5" opacity="0.65"/>
-        <circle cx="780" cy="440" r="2" opacity="0.85"/><circle cx="1180" cy="470" r="1.7" opacity="0.7"/>
-      </g>
-      <polygon points="0,820 300,610 620,790 920,570 1230,780 1600,640 1600,1000 0,1000" fill="#0b0c16"/>
-      <polygon points="0,900 380,760 760,890 1150,720 1600,860 1600,1000 0,1000" fill="#04040a"/>
-    </svg>`)
-  },
-  {
-    name: 'Лес в тумане',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="f4" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#d1fae5"/>
-          <stop offset="45%" stop-color="#34d399"/>
-          <stop offset="80%" stop-color="#065f46"/>
-          <stop offset="100%" stop-color="#022c22"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#f4)"/>
-      <ellipse cx="800" cy="620" rx="900" ry="120" fill="#ecfdf5" opacity="0.35"/>
-      <polygon points="0,1000 120,540 240,1000" fill="#064e3b" opacity="0.75"/>
-      <polygon points="200,1000 360,480 520,1000" fill="#065f46" opacity="0.8"/>
-      <polygon points="460,1000 640,430 820,1000" fill="#047857" opacity="0.85"/>
-      <polygon points="760,1000 940,460 1120,1000" fill="#065f46" opacity="0.8"/>
-      <polygon points="1060,1000 1240,500 1420,1000" fill="#064e3b" opacity="0.75"/>
-      <polygon points="1300,1000 1460,550 1600,1000" fill="#022c22" opacity="0.9"/>
-      <ellipse cx="800" cy="740" rx="950" ry="110" fill="#a7f3d0" opacity="0.28"/>
-      <polygon points="0,1000 240,740 480,1000" fill="#022c22" opacity="0.92"/>
-      <polygon points="420,1000 680,700 940,1000" fill="#022c22" opacity="0.95"/>
-      <polygon points="880,1000 1160,720 1440,1000" fill="#022c22" opacity="0.92"/>
-    </svg>`)
-  },
-  {
-    name: 'Северное сияние',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="a5" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#03001e"/>
-          <stop offset="60%" stop-color="#1e1b4b"/>
-          <stop offset="100%" stop-color="#0f172a"/>
-        </linearGradient>
-        <linearGradient id="aur1" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#34d399" stop-opacity="0"/>
-          <stop offset="30%" stop-color="#34d399" stop-opacity="0.85"/>
-          <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.85"/>
-          <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
-        </linearGradient>
-        <filter id="blur5"><feGaussianBlur stdDeviation="18"/></filter>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#a5)"/>
-      <g filter="url(#blur5)">
-        <path d="M-100 340 Q 400 120 820 320 T 1700 260 L1700 460 Q 1200 420 820 480 T -100 440 Z" fill="url(#aur1)"/>
-        <path d="M-100 500 Q 450 300 900 480 T 1700 420 L1700 600 Q 1150 560 780 640 T -100 580 Z" fill="url(#aur1)" opacity="0.7"/>
-      </g>
-      <g fill="#fff">
-        <circle cx="220" cy="150" r="2" opacity="0.8"/><circle cx="560" cy="90" r="1.5" opacity="0.7"/>
-        <circle cx="880" cy="130" r="2.2" opacity="0.85"/><circle cx="1220" cy="80" r="1.7" opacity="0.75"/>
-        <circle cx="1420" cy="190" r="2" opacity="0.8"/><circle cx="690" cy="230" r="1.4" opacity="0.65"/>
-      </g>
-      <polygon points="0,860 380,680 760,840 1140,660 1600,820 1600,1000 0,1000" fill="#090d16"/>
-    </svg>`)
-  },
-  {
-    name: 'Пустыня',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="d6" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#fef3c7"/>
-          <stop offset="50%" stop-color="#fdba74"/>
-          <stop offset="100%" stop-color="#fb923c"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#d6)"/>
-      <circle cx="1180" cy="310" r="120" fill="#fffbeb" opacity="0.9"/>
-      <path d="M0 640 Q 400 520 800 660 T 1600 600 L1600 1000 L0 1000 Z" fill="#d97706"/>
-      <path d="M0 740 Q 460 600 920 760 T 1600 700 L1600 1000 L0 1000 Z" fill="#b45309"/>
-      <path d="M0 840 Q 520 720 1040 860 T 1600 810 L1600 1000 L0 1000 Z" fill="#92400e"/>
-      <path d="M0 920 Q 560 820 1120 940 T 1600 900 L1600 1000 L0 1000 Z" fill="#78350f"/>
-    </svg>`)
-  },
-  {
-    name: 'Абстракция Mesh',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <filter id="blur7"><feGaussianBlur stdDeviation="110"/></filter>
-      </defs>
-      <rect width="1600" height="1000" fill="#0f0c29"/>
-      <g filter="url(#blur7)">
-        <circle cx="420" cy="320" r="260" fill="#ff0080" opacity="0.75"/>
-        <circle cx="1120" cy="280" r="280" fill="#7928ca" opacity="0.75"/>
-        <circle cx="820" cy="720" r="300" fill="#00d2ff" opacity="0.65"/>
-        <circle cx="1320" cy="760" r="220" fill="#ff8a00" opacity="0.6"/>
-      </g>
-    </svg>`)
-  },
-  {
-    name: 'Тропический закат',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="t8" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2b1055"/>
-          <stop offset="45%" stop-color="#dd2476"/>
-          <stop offset="75%" stop-color="#ff512f"/>
-          <stop offset="100%" stop-color="#fde68a"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="620" fill="url(#t8)"/>
-      <circle cx="800" cy="580" r="110" fill="#fff7ed" opacity="0.9"/>
-      <rect y="620" width="1600" height="380" fill="#311042"/>
-      <rect x="720" y="630" width="160" height="280" fill="#fde68a" opacity="0.35"/>
-      <ellipse cx="800" cy="730" rx="280" ry="18" fill="#fb923c" opacity="0.45"/>
-      <ellipse cx="800" cy="820" rx="220" ry="14" fill="#fb923c" opacity="0.3"/>
-      <path d="M0 1000 L0 860 Q 240 790 480 880 L480 1000 Z" fill="#0f0518"/>
-      <path d="M360 870 Q 370 780 400 720" stroke="#0f0518" stroke-width="16" fill="none"/>
-    </svg>`)
-  },
-  {
-    name: 'Зимние горы',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="w9" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#dbeafe"/>
-          <stop offset="50%" stop-color="#93c5fd"/>
-          <stop offset="100%" stop-color="#3b82f6"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#w9)"/>
-      <polygon points="0,860 320,460 620,760 960,380 1280,740 1600,500 1600,1000 0,1000" fill="#1e3a8a" opacity="0.85"/>
-      <polygon points="320,460 250,550 310,530 360,580 420,510" fill="#ffffff" opacity="0.95"/>
-      <polygon points="960,380 860,500 940,470 1000,530 1070,460" fill="#ffffff" opacity="0.95"/>
-      <polygon points="0,1000 420,760 820,900 1240,720 1600,860 1600,1000 0,1000" fill="#eff6ff"/>
-    </svg>`)
-  },
-  {
-    name: 'Неоновый город',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="c10" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#09090b"/>
-          <stop offset="55%" stop-color="#1e1b4b"/>
-          <stop offset="100%" stop-color="#4c1d95"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#c10)"/>
-      <g opacity="0.55">
-        <circle cx="280" cy="240" r="58" fill="#38bdf8"/>
-        <circle cx="560" cy="180" r="34" fill="#f472b6"/>
-        <circle cx="980" cy="220" r="46" fill="#fbbf24"/>
-        <circle cx="1340" cy="260" r="64" fill="#a855f7"/>
-        <circle cx="1180" cy="440" r="28" fill="#34d399"/>
-      </g>
-      <rect x="80" y="640" width="180" height="360" fill="#050507"/>
-      <rect x="300" y="540" width="160" height="460" fill="#09090b"/>
-      <rect x="500" y="680" width="200" height="320" fill="#050507"/>
-      <rect x="740" y="480" width="180" height="520" fill="#09090b"/>
-      <rect x="960" y="620" width="220" height="380" fill="#050507"/>
-      <rect x="1220" y="560" width="170" height="440" fill="#09090b"/>
-    </svg>`)
-  },
-  {
-    name: 'Мягкие волны',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="p11" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#667eea"/>
-          <stop offset="50%" stop-color="#764ba2"/>
-          <stop offset="100%" stop-color="#2d1b69"/>
-        </linearGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#p11)"/>
-      <path d="M0 540 Q 400 380 800 560 T 1600 480 L1600 1000 L0 1000 Z" fill="#8b5cf6" opacity="0.45"/>
-      <path d="M0 660 Q 460 520 920 700 T 1600 620 L1600 1000 L0 1000 Z" fill="#ec4899" opacity="0.35"/>
-      <path d="M0 790 Q 520 680 1040 820 T 1600 750 L1600 1000 L0 1000 Z" fill="#38bdf8" opacity="0.35"/>
-    </svg>`)
-  },
-  {
-    name: 'Космос и планета',
-    url: toSvgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="sp12" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#000000"/>
-          <stop offset="60%" stop-color="#0f0c29"/>
-          <stop offset="100%" stop-color="#1e1b4b"/>
-        </linearGradient>
-        <radialGradient id="pl12" cx="40%" cy="30%" r="70%">
-          <stop offset="0%" stop-color="#c084fc"/>
-          <stop offset="50%" stop-color="#6d28d9"/>
-          <stop offset="100%" stop-color="#1e1b4b"/>
-        </radialGradient>
-      </defs>
-      <rect width="1600" height="1000" fill="url(#sp12)"/>
-      <g fill="#fff">
-        <circle cx="180" cy="180" r="2" opacity="0.8"/><circle cx="440" cy="120" r="1.6" opacity="0.7"/>
-        <circle cx="760" cy="210" r="2.4" opacity="0.85"/><circle cx="1080" cy="140" r="1.8" opacity="0.75"/>
-        <circle cx="1380" cy="220" r="2.1" opacity="0.8"/><circle cx="620" cy="380" r="1.5" opacity="0.65"/>
-      </g>
-      <circle cx="1120" cy="820" r="360" fill="url(#pl12)"/>
-      <circle cx="1120" cy="820" r="372" fill="none" stroke="#a78bfa" stroke-width="14" opacity="0.35"/>
-    </svg>`)
-  },
-];
-
-let pres = null;
-let currentSlideIdx = 0;
-let selectedElId = null;
-let editingElId = null;
-let scale = 1;
-let saveTimer = null;
-let currentTab = 'photos';
-let readOnly = false;
-
-let slideshowOpen = false;
-let slideshowIdx = 0;
-let slideshowEnteredFullscreen = false;
-let ssTouchX = null;
-
-function getSession() {
-  try { return JSON.parse(localStorage.getItem(LS_SESSION)); }
-  catch (e) { return null; }
-}
-
-function isSessionVerified(session) {
-  if (!session) return false;
-  if (session.verified === true) return true;
-  const u = String(session.username || '').trim().toLowerCase();
-  return VERIFIED_IN_CODE.some(n => n.trim().toLowerCase() === u);
-}
-
-function renderUserMini() {
-  const el = document.getElementById('userMini');
-  const session = getSession();
-  if (session) {
-    const verified = isSessionVerified(session);
-    el.innerHTML = `👤 ${escapeHtml(session.displayName)}${verified ? BADGE_SVG : ''}`;
-  } else {
-    el.innerHTML = `<a href="accaunty.html">Войти</a>`;
-  }
-}
-
-const uid = () => 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2400);
-}
-
-async function loadPres(id){
-  if(!id) return null;
-  try{
-    await DB.migrateFromLocalStorage();
-    return await DB.get(id) || null;
-  }catch(e){
-    console.error('loadPres:', e);
-    return null;
-  }
-}
-
-async function savePres(){
-  if(!pres || readOnly) return;
-  pres.date = Date.now();
-  try{
-    await DB.put(pres);
-    setSaveStatus('Сохранено');
-  }catch(e){
-    console.error('savePres:', e);
-    setSaveStatus('Ошибка сохранения');
-  }
-}
-
-function scheduleSave(){
-  if(readOnly) return;
-  setSaveStatus('Сохранение…');
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => savePres(), 400);
-}
-
-const setSaveStatus = t => document.getElementById('saveText').textContent = t;
-
-function base64UrlEncode(bytes) {
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-function base64UrlDecode(str) {
-  str = str.replace(/-/g, '+').replace(/_/g, '/');
-  while (str.length % 4) str += '=';
-  const binary = atob(str);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return bytes;
-}
-
-async function compressString(str) {
-  const bytes = new TextEncoder().encode(str);
-  if (typeof CompressionStream !== 'undefined') {
-    try {
-      const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
-      const buf = await new Response(stream).arrayBuffer();
-      return 'gz.' + base64UrlEncode(new Uint8Array(buf));
-    } catch (e) {}
-  }
-  return 'b64.' + base64UrlEncode(bytes);
-}
-
-async function decompressString(encoded) {
-  if (encoded.startsWith('gz.')) {
-    if (typeof DecompressionStream === 'undefined') {
-      throw new Error('DecompressionStream не поддерживается браузером');
+  /* ============ ЗАГРУЗКА ============ */
+  async function init() {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    if (id && typeof DB !== 'undefined') {
+      file = await DB.get(id);
     }
-    const bytes = base64UrlDecode(encoded.slice(3));
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const buf = await new Response(stream).arrayBuffer();
-    return new TextDecoder().decode(buf);
-  }
-  if (encoded.startsWith('b64.')) {
-    const bytes = base64UrlDecode(encoded.slice(4));
-    return new TextDecoder().decode(bytes);
-  }
-  const bytes = base64UrlDecode(encoded);
-  return new TextDecoder().decode(bytes);
-}
-
-function recompressDataUrl(dataUrl, maxWidth, quality) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      let w = img.width, h = img.height;
-      if (w > maxWidth) { h = h * maxWidth / w; w = maxWidth; }
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      c.getContext('2d').drawImage(img, 0, 0, w, h);
-      resolve(c.toDataURL('image/jpeg', quality));
-    };
-    img.onerror = reject;
-    img.src = dataUrl;
-  });
-}
-
-async function prepareSlidesForShare(slides) {
-  const clone = JSON.parse(JSON.stringify(slides || []));
-  for (const s of clone) {
-    if (s.background && s.background.type === 'image' &&
-        s.background.value && s.background.value.startsWith('data:image/') &&
-        !s.background.value.startsWith('data:image/svg+xml')) {
-      try { s.background.value = await recompressDataUrl(s.background.value, 800, 0.72); } catch (e) {}
+    if (!file) {
+      file = {
+        id: 'pres_' + Date.now(),
+        type: 'slides',
+        title: 'Новая презентация',
+        date: Date.now(),
+        slides: [{ background: { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' }, elements: [] }]
+      };
     }
-    if (Array.isArray(s.elements)) {
-      for (const el of s.elements) {
-        if (el.type === 'image' && el.src &&
-            el.src.startsWith('data:image/') &&
-            !el.src.startsWith('data:image/svg+xml')) {
-          try { el.src = await recompressDataUrl(el.src, 700, 0.72); } catch (e) {}
-        }
+    slides = file.slides || [];
+    if (!slides.length) slides.push({ background: { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' }, elements: [] });
+    document.getElementById('titleInput').value = file.title || 'Новая презентация';
+    document.getElementById('titleInput').addEventListener('input', () => {
+      file.title = document.getElementById('titleInput').value;
+      markDirty();
+    });
+    renderSlidePanel();
+    renderCanvas();
+    renderProps();
+  }
+
+  function markDirty() {
+    dirty = true;
+    document.getElementById('saveDot').style.background = '#f59e0b';
+    document.getElementById('saveText').textContent = 'Не сохранено';
+  }
+
+  async function save() {
+    if (!file || typeof DB === 'undefined') return;
+    file.slides = slides;
+    file.date = Date.now();
+    await DB.put(file);
+    dirty = false;
+    document.getElementById('saveDot').style.background = '#10b981';
+    document.getElementById('saveText').textContent = 'Сохранено';
+  }
+
+  /* ============ СЛАЙДЫ ============ */
+  function renderSlidePanel() {
+    const panel = document.getElementById('slidePanel');
+    panel.innerHTML = '';
+    slides.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'slide-thumb' + (i === currentSlide ? ' active' : '');
+      div.innerHTML = `
+        <div class="slide-thumb-inner">
+          <span class="slide-num">${i + 1}</span>
+          <button class="slide-del" onclick="event.stopPropagation();deleteSlide(${i})">✕</button>
+        </div>
+      `;
+      div.onclick = () => { currentSlide = i; selectedEl = null; renderSlidePanel(); renderCanvas(); renderProps(); };
+      panel.appendChild(div);
+    });
+  }
+
+  function addSlide() {
+    slides.push({ background: { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' }, elements: [] });
+    currentSlide = slides.length - 1;
+    selectedEl = null;
+    markDirty();
+    renderSlidePanel();
+    renderCanvas();
+    renderProps();
+  }
+
+  function deleteSlide(i) {
+    if (slides.length <= 1) return;
+    slides.splice(i, 1);
+    if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+    selectedEl = null;
+    markDirty();
+    renderSlidePanel();
+    renderCanvas();
+    renderProps();
+  }
+
+  /* ============ КАНВАС ============ */
+  function renderCanvas() {
+    const canvas = document.getElementById('canvas');
+    const slide = slides[currentSlide];
+    canvas.style.background = bgToCss(slide.background);
+    canvas.innerHTML = '';
+    (slide.elements || []).forEach((el, idx) => {
+      const div = document.createElement('div');
+      div.className = 'el ' + el.type + (selectedEl === idx ? ' selected' : '');
+      div.style.left = el.x + 'px';
+      div.style.top = el.y + 'px';
+      div.style.width = el.w + 'px';
+      div.style.height = el.h + 'px';
+      if (el.type === 'text') {
+        div.style.display = 'flex';
+        div.style.alignItems = 'center';
+        div.style.padding = '6px 10px';
+        div.style.lineHeight = '1.25';
+        div.style.wordBreak = 'break-word';
+        div.style.whiteSpace = 'pre-wrap';
+        div.style.fontSize = (el.fontSize || 32) + 'px';
+        div.style.color = el.color || '#1a1f36';
+        div.style.fontWeight = el.bold ? '700' : '400';
+        div.style.fontStyle = el.italic ? 'italic' : 'normal';
+        div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
+        const inner = document.createElement('div');
+        inner.style.width = '100%';
+        inner.style.textAlign = el.align || 'left';
+        inner.style.whiteSpace = 'pre-wrap';
+        inner.textContent = el.text || 'Текст';
+        div.appendChild(inner);
+      } else if (el.type === 'image') {
+        const img = document.createElement('img');
+        img.src = el.src;
+        img.draggable = false;
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.display = 'block';
+        div.appendChild(img);
       }
-    }
+      div.onclick = (e) => { e.stopPropagation(); selectedEl = idx; renderCanvas(); renderProps(); };
+      canvas.appendChild(div);
+    });
+    fitCanvas();
   }
-  return clone;
-}
 
-async function buildShareUrl(file) {
-  const slides = await prepareSlidesForShare(file.slides || []);
-  const payload = {
-    title: file.title || 'Презентация',
-    color: file.color ?? 0,
-    slides,
-    sharedAt: Date.now(),
-    author: file.owner || ''
-  };
-  const compressed = await compressString(JSON.stringify(payload));
-  const url = new URL('editor.html', location.href);
-  url.hash = 'p=' + compressed;
-  return url.href;
-}
+  function fitCanvas() {
+    const wrap = document.getElementById('canvasWrap');
+    const area = document.getElementById('canvasArea');
+    const availW = area.clientWidth - 48;
+    const availH = area.clientHeight - 48;
+    const scale = Math.min(availW / SLIDE_W, availH / SLIDE_H, 1);
+    wrap.style.width = (SLIDE_W * scale) + 'px';
+    wrap.style.height = (SLIDE_H * scale) + 'px';
+    document.getElementById('canvas').style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fitCanvas);
 
-function buildStandaloneHtml(payload) {
-  const json = JSON.stringify(payload).replace(/</g, '\\u003c');
-  const safeTitle = escapeHtml(payload.title || 'Презентация');
-  return `<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${safeTitle} — WordPoint</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#05070d;color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
-  .top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
-  .title{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45vw}
-  .top-btns{display:flex;gap:8px;flex-wrap:wrap}
-  .tbtn{padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
-  .tbtn:hover{background:rgba(255,255,255,.18)}
-  .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
-  .slide{width:1280px;height:720px;position:relative;flex-shrink:0;transform-origin:center center;overflow:hidden;background:#fff;box-shadow:0 20px 80px rgba(0,0,0,.65);border-radius:4px}
-  .el{position:absolute;border-radius:4px}
-  .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:26px;display:grid;place-items:center;z-index:10}
-  .nav:hover{background:rgba(255,255,255,.18)}
-  .nav:disabled{opacity:.25;cursor:default}
-  .nav.prev{left:16px}.nav.next{right:16px}
-  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:14px 20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.55))}
-  .counter{padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.45);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
-  .progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff7a45,#e44d26);transition:width .25s ease;z-index:11}
-</style>
-</head>
-<body>
-  <div class="top">
-    <div class="title" id="title"></div>
-    <div class="top-btns">
-      <button class="tbtn" id="fsBtn">⛶ На весь экран</button>
-      <button class="tbtn" id="copyJson">📋 Скопировать JSON</button>
-      <button class="tbtn" id="downloadJson">⬇ Скачать .json</button>
-    </div>
-  </div>
-  <div class="stage" id="stage">
-    <button class="nav prev" id="prev">‹</button>
-    <div class="slide" id="slide"></div>
-    <button class="nav next" id="next">›</button>
-  </div>
-  <div class="bottom"><span class="counter" id="counter">1 / 1</span></div>
-  <div class="progress" id="progress"></div>
-
-<script id="wp-data" type="application/json">${json}<\/script>
-<script>
-(function(){
-  var data = JSON.parse(document.getElementById('wp-data').textContent);
-  var slides = data.slides || [];
-  var idx = 0;
-  var stage = document.getElementById('stage');
-  var slideEl = document.getElementById('slide');
-  var counter = document.getElementById('counter');
-  var progress = document.getElementById('progress');
-  document.getElementById('title').textContent = data.title || 'Презентация';
-  document.title = (data.title || 'Презентация') + ' — WordPoint';
-
-  function bgCSS(bg){
-    if(!bg) return '#fff';
-    if(bg.type === 'color') return bg.value;
-    if(bg.type === 'gradient') return bg.value;
-    if(bg.type === 'image') return 'url("' + bg.value + '") center/cover no-repeat';
+  function bgToCss(bg) {
+    if (!bg) return '#fff';
+    if (bg.type === 'color') return bg.value;
+    if (bg.type === 'gradient') return bg.value;
+    if (bg.type === 'image') return `url("${bg.value}") center/cover no-repeat`;
     return '#fff';
   }
-  function renderEl(el){
-    var div = document.createElement('div');
-    div.className = 'el';
-    div.style.left = el.x + 'px';
-    div.style.top = el.y + 'px';
-    div.style.width = el.w + 'px';
-    div.style.height = el.h + 'px';
-    if(el.type === 'text'){
-      div.style.display = 'flex';
-      div.style.alignItems = 'center';
-      div.style.padding = '6px 10px';
-      div.style.lineHeight = '1.25';
-      div.style.wordBreak = 'break-word';
-      div.style.whiteSpace = 'pre-wrap';
-      div.style.fontSize = (el.fontSize || 32) + 'px';
-      div.style.color = el.color || '#1a1f36';
-      div.style.fontWeight = el.bold ? '700' : '400';
-      div.style.fontStyle = el.italic ? 'italic' : 'normal';
-      div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
-      var inner = document.createElement('div');
-      inner.style.width = '100%';
-      inner.style.textAlign = el.align || 'left';
-      inner.style.whiteSpace = 'pre-wrap';
-      inner.textContent = el.text || 'Текст';
-      div.appendChild(inner);
-    } else if(el.type === 'image'){
-      var img = document.createElement('img');
-      img.src = el.src;
-      img.draggable = false;
-      img.style.width = '100%';
-      img.style.height = '100%';
-      img.style.objectFit = 'cover';
-      img.style.display = 'block';
-      div.appendChild(img);
+
+  /* ============ ЭЛЕМЕНТЫ ============ */
+  function addElement(type) {
+    if (!slides[currentSlide]) return;
+    const el = type === 'text'
+      ? { type: 'text', x: 100, y: 100, w: 400, h: 80, text: 'Новый текст', fontSize: 32, color: '#1a1f36', align: 'left' }
+      : { type: 'image', x: 100, y: 100, w: 320, h: 240, src: 'https://via.placeholder.com/320x240' };
+    slides[currentSlide].elements.push(el);
+    selectedEl = slides[currentSlide].elements.length - 1;
+    markDirty();
+    renderCanvas();
+    renderProps();
+  }
+
+  function deleteSelected() {
+    if (selectedEl === null) return;
+    slides[currentSlide].elements.splice(selectedEl, 1);
+    selectedEl = null;
+    markDirty();
+    renderCanvas();
+    renderProps();
+  }
+
+  /* ============ СВОЙСТВА ============ */
+  function renderProps() {
+    const panel = document.getElementById('propsPanel');
+    if (selectedEl === null) {
+      panel.innerHTML = '<h4>Свойства</h4><p style="font-size:13px;color:var(--muted)">Выберите элемент на слайде</p>';
+      return;
     }
-    return div;
+    const el = slides[currentSlide].elements[selectedEl];
+    panel.innerHTML = `<h4>Свойства элемента</h4>
+      <div class="prop-row"><label>X</label><input type="number" id="propX" value="${el.x}"></div>
+      <div class="prop-row"><label>Y</label><input type="number" id="propY" value="${el.y}"></div>
+      <div class="prop-row"><label>Ширина</label><input type="number" id="propW" value="${el.w}"></div>
+      <div class="prop-row"><label>Высота</label><input type="number" id="propH" value="${el.h}"></div>
+      ${el.type === 'text' ? `
+        <div class="prop-row"><label>Текст</label><textarea id="propText">${el.text || ''}</textarea></div>
+        <div class="prop-row"><label>Размер шрифта</label><input type="number" id="propFontSize" value="${el.fontSize || 32}"></div>
+        <div class="prop-row"><label>Цвет</label><input type="color" id="propColor" value="${el.color || '#1a1f36'}"></div>
+      ` : ''}
+      <div class="prop-actions">
+        <button class="tool-btn" onclick="applyProps()">Применить</button>
+      </div>`;
   }
-  function render(){
-    if(!slides.length) return;
-    var s = slides[idx];
-    slideEl.style.background = bgCSS(s.background);
-    slideEl.innerHTML = '';
-    (s.elements || []).forEach(function(el){ slideEl.appendChild(renderEl(el)); });
-    counter.textContent = (idx + 1) + ' / ' + slides.length;
-    progress.style.width = ((idx + 1) / slides.length * 100) + '%';
-    document.getElementById('prev').disabled = idx <= 0;
-    document.getElementById('next').disabled = idx >= slides.length - 1;
-    fit();
-  }
-  function fit(){
-    var r = stage.getBoundingClientRect();
-    var availW = Math.max(200, r.width - 140);
-    var availH = Math.max(120, r.height - 80);
-    var sc = Math.min(availW / 1280, availH / 720);
-    slideEl.style.transform = 'scale(' + sc + ')';
-  }
-  window.addEventListener('resize', fit);
-  document.getElementById('prev').onclick = function(){ if(idx > 0){ idx--; render(); } };
-  document.getElementById('next').onclick = function(){ if(idx < slides.length - 1){ idx++; render(); } };
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter'){ e.preventDefault(); if(idx < slides.length - 1){ idx++; render(); } }
-    else if(e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace'){ e.preventDefault(); if(idx > 0){ idx--; render(); } }
-    else if(e.key === 'Home'){ idx = 0; render(); }
-    else if(e.key === 'End'){ idx = slides.length - 1; render(); }
-  });
-  var touchX = null;
-  stage.addEventListener('touchstart', function(e){ if(e.touches.length === 1) touchX = e.touches[0].clientX; }, {passive:true});
-  stage.addEventListener('touchend', function(e){
-    if(touchX === null) return;
-    var dx = e.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if(Math.abs(dx) > 50){ if(dx < 0 && idx < slides.length - 1){ idx++; render(); } else if(dx > 0 && idx > 0){ idx--; render(); } }
-  }, {passive:true});
-  stage.addEventListener('click', function(e){
-    if(e.target.closest('button')) return;
-    var r = stage.getBoundingClientRect();
-    if(e.clientX < r.left + r.width / 2){ if(idx > 0){ idx--; render(); } }
-    else { if(idx < slides.length - 1){ idx++; render(); } }
-  });
-  document.getElementById('fsBtn').onclick = function(){
-    if(!document.fullscreenElement){ if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
-    else { if(document.exitFullscreen) document.exitFullscreen(); }
-  };
-  document.getElementById('downloadJson').onclick = function(){
-    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = (data.title || 'presentation').replace(/[\\\\/:*?"<>|]/g, '_') + '.wp.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-  };
-  document.getElementById('copyJson').onclick = function(){
-    var txt = JSON.stringify(data, null, 2);
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){ alert('JSON скопирован. Вставьте его в WordPoint: Вставить JSON'); });
-    } else {
-      var ta = document.createElement('textarea');
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      alert('JSON скопирован');
+
+  function applyProps() {
+    if (selectedEl === null) return;
+    const el = slides[currentSlide].elements[selectedEl];
+    el.x = +document.getElementById('propX').value;
+    el.y = +document.getElementById('propY').value;
+    el.w = +document.getElementById('propW').value;
+    el.h = +document.getElementById('propH').value;
+    if (el.type === 'text') {
+      el.text = document.getElementById('propText').value;
+      el.fontSize = +document.getElementById('propFontSize').value;
+      el.color = document.getElementById('propColor').value;
     }
-  };
-  render();
-})();
-<\/script>
-</body>
-</html>`;
-}
-
-function downloadHtmlFile(payload, filename) {
-  const html = buildStandaloneHtml(payload);
-  const blob = new Blob([html], { type: 'text/html' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = (filename || 'presentation').replace(/[\\/:*?"<>|]/g, '_') + '.html';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-async function openShareModal() {
-  finishEditing();
-  if (!readOnly) await savePres();
-  const input = document.getElementById('shareInput');
-  const hint = document.getElementById('shareHint');
-  input.value = 'Генерация ссылки…';
-  hint.style.color = '';
-  hint.textContent = 'Подготовка данных презентации…';
-  document.getElementById('shareModal').classList.add('open');
-
-  try {
-    const href = await buildShareUrl(pres);
-    input.value = href;
-    document.getElementById('shareOpen').href = href;
-
-    if (href.length > 60000) {
-      hint.style.color = '#b45309';
-      hint.textContent = `Ссылка содержит данные (${href.length.toLocaleString('ru-RU')} символов). Мессенджеры могут её обрезать — лучше нажмите «Скачать HTML».`;
-    } else {
-      hint.style.color = '';
-      hint.textContent = 'Данные презентации встроены в ссылку. Для другого устройства надёжнее «Скачать HTML» — такой файл откроется сразу как презентация.';
-    }
-
-    input.focus();
-    input.select();
-  } catch (e) {
-    console.error(e);
-    input.value = '';
-    hint.style.color = '#b91c1c';
-    hint.textContent = 'Не удалось сформировать ссылку.';
+    markDirty();
+    renderCanvas();
   }
-}
 
-function closeShareModal() {
-  document.getElementById('shareModal').classList.remove('open');
-}
+  /* ============ ФОН ============ */
+  function openBgModal() {
+    document.getElementById('bgModal').classList.add('open');
+    const content = document.getElementById('bgModalContent');
+    const bg = slides[currentSlide].background || { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' };
+    content.innerHTML = `
+      <div class="prop-row"><label>Тип фона</label>
+        <select id="bgType">
+          <option value="color" ${bg.type === 'color' ? 'selected' : ''}>Цвет</option>
+          <option value="gradient" ${bg.type === 'gradient' ? 'selected' : ''}>Градиент</option>
+          <option value="image" ${bg.type === 'image' ? 'selected' : ''}>Картинка</option>
+        </select>
+      </div>
+      <div class="prop-row"><label>Значение</label>
+        <input type="text" id="bgValue" value="${bg.value || ''}">
+      </div>`;
+  }
+  function closeBgModal() { document.getElementById('bgModal').classList.remove('open'); }
+  function applyBg() {
+    const type = document.getElementById('bgType').value;
+    const value = document.getElementById('bgValue').value;
+    slides[currentSlide].background = { type, value };
+    markDirty();
+    renderCanvas();
+    closeBgModal();
+  }
 
-async function copyShareLink() {
-  const input = document.getElementById('shareInput');
-  if (!input.value || input.value === 'Генерация ссылки…') return;
-  try {
-    await navigator.clipboard.writeText(input.value);
-    toast('Ссылка скопирована');
-  } catch (e) {
+  /* ============ ШАРИНГ ============ */
+  function openShareModal() {
+    document.getElementById('shareModal').classList.add('open');
+    const link = location.href.split('?')[0] + '?id=' + encodeURIComponent(file.id);
+    document.getElementById('shareLink').value = link;
+    document.getElementById('shareOpen').href = link;
+  }
+  function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
+  function copyShareLink() {
+    const input = document.getElementById('shareLink');
     input.select();
     document.execCommand('copy');
     toast('Ссылка скопирована');
   }
-}
-
-function downloadShareJson() {
-  if (!pres) return;
-  const blob = new Blob([JSON.stringify({
-    type: 'wordpoint-presentation',
-    version: 1,
-    title: pres.title || 'Презентация',
-    color: pres.color ?? 0,
-    slides: pres.slides || [],
-  }, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = (pres.title || 'presentation').replace(/[\\/:*?"<>|]/g, '_') + '.wp.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-function downloadShareHtml() {
-  if (!pres) return;
-  downloadHtmlFile({
-    title: pres.title || 'Презентация',
-    color: pres.color ?? 0,
-    slides: pres.slides || [],
-  }, pres.title || 'presentation');
-}
-
-async function saveSharedCopy() {
-  if (!pres) return;
-  const session = getSession();
-  const newId = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const copy = JSON.parse(JSON.stringify(pres));
-  copy.id = newId;
-  copy.date = Date.now();
-  copy.title = (copy.title || 'Презентация') + ' (копия)';
-  delete copy.shareToken;
-  if (session) copy.owner = session.username;
-  else delete copy.owner;
-
-  try {
-    await DB.put(copy);
-    toast('Копия сохранена');
-    location.href = 'editor.html?id=' + encodeURIComponent(newId);
-  } catch (e) {
-    console.error(e);
-    toast('Не удалось сохранить копию');
+  function downloadShareHtml() {
+    toast('Функция в разработке');
   }
-}
+  function downloadShareJson() {
+    const data = JSON.stringify(file, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (file.title || 'presentation') + '.json';
+    a.click();
+  }
 
-async function goBack(){
-  finishEditing();
-  clearTimeout(saveTimer);
-  if(!readOnly) await savePres();
-  location.href = 'index.html';
-}
+  /* ============ ПРЕЗЕНТАЦИЯ ============ */
+  function startPresentation() {
+    toast('Режим просмотра в разработке');
+  }
 
-document.addEventListener('DOMContentLoaded', async () => {
-  renderUserMini();
-
-  const params = new URLSearchParams(location.search);
-  const id = params.get('id');
-  const share = params.get('share');
-
-  let loadedFromHash = null;
-  let hashError = false;
-  const hashStr = location.hash.startsWith('#') ? location.hash.slice(1) : '';
-  if (hashStr) {
-    const hp = new URLSearchParams(hashStr);
-    const p = hp.get('p');
-    if (p) {
-      try {
-        const json = await decompressString(p);
-        loadedFromHash = JSON.parse(json);
-      } catch (e) {
-        console.error('Ошибка чтения данных из ссылки:', e);
-        hashError = true;
-      }
+  async function saveCopy() {
+    if (!file) return;
+    const copy = JSON.parse(JSON.stringify(file));
+    copy.id = 'pres_' + Date.now();
+    copy.title = (copy.title || 'Презентация') + ' (копия)';
+    copy.date = Date.now();
+    if (typeof DB !== 'undefined') {
+      await DB.put(copy);
+      toast('Копия сохранена');
     }
   }
 
-  if (hashError) {
-    alert('Не удалось прочитать данные презентации из ссылки. Возможно, ссылка повреждена или обрезана. Попросите отправить файл .html или .json.');
-    location.href = 'index.html';
-    return;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  let loaded = null;
-  if (loadedFromHash) {
-    loaded = loadedFromHash;
-  } else if (id) {
-    loaded = await loadPres(id);
-    if (!loaded) {
-      alert('Презентация не найдена на этом устройстве.\n\nЕсли ссылка была в старом формате, попросите отправителя создать ссылку заново или прислать HTML/JSON файл.');
-      location.href = 'index.html';
-      return;
-    }
-  }
-
-  let openedFromLink = false;
-
-  if (loadedFromHash) {
-    openedFromLink = true;
-    readOnly = true;
-  } else if (loaded) {
-    const session = getSession();
-    const isOwner = session && loaded.owner && session.username === loaded.owner;
-
-    if (share) {
-      if (!loaded.shareToken || loaded.shareToken !== share) {
-        alert('Ссылка недействительна или устарела.');
-        location.href = 'index.html';
-        return;
-      }
-      readOnly = loaded.owner ? !isOwner : false;
-      openedFromLink = readOnly;
-    } else if (loaded.owner) {
-      if (!isOwner) {
-        alert('Этот файл принадлежит другому пользователю. Войдите под нужным аккаунтом.');
-        location.href = 'index.html';
-        return;
-      }
-    }
-  }
-
-  pres = loaded ? normalizePres(loaded) : makeEmptyPresentation('Новая презентация');
-  if (!pres.id) pres.id = 'shared-' + Date.now().toString(36);
-  if (!pres.slides || pres.slides.length === 0) pres.slides = [makeSlide()];
-
-  currentSlideIdx = 0;
-  const titleInput = document.getElementById('titleInput');
-  titleInput.value = pres.title;
-  titleInput.addEventListener('input', e => {
-    if (readOnly) return;
-    pres.title = e.target.value;
-    scheduleSave();
-  });
-
-  renderSlidesList();
-  renderSlide();
-  fitSlide();
-  window.addEventListener('resize', () => {
-    fitSlide();
-    if (slideshowOpen) fitSlideshow();
-  });
-
-  if (readOnly) {
-    applyReadOnly(openedFromLink);
-  } else {
-    bindSlideEvents();
-    initFileInput();
-  }
-
-  if (!loaded) savePres();
-
-  document.addEventListener('fullscreenchange', handleFullscreenChange);
-  document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-
-  const ssStage = document.getElementById('ssStage');
-  ssStage.addEventListener('click', e => {
-    if(!slideshowOpen) return;
-    if(e.target.closest('.ss-nav') || e.target.closest('.ss-close')) return;
-    const rect = ssStage.getBoundingClientRect();
-    if(e.clientX < rect.left + rect.width / 2) slideshowPrev();
-    else slideshowNext();
-  });
-  ssStage.addEventListener('touchstart', e => {
-    if(!slideshowOpen || e.touches.length !== 1) return;
-    ssTouchX = e.touches[0].clientX;
-  }, {passive:true});
-  ssStage.addEventListener('touchend', e => {
-    if(!slideshowOpen || ssTouchX === null) return;
-    const dx = e.changedTouches[0].clientX - ssTouchX;
-    ssTouchX = null;
-    if(Math.abs(dx) > 50){
-      if(dx < 0) slideshowNext(); else slideshowPrev();
-    }
-  }, {passive:true});
-
-  if (openedFromLink) toast('Открыта общая презентация в режиме просмотра');
-});
-
-function applyReadOnly(openedFromLink = false) {
-  document.body.classList.add('readonly');
-  const footer = document.querySelector('.slides-panel-footer');
-  if (footer) footer.style.display = 'none';
-
-  document.getElementById('titleInput').readOnly = true;
-  document.getElementById('saveText').textContent = 'Режим просмотра';
-  const userMini = document.getElementById('userMini');
-  if (userMini) userMini.innerHTML = '👁 Просмотр';
-
-  const saveCopyBtn = document.getElementById('saveCopyBtn');
-  if (saveCopyBtn && openedFromLink) {
-    saveCopyBtn.style.display = 'inline-flex';
-  }
-
-  renderSlidesList();
-}
-
-function makeEmptyPresentation(title){
-  const session = getSession();
-  const p = {
-    id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
-    type: 'slides', title, date: Date.now(),
-    color: Math.floor(Math.random()*6),
-    slides: [makeSlide()],
-  };
-  if (session) p.owner = session.username;
-  return p;
-}
-
-const makeSlide = () => ({ background:{type:'gradient', value:GRADIENTS[0]}, elements:[] });
-
-function normalizePres(f){
-  if(!f.slides) f.slides = [makeSlide()];
-  f.slides.forEach(s => {
-    if(!s.background) s.background = {type:'gradient', value:GRADIENTS[0]};
-    if(!Array.isArray(s.elements)) s.elements = [];
-  });
-  return f;
-}
-
-function fitSlide(){
-  const wrap = document.getElementById('slideWrap');
-  const slide = document.getElementById('slide');
-  const pad = 56;
-  scale = Math.max(0.2, Math.min((wrap.clientWidth - pad)/SLIDE_W, (wrap.clientHeight - pad)/SLIDE_H));
-  slide.style.transform = `scale(${scale})`;
-}
-
-const currentSlide = () => pres.slides[currentSlideIdx];
-
-function backgroundCSS(bg){
-  if(!bg) return '#fff';
-  if(bg.type === 'color') return bg.value;
-  if(bg.type === 'gradient') return bg.value;
-  if(bg.type === 'image') return `url("${bg.value}") center/cover no-repeat`;
-  return '#fff';
-}
-
-function renderSlidesList(){
-  const list = document.getElementById('slidesList');
-  list.innerHTML = pres.slides.map((s,i) =>
-    `<div class="slide-thumb ${i===currentSlideIdx?'active':''}"
-          onclick="selectSlide(${i})"
-          style="background:${backgroundCSS(s.background)}">
-       <span class="slide-thumb-num">${i+1}</span>
-       ${readOnly ? '' : `<button class="slide-thumb-del" onclick="event.stopPropagation();deleteSlide(${i})" title="Удалить слайд">✕</button>`}
-     </div>`).join('');
-}
-
-function renderSlide(){
-  const slideEl = document.getElementById('slide');
-  const s = currentSlide();
-  slideEl.style.background = backgroundCSS(s.background);
-  slideEl.innerHTML = '';
-  s.elements.forEach(el => slideEl.appendChild(renderElement(el)));
-  updateDeleteBtn();
-  updateSlidesListActive();
-}
-
-function updateSlidesListActive(){
-  document.querySelectorAll('.slide-thumb').forEach((t,i)=>t.classList.toggle('active', i===currentSlideIdx));
-}
-
-function renderElement(el){
-  const div = document.createElement('div');
-  div.className = 'slide-el slide-el-' + el.type;
-  div.dataset.id = el.id;
-  div.style.left = el.x + 'px';
-  div.style.top = el.y + 'px';
-  div.style.width = el.w + 'px';
-  div.style.height = el.h + 'px';
-  if(el.id === selectedElId) div.classList.add('selected');
-
-  if(el.type === 'text'){
-    div.style.fontSize = (el.fontSize || 32) + 'px';
-    div.style.color = el.color || '#1a1f36';
-    div.style.fontWeight = el.bold ? '700' : '400';
-    div.style.fontStyle = el.italic ? 'italic' : 'normal';
-    div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
-
-    const textInner = document.createElement('div');
-    textInner.className = 'text-content';
-    textInner.style.textAlign = el.align || 'left';
-    textInner.textContent = el.text || 'Текст';
-    div.appendChild(textInner);
-
-    const h = document.createElement('div'); h.className = 'resize-handle'; div.appendChild(h);
-  }
-
-  if(el.type === 'image'){
-    const img = document.createElement('img'); img.src = el.src; img.draggable = false; div.appendChild(img);
-    const h = document.createElement('div'); h.className = 'resize-handle'; div.appendChild(h);
-  }
-  return div;
-}
-
-function bindSlideEvents(){
-  const slideEl = document.getElementById('slide');
-
-  slideEl.addEventListener('mousedown', e => {
-    if(e.target === slideEl){ finishEditing(); selectedElId = null; renderSlide(); return; }
-
-    const elNode = e.target.closest('.slide-el');
-    if(!elNode) return;
-    const elId = elNode.dataset.id;
-    const el = currentSlide().elements.find(x => x.id === elId);
-    if(!el) return;
-
-    if(editingElId === elId) return;
-
-    if(editingElId) finishEditing();
-
-    selectedElId = elId;
-    document.querySelectorAll('.slide-el').forEach(n => n.classList.remove('selected'));
-    elNode.classList.add('selected');
-    updateDeleteBtn();
-
-    if(e.target.classList.contains('resize-handle')){ startResize(el, e); return; }
-    startDrag(el, elNode, e);
-  });
-
-  slideEl.addEventListener('dblclick', e => {
-    const elNode = e.target.closest('.slide-el');
-    if(!elNode) return;
-    const el = currentSlide().elements.find(x => x.id === elNode.dataset.id);
-    if(el && el.type === 'text'){
-      const textInner = elNode.querySelector('.text-content');
-      if(textInner) startEditingText(el, elNode, textInner);
-    }
-  });
-
-  document.addEventListener('keydown', e => {
-    if(slideshowOpen) return;
-    if(editingElId){
-      if(e.key === 'Escape'){ e.preventDefault(); finishEditing(); renderSlide(); }
-      return;
-    }
-    if((e.key === 'Delete' || e.key === 'Backspace') && selectedElId){ e.preventDefault(); deleteSelected(); }
-    if(e.key === 'Escape'){ selectedElId = null; renderSlide(); }
-  });
-}
-
-function startDrag(el, elNode, e){
-  e.preventDefault();
-  const sx = e.clientX, sy = e.clientY, ox = el.x, oy = el.y;
-  let moved = false;
-  const onMove = ev => {
-    const dx = (ev.clientX - sx)/scale, dy = (ev.clientY - sy)/scale;
-    if(!moved && Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
-    moved = true;
-    el.x = ox + dx; el.y = oy + dy;
-    elNode.style.left = el.x + 'px'; elNode.style.top = el.y + 'px';
-  };
-  const onUp = () => {
-    window.removeEventListener('mousemove', onMove);
-    window.removeEventListener('mouseup', onUp);
-    if(moved) scheduleSave();
-  };
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('mouseup', onUp);
-}
-
-function startResize(el, e){
-  e.stopPropagation(); e.preventDefault();
-  const sx = e.clientX, sy = e.clientY, ow = el.w, oh = el.h;
-  const onMove = ev => {
-    el.w = Math.max(60, ow + (ev.clientX - sx)/scale);
-    el.h = Math.max(40, oh + (ev.clientY - sy)/scale);
-    const node = document.querySelector(`.slide-el[data-id="${el.id}"]`);
-    if(node){ node.style.width = el.w + 'px'; node.style.height = el.h + 'px'; }
-  };
-  const onUp = () => {
-    window.removeEventListener('mousemove', onMove);
-    window.removeEventListener('mouseup', onUp);
-    scheduleSave();
-  };
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('mouseup', onUp);
-}
-
-function startEditingText(el, elNode, textInner){
-  if(editingElId && editingElId !== el.id) finishEditing();
-
-  selectedElId = el.id;
-  editingElId = el.id;
-  document.querySelectorAll('.slide-el').forEach(n => n.classList.remove('selected'));
-  elNode.classList.add('selected', 'editing');
-
-  textInner.contentEditable = 'true';
-  textInner.spellcheck = false;
-  textInner.focus();
-
-  const r = document.createRange();
-  r.selectNodeContents(textInner);
-  r.collapse(false);
-  const sel = window.getSelection();
-  sel.removeAllRanges();
-  sel.addRange(r);
-
-  textInner.onblur = () => {
-    if(editingElId === el.id) finishEditing();
-  };
-  updateDeleteBtn();
-}
-
-function finishEditing(save = true){
-  if(!editingElId) return;
-  const id = editingElId;
-  const node = document.querySelector(`.slide-el[data-id="${id}"]`);
-  if(node){
-    const textInner = node.querySelector('.text-content');
-    if(textInner && textInner.contentEditable === 'true'){
-      if(save){
-        const el = currentSlide().elements.find(x => x.id === id);
-        if(el){
-          el.text = (textInner.textContent || '').trim() || 'Текст';
-          scheduleSave();
-        }
-      }
-      textInner.contentEditable = 'false';
-      textInner.onblur = null;
-    }
-    node.classList.remove('editing');
-  }
-  editingElId = null;
-}
-
-function updateDeleteBtn(){
-  document.getElementById('delElBtn').style.display = selectedElId ? 'inline-flex' : 'none';
-}
-
-function selectSlide(i){
-  finishEditing();
-  currentSlideIdx = i;
-  selectedElId = null;
-  renderSlidesList();
-  renderSlide();
-}
-
-function addSlide(){
-  finishEditing();
-  pres.slides.push(makeSlide());
-  savePres();
-  selectSlide(pres.slides.length - 1);
-  renderSlidesList();
-  toast('Слайд добавлен');
-}
-
-function deleteSlide(i){
-  finishEditing();
-  if(pres.slides.length <= 1){ toast('Нельзя удалить единственный слайд'); return; }
-  if(!confirm(`Удалить слайд ${i+1}?`)) return;
-  pres.slides.splice(i,1);
-  if(currentSlideIdx >= pres.slides.length) currentSlideIdx = pres.slides.length - 1;
-  selectedElId = null;
-  savePres();
-  renderSlidesList();
-  renderSlide();
-}
-
-function addText(){
-  finishEditing();
-  const el = { id: uid(), type:'text', x:440, y:300, w:400, h:90,
-               text:'Текст', fontSize:36, color:'#1a1f36',
-               bold:false, italic:false, align:'left' };
-  currentSlide().elements.push(el);
-  selectedElId = el.id;
-  savePres();
-  renderSlide();
-
-  const node = document.querySelector(`.slide-el[data-id="${el.id}"]`);
-  const inner = node && node.querySelector('.text-content');
-  if(node && inner) startEditingText(el, node, inner);
-}
-
-function addImagePrompt(){ document.getElementById('fileInput').click(); }
-
-function initFileInput(){
-  const input = document.getElementById('fileInput');
-  input.addEventListener('change', async e => {
-    const file = e.target.files[0]; if(!file) return;
-    try{
-      const dataUrl = await compressImage(file, 1200);
-      finishEditing();
-      const el = { id: uid(), type:'image', x:440, y:220, w:400, h:280, src:dataUrl };
-      currentSlide().elements.push(el);
-      selectedElId = el.id;
-      savePres();
-      renderSlide();
-      toast('Картинка добавлена');
-    }catch(err){ toast('Не удалось загрузить картинку'); }
-    input.value = '';
-  });
-}
-
-function compressImage(file, maxWidth){
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        let w = img.width, h = img.height;
-        if(w > maxWidth){ h = h * maxWidth / w; w = maxWidth; }
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        resolve(c.toDataURL('image/jpeg', 0.82));
-      };
-      img.onerror = reject;
-      img.src = reader.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-function deleteSelected(){
-  if(!selectedElId) return;
-  finishEditing();
-  const s = currentSlide();
-  s.elements = s.elements.filter(x => x.id !== selectedElId);
-  selectedElId = null;
-  savePres();
-  renderSlide();
-}
-
-function openBgModal(){
-  finishEditing();
-  currentTab = 'photos';
-  document.getElementById('bgModal').classList.add('open');
-  document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === currentTab));
-  renderBgBody();
-}
-
-function closeBgModal(){ document.getElementById('bgModal').classList.remove('open'); }
-
-function switchTab(tab){
-  currentTab = tab;
-  document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
-  renderBgBody();
-}
-
-function renderBgBody(){
-  const body = document.getElementById('bgModalBody');
-  const bg = currentSlide().background;
-
-  if(currentTab === 'photos'){
-    body.innerHTML = `<div class="bg-grid">
-      ${PHOTO_BACKGROUNDS.map((p, i) => {
-        const active = bg.type === 'image' && bg.value === p.url;
-        return `<div class="bg-swatch ${active?'active':''}"
-                     style="background-image:url('${p.url}')"
-                     onclick="setPhotoBg(${i})">
-                  <div class="bg-swatch-label">${escapeHtml(p.name)}</div>
-                </div>`;
-      }).join('')}
-    </div>`;
-  }
-  if(currentTab === 'gradients'){
-    body.innerHTML = `<div class="bg-grid">
-      ${GRADIENTS.map((g, i) => `<div class="bg-swatch ${bg.type==='gradient'&&bg.value===g?'active':''}"
-                                  style="background:${g}"
-                                  onclick="setGradientBg(${i})"></div>`).join('')}
-    </div>`;
-  }
-  if(currentTab === 'colors'){
-    body.innerHTML = `
-      <div class="custom-color-row">
-        <label>Свой цвет:</label>
-        <input type="color" class="color-input" id="customColor"
-               value="${bg.type==='color'?bg.value:'#ffffff'}"
-               onchange="setBackground('color', this.value)">
-      </div>
-      <div class="bg-grid">
-        ${SOLID_COLORS.map(c => `<div class="bg-swatch ${bg.type==='color'&&bg.value===c?'active':''}"
-                                        style="background:${c};border:1px solid #e8eaf0"
-                                        onclick="setBackground('color','${c}')"></div>`).join('')}
-      </div>`;
-  }
-  if(currentTab === 'upload'){
-    body.innerHTML = `
-      <div style="text-align:center;padding:20px 0">
-        <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px">
-          Загрузите своё изображение — оно станет фоном слайда.
-        </p>
-        <button class="upload-btn" onclick="document.getElementById('bgUploadInput').click()">
-          ⬆ Выбрать изображение
-        </button>
-        <input type="file" id="bgUploadInput" accept="image/*" style="display:none"
-               onchange="handleBgUpload(event)">
-      </div>`;
-  }
-}
-
-function setPhotoBg(i){
-  const p = PHOTO_BACKGROUNDS[i];
-  if(p) setBackground('image', p.url);
-}
-
-function setGradientBg(i){
-  const g = GRADIENTS[i];
-  if(g) setBackground('gradient', g);
-}
-
-function setBackground(type, value){
-  currentSlide().background = { type, value };
-  savePres();
-  renderSlide();
-  renderSlidesList();
-  closeBgModal();
-  toast('Фон обновлён');
-}
-
-async function handleBgUpload(e){
-  const file = e.target.files[0]; if(!file) return;
-  try{
-    const dataUrl = await compressImage(file, 1600);
-    setBackground('image', dataUrl);
-  }catch(err){ toast('Не удалось загрузить фон'); }
-  e.target.value = '';
-}
-
-function startSlideshow(){
-  finishEditing();
-  if(!readOnly) savePres();
-  if(!pres || !pres.slides || !pres.slides.length) return;
-
-  slideshowIdx = 0;
-  slideshowOpen = true;
-  slideshowEnteredFullscreen = false;
-
-  const el = document.getElementById('slideshow');
-  el.classList.add('open');
-  document.getElementById('ssTitle').textContent = pres.title || '';
-
-  renderSlideshowSlide();
-
-  try {
-    if (el.requestFullscreen) {
-      const p = el.requestFullscreen();
-      if (p && p.then) p.then(() => { slideshowEnteredFullscreen = true; }).catch(()=>{});
-    } else if (el.webkitRequestFullscreen) {
-      el.webkitRequestFullscreen();
-    }
-  } catch(e) {}
-
-  document.addEventListener('keydown', onSlideshowKeydown, true);
-}
-
-function exitSlideshow(skipFsExit = false){
-  if(!slideshowOpen) return;
-  slideshowOpen = false;
-  slideshowEnteredFullscreen = false;
-
-  document.removeEventListener('keydown', onSlideshowKeydown, true);
-  document.getElementById('slideshow').classList.remove('open');
-
-  if(!skipFsExit){
-    try {
-      if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-      else if(document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
-    } catch(e) {}
-  }
-}
-
-function handleFullscreenChange(){
-  if(!slideshowOpen) return;
-  const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
-  if(fsEl){
-    slideshowEnteredFullscreen = true;
-  } else if(slideshowEnteredFullscreen){
-    slideshowEnteredFullscreen = false;
-    exitSlideshow(true);
-  }
-}
-
-function onSlideshowKeydown(e){
-  if(!slideshowOpen) return;
-  const key = e.key;
-  if(key === 'Escape'){
-    e.preventDefault();
-    exitSlideshow();
-  } else if(key === 'ArrowRight' || key === 'ArrowDown' || key === ' ' || key === 'PageDown' || key === 'Enter'){
-    e.preventDefault();
-    slideshowNext();
-  } else if(key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp' || key === 'Backspace'){
-    e.preventDefault();
-    slideshowPrev();
-  } else if(key === 'Home'){
-    e.preventDefault();
-    slideshowGoTo(0);
-  } else if(key === 'End'){
-    e.preventDefault();
-    slideshowGoTo(pres.slides.length - 1);
-  }
-}
-
-function renderSlideshowSlide(){
-  if(!pres || !pres.slides.length) return;
-  if(slideshowIdx < 0) slideshowIdx = 0;
-  if(slideshowIdx >= pres.slides.length) slideshowIdx = pres.slides.length - 1;
-
-  const s = pres.slides[slideshowIdx];
-  const slideEl = document.getElementById('ssSlide');
-  slideEl.style.background = backgroundCSS(s.background);
-  slideEl.innerHTML = '';
-  s.elements.forEach(el => slideEl.appendChild(renderSlideshowElement(el)));
-
-  document.getElementById('ssCounter').textContent = `${slideshowIdx + 1} / ${pres.slides.length}`;
-  document.getElementById('ssProgress').style.width =
-    ((slideshowIdx + 1) / pres.slides.length * 100) + '%';
-
-  document.getElementById('ssPrev').disabled = slideshowIdx <= 0;
-  document.getElementById('ssNext').disabled = slideshowIdx >= pres.slides.length - 1;
-
-  fitSlideshow();
-}
-
-function renderSlideshowElement(el){
-  const div = document.createElement('div');
-  div.className = 'ss-el ss-el-' + el.type;
-  div.style.left = el.x + 'px';
-  div.style.top = el.y + 'px';
-  div.style.width = el.w + 'px';
-  div.style.height = el.h + 'px';
-
-  if(el.type === 'text'){
-    div.classList.add('ss-el-text');
-    div.style.fontSize = (el.fontSize || 32) + 'px';
-    div.style.color = el.color || '#1a1f36';
-    div.style.fontWeight = el.bold ? '700' : '400';
-    div.style.fontStyle = el.italic ? 'italic' : 'normal';
-    div.style.textAlign = el.align || 'left';
-    div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
-
-    const textInner = document.createElement('div');
-    textInner.className = 'text-content';
-    textInner.style.textAlign = el.align || 'left';
-    textInner.textContent = el.text || 'Текст';
-    div.appendChild(textInner);
-  } else if(el.type === 'image'){
-    div.classList.add('ss-el-image');
-    const img = document.createElement('img');
-    img.src = el.src; img.draggable = false;
-    div.appendChild(img);
-  }
-  return div;
-}
-
-function fitSlideshow(){
-  const stage = document.getElementById('ssStage');
-  const slideEl = document.getElementById('ssSlide');
-  if(!stage || !slideEl) return;
-  const rect = stage.getBoundingClientRect();
-  const availW = Math.max(200, rect.width - 140);
-  const availH = Math.max(120, rect.height - 60);
-  const s = Math.min(availW / SLIDE_W, availH / SLIDE_H);
-  slideEl.style.transform = `scale(${s})`;
-}
-
-function slideshowNext(){
-  if(!slideshowOpen) return;
-  if(slideshowIdx < pres.slides.length - 1){
-    slideshowIdx++;
-    renderSlideshowSlide();
-  }
-}
-
-function slideshowPrev(){
-  if(!slideshowOpen) return;
-  if(slideshowIdx > 0){
-    slideshowIdx--;
-    renderSlideshowSlide();
-  }
-}
-
-function slideshowGoTo(i){
-  if(!slideshowOpen) return;
-  if(i >= 0 && i < pres.slides.length){
-    slideshowIdx = i;
-    renderSlideshowSlide();
-  }
-}
-
-document.getElementById('bgModal').addEventListener('click', e => {
-  if(e.target.id === 'bgModal') closeBgModal();
-});
-document.getElementById('shareModal').addEventListener('click', e => {
-  if(e.target.id === 'shareModal') closeShareModal();
-});
+  /* ============ СТАРТ ============ */
+  init();
 </script>
 </body>
 </html>
