@@ -6,147 +6,357 @@
 <title>WordPoint — Редактор</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a50'/%3E%3Cstop offset='1' stop-color='%23e44d26'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Segoe UI,Arial,sans-serif' font-size='40' font-weight='800' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>
-  :root{--orange:#e44d26;--text:#1a1f36;--muted:#6b7280;--border:#e8eaf0;--bg:#f7f8fc}
+  :root{
+    --orange:#e44d26;
+    --orange-light:#ff8a50;
+    --text:#1a1f36;
+    --muted:#6b7280;
+    --border:#e8eaf0;
+    --bg:#f7f8fc;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--text);
-       background:var(--bg);height:100vh;overflow:hidden;display:flex;flex-direction:column}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--text);background:var(--bg);overflow:hidden;
+    display:flex;flex-direction:column;
+  }
 
-  .editor-header{height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;
-    padding:0 16px;background:#fff;border-bottom:1px solid var(--border)}
-  .back-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--border);
-    background:#fff;cursor:pointer;font-size:16px;color:var(--text);display:grid;place-items:center;transition:.15s}
+  /* ===== HEADER ===== */
+  .editor-header{
+    height:56px;flex-shrink:0;display:flex;align-items:center;gap:12px;
+    padding:0 16px;background:#fff;border-bottom:1px solid var(--border);
+  }
+  .back-btn{
+    width:36px;height:36px;border-radius:9px;border:1px solid var(--border);
+    background:#fff;cursor:pointer;font-size:16px;color:var(--text);
+    display:grid;place-items:center;transition:.15s;text-decoration:none;
+  }
   .back-btn:hover{background:#f0f2f8}
-  .title-input{flex:1;max-width:420px;font-size:15px;font-weight:600;font-family:inherit;
-    border:1px solid transparent;border-radius:8px;padding:8px 12px;background:transparent;
-    color:var(--text);outline:none;transition:.15s}
+  .title-input{
+    flex:1;max-width:420px;font-size:15px;font-weight:600;font-family:inherit;
+    border:1px solid transparent;border-radius:8px;padding:8px 12px;
+    background:transparent;color:var(--text);outline:none;transition:.15s;
+  }
   .title-input:hover{background:#f7f8fc}
-  .title-input:focus{background:#fff;border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1)}
+  .title-input:focus{
+    background:#fff;border-color:#ffb08a;
+    box-shadow:0 0 0 3px rgba(228,77,38,.1);
+  }
   .title-input[readonly]{background:transparent;border-color:transparent;cursor:default}
-  .save-status{font-size:12.5px;color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:6px}
+  .save-status{
+    font-size:12.5px;color:var(--muted);margin-left:auto;
+    display:flex;align-items:center;gap:6px;white-space:nowrap;
+  }
   .save-dot{width:7px;height:7px;border-radius:50%;background:#10b981}
-  .user-mini{font-size:12.5px;color:var(--muted);padding:6px 10px;border-radius:8px;background:#f7f8fc}
+  .user-mini{
+    font-size:12.5px;color:var(--muted);padding:6px 10px;
+    border-radius:8px;background:#f7f8fc;white-space:nowrap;
+  }
 
-  .toolbar{height:52px;flex-shrink:0;display:flex;align-items:center;gap:8px;
-    padding:0 16px;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto}
-  .tool-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;
-    border:1px solid var(--border);background:#fff;color:var(--text);font-size:13px;
-    font-weight:600;font-family:inherit;cursor:pointer;transition:.15s;white-space:nowrap}
+  /* ===== TOOLBAR ===== */
+  .toolbar{
+    height:52px;flex-shrink:0;display:flex;align-items:center;gap:8px;
+    padding:0 16px;background:#fff;border-bottom:1px solid var(--border);
+    overflow-x:auto;scrollbar-width:thin;
+  }
+  .toolbar::-webkit-scrollbar{height:5px}
+  .toolbar::-webkit-scrollbar-thumb{background:#d7dbe6;border-radius:3px}
+  .tool-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+    border-radius:9px;border:1px solid var(--border);background:#fff;
+    color:var(--text);font-size:13px;font-weight:600;font-family:inherit;
+    cursor:pointer;transition:.15s;white-space:nowrap;flex-shrink:0;
+  }
   .tool-btn:hover{background:#f0f2f8;border-color:#cfd4e0}
-  .tool-btn.primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none;
-    box-shadow:0 4px 12px rgba(228,77,38,.3)}
+  .tool-btn.primary{
+    background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none;
+    box-shadow:0 4px 12px rgba(228,77,38,.3);
+  }
   .tool-btn.primary:hover{transform:translateY(-1px)}
   .tool-btn.danger{color:#b91c1c}
   .tool-btn.danger:hover{background:#fef2f2}
 
+  /* ===== WORKSPACE ===== */
   .workspace{flex:1;display:flex;min-height:0;overflow:hidden}
-  .slide-panel{width:220px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);
-    overflow-y:auto;padding:12px}
-  .slide-thumb{position:relative;margin-bottom:10px;border-radius:8px;overflow:hidden;
-    border:2px solid transparent;cursor:pointer;transition:.15s;background:#fff}
-  .slide-thumb:hover{border-color:#ffb08a}
-  .slide-thumb.active{border-color:var(--orange);box-shadow:0 0 0 3px rgba(228,77,38,.15)}
-  .slide-thumb-inner{aspect-ratio:16/9;background:#fff;display:flex;align-items:center;justify-content:center;
-    font-size:12px;color:var(--muted);position:relative}
-  .slide-num{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.5);color:#fff;
-    font-size:11px;padding:2px 6px;border-radius:4px}
-  .slide-del{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:6px;
-    border:none;background:rgba(255,255,255,.9);cursor:pointer;font-size:11px;color:#b91c1c;
-    display:grid;place-items:center;opacity:0;transition:.15s}
-  .slide-thumb:hover .slide-del{opacity:1}
 
-  .canvas-area{flex:1;display:flex;flex-direction:column;min-width:0;background:#e9ecf3;
-    align-items:center;justify-content:center;padding:24px;overflow:auto}
-  .canvas-wrap{position:relative;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);
-    border-radius:4px;overflow:hidden}
-  .canvas{width:1280px;height:720px;position:relative;transform-origin:top left}
-  .canvas .el{position:absolute;border-radius:4px;cursor:move;user-select:none}
-  .canvas .el.selected{outline:2px solid var(--orange);outline-offset:2px}
-  .canvas .el.text{display:flex;align-items:center;padding:6px 10px;line-height:1.25;
-    word-break:break-word;white-space:pre-wrap}
-  .canvas .el.image img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-  .resize-handle{position:absolute;width:10px;height:10px;border-radius:2px;
-    background:#fff;border:2px solid var(--orange);z-index:5}
+  /* --- Slide panel --- */
+  .slide-panel{
+    width:210px;flex-shrink:0;background:#fff;border-right:1px solid var(--border);
+    overflow-y:auto;padding:12px;
+  }
+  .slide-thumb{
+    position:relative;margin-bottom:10px;border-radius:8px;overflow:hidden;
+    border:2px solid transparent;cursor:pointer;transition:.15s;background:#fff;
+  }
+  .slide-thumb:hover{border-color:#ffb08a}
+  .slide-thumb.active{
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(228,77,38,.15);
+  }
+  .slide-thumb-inner{
+    aspect-ratio:16/9;background:#fff;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .slide-num{
+    position:absolute;top:4px;left:4px;background:rgba(0,0,0,.55);
+    color:#fff;font-size:11px;padding:2px 6px;border-radius:4px;z-index:2;
+  }
+  .slide-del{
+    position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:6px;
+    border:none;background:rgba(255,255,255,.92);cursor:pointer;font-size:11px;
+    color:#b91c1c;display:grid;place-items:center;opacity:0;transition:.15s;z-index:2;
+  }
+  .slide-thumb:hover .slide-del{opacity:1}
+  .mini-el{position:absolute;pointer-events:none}
+
+  /* --- Canvas area --- */
+  .canvas-area{
+    flex:1;display:flex;flex-direction:column;min-width:0;background:#e9ecf3;
+    align-items:center;justify-content:center;padding:24px;overflow:auto;
+    position:relative;
+  }
+  .canvas-wrap{
+    position:relative;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);
+    border-radius:4px;overflow:hidden;flex-shrink:0;
+  }
+  .canvas{
+    width:1280px;height:720px;position:relative;transform-origin:top left;
+    user-select:none;
+  }
+  .canvas .el{
+    position:absolute;border-radius:4px;cursor:move;user-select:none;
+  }
+  .canvas .el.selected{
+    outline:2px solid var(--orange);outline-offset:2px;
+  }
+  .canvas .el.text{
+    display:flex;align-items:center;padding:6px 10px;line-height:1.25;
+    word-break:break-word;white-space:pre-wrap;
+  }
+  .canvas .el.image img{
+    width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;
+  }
+  .resize-handle{
+    position:absolute;width:10px;height:10px;border-radius:2px;background:#fff;
+    border:2px solid var(--orange);z-index:5;
+  }
   .resize-handle.se{right:-5px;bottom:-5px;cursor:nwse-resize}
   .resize-handle.sw{left:-5px;bottom:-5px;cursor:nesw-resize}
   .resize-handle.ne{right:-5px;top:-5px;cursor:nesw-resize}
   .resize-handle.nw{left:-5px;top:-5px;cursor:nwse-resize}
+  .resize-handle.e{right:-5px;top:calc(50% - 5px);cursor:ew-resize}
+  .resize-handle.w{left:-5px;top:calc(50% - 5px);cursor:ew-resize}
+  .resize-handle.n{top:-5px;left:calc(50% - 5px);cursor:ns-resize}
+  .resize-handle.s{bottom:-5px;left:calc(50% - 5px);cursor:ns-resize}
 
-  .props-panel{width:260px;flex-shrink:0;background:#fff;border-left:1px solid var(--border);
-    overflow-y:auto;padding:16px}
-  .props-panel h4{font-size:13px;font-weight:700;margin-bottom:10px;color:var(--muted);
-    text-transform:uppercase;letter-spacing:.5px}
+  /* --- Props panel --- */
+  .props-panel{
+    width:270px;flex-shrink:0;background:#fff;border-left:1px solid var(--border);
+    overflow-y:auto;padding:16px;
+  }
+  .props-panel h4{
+    font-size:12px;font-weight:700;margin-bottom:10px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:.6px;
+  }
+  .props-panel h4:not(:first-child){margin-top:18px}
   .prop-row{margin-bottom:12px}
-  .prop-row label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
-  .prop-row input[type="text"],.prop-row input[type="number"],.prop-row select,.prop-row textarea{
+  .prop-row label{
+    display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;
+  }
+  .prop-row input[type="text"],
+  .prop-row input[type="number"],
+  .prop-row select,
+  .prop-row textarea{
     width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);
-    font-size:13px;font-family:inherit;color:var(--text);background:#f7f8fc;outline:none;transition:.15s}
-  .prop-row input:focus,.prop-row select:focus,.prop-row textarea:focus{
-    border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1);background:#fff}
-  .prop-row textarea{resize:vertical;min-height:70px}
-  .prop-row input[type="color"]{width:100%;height:36px;border-radius:8px;border:1px solid var(--border);
-    cursor:pointer;background:#fff;padding:2px}
-  .prop-row input[type="range"]{width:100%}
-  .prop-actions{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
-  .prop-actions .tool-btn{flex:1;min-width:90px;justify-content:center}
+    font-size:13px;font-family:inherit;color:var(--text);background:#f7f8fc;
+    outline:none;transition:.15s;
+  }
+  .prop-row input:focus,
+  .prop-row select:focus,
+  .prop-row textarea:focus{
+    border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1);
+    background:#fff;
+  }
+  .prop-row textarea{resize:vertical;min-height:78px;line-height:1.35}
+  .prop-row input[type="color"]{
+    width:100%;height:36px;border-radius:8px;border:1px solid var(--border);
+    cursor:pointer;background:#fff;padding:2px;
+  }
+  .prop-row input[type="range"]{width:100%;accent-color:var(--orange)}
+  .prop-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .prop-actions{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+  .prop-actions .tool-btn{flex:1;min-width:90px;justify-content:center;padding:9px 10px;font-size:12.5px}
+  .prop-toggle{
+    display:flex;gap:6px;
+  }
+  .prop-toggle button{
+    flex:1;padding:8px;border-radius:8px;border:1px solid var(--border);
+    background:#f7f8fc;cursor:pointer;font-size:13px;font-weight:700;
+    color:var(--text);font-family:inherit;transition:.15s;
+  }
+  .prop-toggle button.active{
+    background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border-color:transparent;
+  }
 
-  .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
+  /* ===== MODALS ===== */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(20,30,60,.45);display:none;
+    align-items:center;justify-content:center;z-index:150;padding:20px;
+  }
+  .modal-overlay.open{display:flex}
+  .modal{
+    background:#fff;border-radius:16px;width:100%;max-width:540px;
+    box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden;
+    max-height:90vh;display:flex;flex-direction:column;
+  }
+  .modal-head{
+    padding:16px 20px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+  }
+  .modal-head h3{font-size:16px;font-weight:700}
+  .modal-close{
+    width:30px;height:30px;border-radius:8px;border:none;background:#f0f2f8;
+    cursor:pointer;font-size:14px;color:var(--muted);
+    display:grid;place-items:center;
+  }
+  .modal-close:hover{background:#e2e5ee}
+  .modal-body{padding:18px 20px;overflow-y:auto}
+  .modal-body p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45}
+  .modal-body input[type="text"],
+  .modal-body input[type="number"],
+  .modal-body select,
+  .modal-body textarea{
+    width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);
+    font-size:13.5px;font-family:inherit;color:var(--text);background:#f7f8fc;
+    outline:none;transition:.15s;
+  }
+  .modal-body input:focus,
+  .modal-body select:focus,
+  .modal-body textarea:focus{
+    border-color:#ffb08a;box-shadow:0 0 0 3px rgba(228,77,38,.1);background:#fff;
+  }
+  .modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .lm-btn{
+    flex:1;min-width:110px;padding:11px;border-radius:10px;
+    border:1px solid var(--border);background:#fff;font-size:13px;
+    font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;
+    color:var(--text);text-align:center;display:inline-flex;
+    align-items:center;justify-content:center;transition:.15s;
+  }
+  .lm-btn.primary{
+    background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none;
+  }
+  .lm-btn:hover{transform:translateY(-1px)}
+
+  /* ===== PRESENTATION OVERLAY ===== */
+  .pres-overlay{
+    position:fixed;inset:0;background:#05070d;z-index:300;display:none;
+    flex-direction:column;color:#fff;
+  }
+  .pres-overlay.open{display:flex}
+  .pres-top{
+    position:absolute;top:0;left:0;right:0;z-index:10;display:flex;
+    align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 16px;background:linear-gradient(rgba(0,0,0,.55),transparent);
+  }
+  .pres-title{
+    font-size:13.5px;font-weight:600;color:rgba(255,255,255,.9);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw;
+  }
+  .pres-close{
+    padding:8px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.2);
+    background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;
+    font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .pres-close:hover{background:rgba(255,255,255,.18)}
+  .pres-stage{
+    position:relative;flex:1;display:flex;align-items:center;
+    justify-content:center;overflow:hidden;min-height:0;
+  }
+  .pres-slide{
+    width:1280px;height:720px;position:relative;flex-shrink:0;
+    transform-origin:center center;overflow:hidden;background:#fff;
+    box-shadow:0 20px 80px rgba(0,0,0,.65);border-radius:4px;
+  }
+  .pres-slide .el{position:absolute;border-radius:4px}
+  .pres-nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;
+    border-radius:12px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:26px;
+    display:grid;place-items:center;z-index:10;
+  }
+  .pres-nav:hover{background:rgba(255,255,255,.18)}
+  .pres-nav:disabled{opacity:.25;cursor:default}
+  .pres-nav.prev{left:16px}
+  .pres-nav.next{right:16px}
+  .pres-bottom{
+    position:absolute;left:0;right:0;bottom:0;z-index:10;padding:14px 20px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(transparent,rgba(0,0,0,.55));
+  }
+  .pres-counter{
+    padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.45);
+    font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;
+  }
+  .pres-progress{
+    position:absolute;left:0;bottom:0;height:3px;width:0;
+    background:linear-gradient(90deg,#ff7a45,#e44d26);
+    transition:width .25s ease;z-index:11;
+  }
+
+  /* ===== TOAST ===== */
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translate(-50%,80px);
     background:#1a1f36;color:#fff;padding:13px 22px;border-radius:11px;
     font-size:14px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);
-    opacity:0;transition:.3s;z-index:200;pointer-events:none}
+    opacity:0;transition:.3s;z-index:400;pointer-events:none;
+  }
   .toast.show{transform:translate(-50%,0);opacity:1}
 
-  .modal-overlay{position:fixed;inset:0;background:rgba(20,30,60,.45);
-    display:none;align-items:center;justify-content:center;z-index:150;padding:20px}
-  .modal-overlay.open{display:flex}
-  .modal{background:#fff;border-radius:16px;width:100%;max-width:540px;
-    box-shadow:0 24px 70px rgba(0,0,0,.3);overflow:hidden}
-  .modal-head{padding:16px 20px;border-bottom:1px solid var(--border);
-    display:flex;align-items:center;justify-content:space-between}
-  .modal-head h3{font-size:16px;font-weight:700}
-  .modal-close{width:30px;height:30px;border-radius:8px;border:none;background:#f0f2f8;
-    cursor:pointer;font-size:14px;color:var(--muted);display:grid;place-items:center}
-  .modal-close:hover{background:#e2e5ee}
-  .modal-body{padding:18px 20px}
-  .modal-body p{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.45}
-  .modal-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-  .lm-btn{flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid var(--border);
-    background:#fff;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;
-    text-decoration:none;color:var(--text);text-align:center;display:inline-flex;
-    align-items:center;justify-content:center;transition:.15s}
-  .lm-btn.primary{background:linear-gradient(135deg,#ff7a45,#e44d26);color:#fff;border:none}
-  .lm-btn:hover{transform:translateY(-1px)}
+  @media (max-width:900px){
+    .slide-panel{width:140px}
+    .props-panel{width:220px}
+  }
 </style>
 </head>
 <body>
 
-<div class="editor-header">
-  <button class="back-btn" onclick="location.href='index.html'">←</button>
+<header class="editor-header">
+  <a class="back-btn" href="index.html" title="Назад">←</a>
   <input class="title-input" id="titleInput" type="text" placeholder="Название презентации">
-  <div class="save-status"><span class="save-dot" id="saveDot"></span><span id="saveText">Сохранено</span></div>
+  <div class="save-status">
+    <span class="save-dot" id="saveDot"></span>
+    <span id="saveText">Сохранено</span>
+  </div>
   <span class="user-mini" id="userMini"></span>
-</div>
+</header>
 
 <div class="toolbar">
-  <button class="tool-btn primary" onclick="addSlide()">+ Слайд</button>
+  <button class="tool-btn primary" onclick="addSlide()">＋ Слайд</button>
   <button class="tool-btn" onclick="addElement('text')">T Текст</button>
-  <button class="tool-btn" onclick="addElement('image')">🖼 Картинка</button>
+  <button class="tool-btn" onclick="triggerImageUpload()">🖼 Картинка</button>
   <button class="tool-btn" onclick="openBgModal()">🎨 Фон</button>
   <button class="tool-btn" onclick="openShareModal()">🔗 Поделиться</button>
   <button class="tool-btn" onclick="startPresentation()">▶ Запустить</button>
   <button class="tool-btn" onclick="saveCopy()">💾 Сохранить копию</button>
+  <button class="tool-btn" onclick="exportStandaloneHtml()">📄 Сохранить HTML</button>
   <button class="tool-btn danger" onclick="deleteSelected()">🗑 Удалить элемент</button>
 </div>
 
 <div class="workspace">
-  <div class="slide-panel" id="slidePanel"></div>
-  <div class="canvas-area" id="canvasArea">
+  <aside class="slide-panel" id="slidePanel"></aside>
+
+  <main class="canvas-area" id="canvasArea">
     <div class="canvas-wrap" id="canvasWrap">
       <div class="canvas" id="canvas"></div>
     </div>
-  </div>
-  <div class="props-panel" id="propsPanel"></div>
+  </main>
+
+  <aside class="props-panel" id="propsPanel"></aside>
 </div>
 
+<!-- Модалка фона -->
 <div class="modal-overlay" id="bgModal">
   <div class="modal">
     <div class="modal-head">
@@ -155,7 +365,27 @@
     </div>
     <div class="modal-body">
       <p>Выберите тип фона и настройте его.</p>
-      <div id="bgModalContent"></div>
+      <div class="prop-row">
+        <label>Тип фона</label>
+        <select id="bgType" onchange="onBgTypeChange()">
+          <option value="gradient">Градиент</option>
+          <option value="color">Цвет</option>
+          <option value="image">Картинка</option>
+        </select>
+      </div>
+      <div class="prop-row" id="bgColorRow">
+        <label>Цвет</label>
+        <input type="color" id="bgColor" value="#667eea" oninput="onBgColorInput()">
+      </div>
+      <div class="prop-row" id="bgGradientRow">
+        <label>CSS-градиент</label>
+        <input type="text" id="bgGradient" placeholder="linear-gradient(135deg,#667eea,#764ba2)">
+      </div>
+      <div class="prop-row" id="bgImageRow" style="display:none">
+        <label>Картинка</label>
+        <input type="file" id="bgImageFile" accept="image/*" onchange="onBgImageFile(event)" style="padding:8px">
+        <div id="bgImagePreview" style="margin-top:8px"></div>
+      </div>
       <div class="modal-actions">
         <button class="lm-btn primary" onclick="applyBg()">Применить</button>
         <button class="lm-btn" onclick="closeBgModal()">Отмена</button>
@@ -164,6 +394,7 @@
   </div>
 </div>
 
+<!-- Модалка "Поделиться" -->
 <div class="modal-overlay" id="shareModal">
   <div class="modal">
     <div class="modal-head">
@@ -172,7 +403,7 @@
     </div>
     <div class="modal-body">
       <p id="shareHint">Данные презентации встроены в ссылку — она откроется на любом устройстве в режиме просмотра.</p>
-      <input id="shareLink" readonly onclick="this.select()">
+      <input id="shareLink" type="text" readonly onclick="this.select()" style="font-size:12px;font-family:ui-monospace,Menlo,monospace">
       <div class="modal-actions">
         <button class="lm-btn primary" onclick="copyShareLink()">Копировать ссылку</button>
         <a class="lm-btn" id="shareOpen" target="_blank" rel="noopener">Открыть</a>
@@ -183,298 +414,63 @@
   </div>
 </div>
 
+<!-- Режим показа -->
+<div class="pres-overlay" id="presOverlay">
+  <div class="pres-top">
+    <div class="pres-title" id="presTitle"></div>
+    <button class="pres-close" onclick="stopPresentation()">✕ Выйти</button>
+  </div>
+  <div class="pres-stage" id="presStage">
+    <button class="pres-nav prev" id="presPrev">‹</button>
+    <div class="pres-slide" id="presSlide"></div>
+    <button class="pres-nav next" id="presNext">›</button>
+  </div>
+  <div class="pres-bottom">
+    <span class="pres-counter" id="presCounter">1 / 1</span>
+  </div>
+  <div class="pres-progress" id="presProgress"></div>
+</div>
+
+<input type="file" id="imageInput" accept="image/*" style="display:none">
+<input type="file" id="jsonInput" accept=".json,application/json" style="display:none">
 <div class="toast" id="toast"></div>
 
 <script src="db.js"></script>
 <script src="storage-fix.js"></script>
 <script>
-  /* ============ СОСТОЯНИЕ ============ */
-  const SLIDE_W = 1280, SLIDE_H = 720;
+  /* ============================================================
+     КОНСТАНТЫ
+     ============================================================ */
+  const SLIDE_W = 1280;
+  const SLIDE_H = 720;
+  const DEFAULT_BG = { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' };
+
+  /* ============================================================
+     СОСТОЯНИЕ
+     ============================================================ */
   let file = null;
   let slides = [];
   let currentSlide = 0;
   let selectedEl = null;
   let dirty = false;
+  let scale = 1;
+  let readOnly = false;
+  let saveTimer = null;
+  let currentSharePayload = null;
+  let presIndex = 0;
+  let presKeyHandler = null;
 
-  /* ============ ЗАГРУЗКА ============ */
-  async function init() {
-    const params = new URLSearchParams(location.search);
-    const id = params.get('id');
-    if (id && typeof DB !== 'undefined') {
-      file = await DB.get(id);
-    }
-    if (!file) {
-      file = {
-        id: 'pres_' + Date.now(),
-        type: 'slides',
-        title: 'Новая презентация',
-        date: Date.now(),
-        slides: [{ background: { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' }, elements: [] }]
-      };
-    }
-    slides = file.slides || [];
-    if (!slides.length) slides.push({ background: { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' }, elements: [] });
-    document.getElementById('titleInput').value = file.title || 'Новая презентация';
-    document.getElementById('titleInput').addEventListener('input', () => {
-      file.title = document.getElementById('titleInput').value;
-      markDirty();
-    });
-    renderSlidePanel();
-    renderCanvas();
-    renderProps();
-  }
-
-  function markDirty() {
-    dirty = true;
-    document.getElementById('saveDot').style.background = '#f59e0b';
-    document.getElementById('saveText').textContent = 'Не сохранено';
-  }
-
-  async function save() {
-    if (!file || typeof DB === 'undefined') return;
-    file.slides = slides;
-    file.date = Date.now();
-    await DB.put(file);
-    dirty = false;
-    document.getElementById('saveDot').style.background = '#10b981';
-    document.getElementById('saveText').textContent = 'Сохранено';
-  }
-
-  /* ============ СЛАЙДЫ ============ */
-  function renderSlidePanel() {
-    const panel = document.getElementById('slidePanel');
-    panel.innerHTML = '';
-    slides.forEach((s, i) => {
-      const div = document.createElement('div');
-      div.className = 'slide-thumb' + (i === currentSlide ? ' active' : '');
-      div.innerHTML = `
-        <div class="slide-thumb-inner">
-          <span class="slide-num">${i + 1}</span>
-          <button class="slide-del" onclick="event.stopPropagation();deleteSlide(${i})">✕</button>
-        </div>
-      `;
-      div.onclick = () => { currentSlide = i; selectedEl = null; renderSlidePanel(); renderCanvas(); renderProps(); };
-      panel.appendChild(div);
-    });
-  }
-
-  function addSlide() {
-    slides.push({ background: { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' }, elements: [] });
-    currentSlide = slides.length - 1;
-    selectedEl = null;
-    markDirty();
-    renderSlidePanel();
-    renderCanvas();
-    renderProps();
-  }
-
-  function deleteSlide(i) {
-    if (slides.length <= 1) return;
-    slides.splice(i, 1);
-    if (currentSlide >= slides.length) currentSlide = slides.length - 1;
-    selectedEl = null;
-    markDirty();
-    renderSlidePanel();
-    renderCanvas();
-    renderProps();
-  }
-
-  /* ============ КАНВАС ============ */
-  function renderCanvas() {
-    const canvas = document.getElementById('canvas');
-    const slide = slides[currentSlide];
-    canvas.style.background = bgToCss(slide.background);
-    canvas.innerHTML = '';
-    (slide.elements || []).forEach((el, idx) => {
-      const div = document.createElement('div');
-      div.className = 'el ' + el.type + (selectedEl === idx ? ' selected' : '');
-      div.style.left = el.x + 'px';
-      div.style.top = el.y + 'px';
-      div.style.width = el.w + 'px';
-      div.style.height = el.h + 'px';
-      if (el.type === 'text') {
-        div.style.display = 'flex';
-        div.style.alignItems = 'center';
-        div.style.padding = '6px 10px';
-        div.style.lineHeight = '1.25';
-        div.style.wordBreak = 'break-word';
-        div.style.whiteSpace = 'pre-wrap';
-        div.style.fontSize = (el.fontSize || 32) + 'px';
-        div.style.color = el.color || '#1a1f36';
-        div.style.fontWeight = el.bold ? '700' : '400';
-        div.style.fontStyle = el.italic ? 'italic' : 'normal';
-        div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
-        const inner = document.createElement('div');
-        inner.style.width = '100%';
-        inner.style.textAlign = el.align || 'left';
-        inner.style.whiteSpace = 'pre-wrap';
-        inner.textContent = el.text || 'Текст';
-        div.appendChild(inner);
-      } else if (el.type === 'image') {
-        const img = document.createElement('img');
-        img.src = el.src;
-        img.draggable = false;
-        img.style.width = '100%';
-        img.style.height = '100%';
-        img.style.objectFit = 'cover';
-        img.style.display = 'block';
-        div.appendChild(img);
-      }
-      div.onclick = (e) => { e.stopPropagation(); selectedEl = idx; renderCanvas(); renderProps(); };
-      canvas.appendChild(div);
-    });
-    fitCanvas();
-  }
-
-  function fitCanvas() {
-    const wrap = document.getElementById('canvasWrap');
-    const area = document.getElementById('canvasArea');
-    const availW = area.clientWidth - 48;
-    const availH = area.clientHeight - 48;
-    const scale = Math.min(availW / SLIDE_W, availH / SLIDE_H, 1);
-    wrap.style.width = (SLIDE_W * scale) + 'px';
-    wrap.style.height = (SLIDE_H * scale) + 'px';
-    document.getElementById('canvas').style.transform = `scale(${scale})`;
-  }
-  window.addEventListener('resize', fitCanvas);
-
-  function bgToCss(bg) {
-    if (!bg) return '#fff';
-    if (bg.type === 'color') return bg.value;
-    if (bg.type === 'gradient') return bg.value;
-    if (bg.type === 'image') return `url("${bg.value}") center/cover no-repeat`;
-    return '#fff';
-  }
-
-  /* ============ ЭЛЕМЕНТЫ ============ */
-  function addElement(type) {
-    if (!slides[currentSlide]) return;
-    const el = type === 'text'
-      ? { type: 'text', x: 100, y: 100, w: 400, h: 80, text: 'Новый текст', fontSize: 32, color: '#1a1f36', align: 'left' }
-      : { type: 'image', x: 100, y: 100, w: 320, h: 240, src: 'https://via.placeholder.com/320x240' };
-    slides[currentSlide].elements.push(el);
-    selectedEl = slides[currentSlide].elements.length - 1;
-    markDirty();
-    renderCanvas();
-    renderProps();
-  }
-
-  function deleteSelected() {
-    if (selectedEl === null) return;
-    slides[currentSlide].elements.splice(selectedEl, 1);
-    selectedEl = null;
-    markDirty();
-    renderCanvas();
-    renderProps();
-  }
-
-  /* ============ СВОЙСТВА ============ */
-  function renderProps() {
-    const panel = document.getElementById('propsPanel');
-    if (selectedEl === null) {
-      panel.innerHTML = '<h4>Свойства</h4><p style="font-size:13px;color:var(--muted)">Выберите элемент на слайде</p>';
-      return;
-    }
-    const el = slides[currentSlide].elements[selectedEl];
-    panel.innerHTML = `<h4>Свойства элемента</h4>
-      <div class="prop-row"><label>X</label><input type="number" id="propX" value="${el.x}"></div>
-      <div class="prop-row"><label>Y</label><input type="number" id="propY" value="${el.y}"></div>
-      <div class="prop-row"><label>Ширина</label><input type="number" id="propW" value="${el.w}"></div>
-      <div class="prop-row"><label>Высота</label><input type="number" id="propH" value="${el.h}"></div>
-      ${el.type === 'text' ? `
-        <div class="prop-row"><label>Текст</label><textarea id="propText">${el.text || ''}</textarea></div>
-        <div class="prop-row"><label>Размер шрифта</label><input type="number" id="propFontSize" value="${el.fontSize || 32}"></div>
-        <div class="prop-row"><label>Цвет</label><input type="color" id="propColor" value="${el.color || '#1a1f36'}"></div>
-      ` : ''}
-      <div class="prop-actions">
-        <button class="tool-btn" onclick="applyProps()">Применить</button>
-      </div>`;
-  }
-
-  function applyProps() {
-    if (selectedEl === null) return;
-    const el = slides[currentSlide].elements[selectedEl];
-    el.x = +document.getElementById('propX').value;
-    el.y = +document.getElementById('propY').value;
-    el.w = +document.getElementById('propW').value;
-    el.h = +document.getElementById('propH').value;
-    if (el.type === 'text') {
-      el.text = document.getElementById('propText').value;
-      el.fontSize = +document.getElementById('propFontSize').value;
-      el.color = document.getElementById('propColor').value;
-    }
-    markDirty();
-    renderCanvas();
-  }
-
-  /* ============ ФОН ============ */
-  function openBgModal() {
-    document.getElementById('bgModal').classList.add('open');
-    const content = document.getElementById('bgModalContent');
-    const bg = slides[currentSlide].background || { type: 'gradient', value: 'linear-gradient(135deg,#667eea,#764ba2)' };
-    content.innerHTML = `
-      <div class="prop-row"><label>Тип фона</label>
-        <select id="bgType">
-          <option value="color" ${bg.type === 'color' ? 'selected' : ''}>Цвет</option>
-          <option value="gradient" ${bg.type === 'gradient' ? 'selected' : ''}>Градиент</option>
-          <option value="image" ${bg.type === 'image' ? 'selected' : ''}>Картинка</option>
-        </select>
-      </div>
-      <div class="prop-row"><label>Значение</label>
-        <input type="text" id="bgValue" value="${bg.value || ''}">
-      </div>`;
-  }
-  function closeBgModal() { document.getElementById('bgModal').classList.remove('open'); }
-  function applyBg() {
-    const type = document.getElementById('bgType').value;
-    const value = document.getElementById('bgValue').value;
-    slides[currentSlide].background = { type, value };
-    markDirty();
-    renderCanvas();
-    closeBgModal();
-  }
-
-  /* ============ ШАРИНГ ============ */
-  function openShareModal() {
-    document.getElementById('shareModal').classList.add('open');
-    const link = location.href.split('?')[0] + '?id=' + encodeURIComponent(file.id);
-    document.getElementById('shareLink').value = link;
-    document.getElementById('shareOpen').href = link;
-  }
-  function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
-  function copyShareLink() {
-    const input = document.getElementById('shareLink');
-    input.select();
-    document.execCommand('copy');
-    toast('Ссылка скопирована');
-  }
-  function downloadShareHtml() {
-    toast('Функция в разработке');
-  }
-  function downloadShareJson() {
-    const data = JSON.stringify(file, null, 2);
-    const blob = new Blob([data], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = (file.title || 'presentation') + '.json';
-    a.click();
-  }
-
-  /* ============ ПРЕЗЕНТАЦИЯ ============ */
-  function startPresentation() {
-    toast('Режим просмотра в разработке');
-  }
-
-  async function saveCopy() {
-    if (!file) return;
-    const copy = JSON.parse(JSON.stringify(file));
-    copy.id = 'pres_' + Date.now();
-    copy.title = (copy.title || 'Презентация') + ' (копия)';
-    copy.date = Date.now();
-    if (typeof DB !== 'undefined') {
-      await DB.put(copy);
-      toast('Копия сохранена');
-    }
+  /* ============================================================
+     УТИЛИТЫ
+     ============================================================ */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[ch]));
   }
 
   function toast(msg) {
@@ -485,8 +481,1553 @@
     t._timer = setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  /* ============ СТАРТ ============ */
-  init();
+  function uid(prefix) {
+    return (prefix || 'id') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function safeFileName(name) {
+    return String(name || 'presentation').replace(/[\\/:*?"<>|]/g, '_').trim() || 'presentation';
+  }
+
+  function base64UrlEncode(bytes) {
+    let binary = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlDecode(str) {
+    let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const binary = atob(b64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  async function compressString(str) {
+    const bytes = new TextEncoder().encode(str);
+    if (typeof CompressionStream !== 'undefined') {
+      try {
+        const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+        const buf = await new Response(stream).arrayBuffer();
+        return 'gz.' + base64UrlEncode(new Uint8Array(buf));
+      } catch (e) {}
+    }
+    return 'b64.' + base64UrlEncode(bytes);
+  }
+
+  async function decompressString(compressed) {
+    if (!compressed) throw new Error('Пустые данные');
+    if (compressed.startsWith('b64.')) {
+      const bytes = base64UrlDecode(compressed.slice(4));
+      return new TextDecoder().decode(bytes);
+    }
+    if (compressed.startsWith('gz.')) {
+      const bytes = base64UrlDecode(compressed.slice(3));
+      if (typeof DecompressionStream === 'undefined') {
+        throw new Error('Браузер не поддерживает распаковку gzip');
+      }
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const buf = await new Response(stream).arrayBuffer();
+      return new TextDecoder().decode(buf);
+    }
+    // fallback: пробуем как чистый base64url
+    const bytes = base64UrlDecode(compressed);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function recompressDataUrl(dataUrl, maxWidth, quality) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = h * maxWidth / w;
+          w = maxWidth;
+        }
+        const c = document.createElement('canvas');
+        c.width = Math.round(w);
+        c.height = Math.round(h);
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  }
+
+  function bgToCss(bg) {
+    if (!bg) return '#fff';
+    if (bg.type === 'color') return bg.value || '#fff';
+    if (bg.type === 'gradient') return bg.value || DEFAULT_BG.value;
+    if (bg.type === 'image') return `url("${bg.value}") center/cover no-repeat`;
+    return '#fff';
+  }
+
+  /* ============================================================
+     ПОЛЬЗОВАТЕЛЬ
+     ============================================================ */
+  function getSession() {
+    try {
+      return JSON.parse(localStorage.getItem('wp_session') || 'null');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function renderUserMini() {
+    const s = getSession();
+    const el = document.getElementById('userMini');
+    if (!el) return;
+    el.textContent = s && s.username ? s.username : 'Гость';
+  }
+
+  /* ============================================================
+     СОХРАНЕНИЕ / АВТОСОХРАНЕНИЕ
+     ============================================================ */
+  function setSaveStatus(saved) {
+    const dot = document.getElementById('saveDot');
+    const text = document.getElementById('saveText');
+    if (saved) {
+      dot.style.background = '#10b981';
+      text.textContent = 'Сохранено';
+    } else {
+      dot.style.background = '#f59e0b';
+      text.textContent = 'Не сохранено';
+    }
+  }
+
+  function markDirty() {
+    if (readOnly) return;
+    dirty = true;
+    setSaveStatus(false);
+    scheduleSave();
+  }
+
+  function scheduleSave() {
+    if (readOnly) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      save().catch(err => console.warn('Автосохранение:', err));
+    }, 600);
+  }
+
+  async function save() {
+    if (readOnly || !file) return;
+    if (typeof DB === 'undefined') return;
+    file.slides = slides;
+    file.date = Date.now();
+    try {
+      await DB.put(file);
+      dirty = false;
+      setSaveStatus(true);
+    } catch (e) {
+      console.warn('save error:', e);
+      setSaveStatus(false);
+    }
+  }
+
+  /* ============================================================
+     ИНИЦИАЛИЗАЦИЯ
+     ============================================================ */
+  async function init() {
+    renderUserMini();
+    bindGlobalEvents();
+
+    const hash = location.hash || '';
+    if (hash.startsWith('#p=')) {
+      await loadFromHash(hash.slice(3));
+      return;
+    }
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const view = params.get('view') === '1';
+
+    if (id && typeof DB !== 'undefined') {
+      try {
+        await DB.migrateFromLocalStorage();
+        const loaded = await DB.get(id);
+        if (loaded) file = loaded;
+      } catch (e) {
+        console.warn('DB.get error:', e);
+      }
+    }
+
+    if (!file) {
+      const s = getSession();
+      file = {
+        id: uid('pres'),
+        type: 'slides',
+        title: 'Новая презентация',
+        date: Date.now(),
+        color: 0,
+        owner: s ? s.username : undefined,
+        slides: [
+          {
+            background: { type: 'gradient', value: DEFAULT_BG.value },
+            elements: []
+          }
+        ]
+      };
+      // Если файл не из БД и нет id — не сохраняем сразу, сохраним при первом изменении
+    }
+
+    slides = Array.isArray(file.slides) && file.slides.length
+      ? clone(file.slides)
+      : [{ background: { type: 'gradient', value: DEFAULT_BG.value }, elements: [] }];
+
+    currentSlide = 0;
+    selectedEl = null;
+
+    const titleInput = document.getElementById('titleInput');
+    titleInput.value = file.title || 'Новая презентация';
+    titleInput.readOnly = readOnly;
+
+    renderAll();
+    setSaveStatus(true);
+
+    if (view) {
+      readOnly = true;
+      titleInput.readOnly = true;
+      startPresentation();
+    }
+  }
+
+  async function loadFromHash(compressed) {
+    try {
+      const json = await decompressString(compressed);
+      const payload = JSON.parse(json);
+
+      readOnly = true;
+      file = {
+        id: uid('shared'),
+        type: 'slides',
+        title: payload.title || 'Презентация',
+        date: Date.now(),
+        color: payload.color ?? 0,
+        owner: payload.author || '',
+        slides: Array.isArray(payload.slides) ? payload.slides : []
+      };
+      slides = clone(file.slides);
+      if (!slides.length) {
+        slides = [{ background: { type: 'gradient', value: DEFAULT_BG.value }, elements: [] }];
+      }
+
+      const titleInput = document.getElementById('titleInput');
+      titleInput.value = file.title;
+      titleInput.readOnly = true;
+
+      renderAll();
+      setSaveStatus(true);
+
+      document.getElementById('shareHint').textContent =
+        'Это ссылка просмотра. Редактирование отключено, но вы можете сохранить копию.';
+      toast('Открыта общая презентация');
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось открыть презентацию из ссылки');
+      readOnly = true;
+      file = {
+        id: uid('error'),
+        type: 'slides',
+        title: 'Ошибка ссылки',
+        date: Date.now(),
+        slides: [{ background: { type: 'gradient', value: DEFAULT_BG.value }, elements: [] }]
+      };
+      slides = clone(file.slides);
+      renderAll();
+    }
+  }
+
+  function renderAll() {
+    renderSlidePanel();
+    renderCanvas();
+    renderProps();
+  }
+
+  /* ============================================================
+     ПАНЕЛЬ СЛАЙДОВ
+     ============================================================ */
+  function renderSlidePanel() {
+    const panel = document.getElementById('slidePanel');
+    panel.innerHTML = '';
+
+    slides.forEach((s, i) => {
+      const div = document.createElement('div');
+      div.className = 'slide-thumb' + (i === currentSlide ? ' active' : '');
+
+      const inner = document.createElement('div');
+      inner.className = 'slide-thumb-inner';
+      inner.style.background = bgToCss(s.background);
+
+      // Миниатюра элементов
+      (s.elements || []).forEach(el => {
+        const m = document.createElement('div');
+        m.className = 'mini-el';
+        m.style.left = (el.x / SLIDE_W * 100) + '%';
+        m.style.top = (el.y / SLIDE_H * 100) + '%';
+        m.style.width = (el.w / SLIDE_W * 100) + '%';
+        m.style.height = (el.h / SLIDE_H * 100) + '%';
+        if (el.type === 'text') {
+          m.style.background = 'rgba(255,255,255,.35)';
+          m.style.borderRadius = '2px';
+        } else if (el.type === 'image') {
+          m.style.background = 'rgba(0,0,0,.15)';
+          m.style.backgroundImage = `url("${el.src}")`;
+          m.style.backgroundSize = 'cover';
+          m.style.backgroundPosition = 'center';
+          m.style.borderRadius = '2px';
+        }
+        inner.appendChild(m);
+      });
+
+      const num = document.createElement('span');
+      num.className = 'slide-num';
+      num.textContent = String(i + 1);
+      inner.appendChild(num);
+
+      const del = document.createElement('button');
+      del.className = 'slide-del';
+      del.textContent = '✕';
+      del.title = 'Удалить слайд';
+      del.onclick = (e) => {
+        e.stopPropagation();
+        deleteSlide(i);
+      };
+      inner.appendChild(del);
+
+      div.appendChild(inner);
+      div.onclick = () => {
+        if (currentSlide === i) return;
+        currentSlide = i;
+        selectedEl = null;
+        renderAll();
+      };
+
+      panel.appendChild(div);
+    });
+  }
+
+  function addSlide() {
+    if (readOnly) return;
+    slides.push({
+      background: { type: 'gradient', value: DEFAULT_BG.value },
+      elements: []
+    });
+    currentSlide = slides.length - 1;
+    selectedEl = null;
+    markDirty();
+    renderAll();
+    scrollCanvasIntoView();
+  }
+
+  function deleteSlide(i) {
+    if (readOnly) return;
+    if (slides.length <= 1) {
+      toast('Нельзя удалить единственный слайд');
+      return;
+    }
+    slides.splice(i, 1);
+    if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+    selectedEl = null;
+    markDirty();
+    renderAll();
+  }
+
+  /* ============================================================
+     КАНВАС
+     ============================================================ */
+  function renderCanvas() {
+    const canvas = document.getElementById('canvas');
+    const slide = slides[currentSlide];
+    if (!slide) return;
+
+    canvas.style.background = bgToCss(slide.background);
+    canvas.innerHTML = '';
+
+    (slide.elements || []).forEach((el, idx) => {
+      const div = buildElementNode(el, idx, true);
+      canvas.appendChild(div);
+    });
+
+    fitCanvas();
+  }
+
+  function buildElementNode(el, idx, interactive) {
+    const div = document.createElement('div');
+    div.className = 'el ' + el.type + (interactive && selectedEl === idx ? ' selected' : '');
+    div.dataset.index = String(idx);
+
+    div.style.left = el.x + 'px';
+    div.style.top = el.y + 'px';
+    div.style.width = el.w + 'px';
+    div.style.height = el.h + 'px';
+
+    if (el.type === 'text') {
+      div.style.display = 'flex';
+      div.style.alignItems = 'center';
+      div.style.padding = '6px 10px';
+      div.style.lineHeight = '1.25';
+      div.style.wordBreak = 'break-word';
+      div.style.whiteSpace = 'pre-wrap';
+      div.style.fontSize = (el.fontSize || 32) + 'px';
+      div.style.color = el.color || '#1a1f36';
+      div.style.fontWeight = el.bold ? '700' : '400';
+      div.style.fontStyle = el.italic ? 'italic' : 'normal';
+      div.style.justifyContent =
+        el.align === 'center' ? 'center' :
+        el.align === 'right' ? 'flex-end' : 'flex-start';
+
+      const inner = document.createElement('div');
+      inner.style.width = '100%';
+      inner.style.textAlign = el.align || 'left';
+      inner.style.whiteSpace = 'pre-wrap';
+      inner.textContent = el.text || 'Текст';
+      div.appendChild(inner);
+
+      if (interactive) {
+        div.ondblclick = (e) => {
+          e.stopPropagation();
+          editTextInline(div, el, idx);
+        };
+      }
+    } else if (el.type === 'image') {
+      const img = document.createElement('img');
+      img.src = el.src;
+      img.draggable = false;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      img.style.display = 'block';
+      div.appendChild(img);
+    }
+
+    if (interactive) {
+      div.onpointerdown = (e) => startDrag(e, idx);
+      div.onclick = (e) => {
+        e.stopPropagation();
+        if (selectedEl !== idx) {
+          selectedEl = idx;
+          renderCanvas();
+          renderProps();
+        }
+      };
+
+      if (selectedEl === idx && !readOnly) {
+        ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].forEach(dir => {
+          const h = document.createElement('div');
+          h.className = 'resize-handle ' + dir;
+          h.dataset.dir = dir;
+          h.onpointerdown = (e) => startResize(e, idx, dir);
+          div.appendChild(h);
+        });
+      }
+    }
+
+    return div;
+  }
+
+  function editTextInline(div, el, idx) {
+    if (readOnly) return;
+    const inner = div.firstElementChild;
+    if (!inner) return;
+
+    inner.contentEditable = 'true';
+    inner.focus();
+
+    const range = document.createRange();
+    range.selectNodeContents(inner);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    const finish = () => {
+      inner.contentEditable = 'false';
+      el.text = inner.textContent || '';
+      markDirty();
+      renderCanvas();
+      renderProps();
+      inner.onblur = null;
+      inner.onkeydown = null;
+    };
+
+    inner.onblur = finish;
+    inner.onkeydown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        inner.blur();
+      }
+    };
+  }
+
+  function fitCanvas() {
+    const wrap = document.getElementById('canvasWrap');
+    const area = document.getElementById('canvasArea');
+    if (!wrap || !area) return;
+
+    const availW = Math.max(240, area.clientWidth - 48);
+    const availH = Math.max(160, area.clientHeight - 48);
+
+    scale = Math.min(availW / SLIDE_W, availH / SLIDE_H, 1);
+    wrap.style.width = (SLIDE_W * scale) + 'px';
+    wrap.style.height = (SLIDE_H * scale) + 'px';
+
+    const canvas = document.getElementById('canvas');
+    canvas.style.transform = `scale(${scale})`;
+  }
+
+  function scrollCanvasIntoView() {
+    setTimeout(fitCanvas, 30);
+  }
+
+  /* ============================================================
+     DRAG / RESIZE
+     ============================================================ */
+  function startDrag(e, idx) {
+    if (readOnly) return;
+    if (e.target.classList && e.target.classList.contains('resize-handle')) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+    const el = slides[currentSlide].elements[idx];
+    if (!el) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    selectedEl = idx;
+    renderCanvas();
+    renderProps();
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const origX = el.x;
+    const origY = el.y;
+
+    const onMove = (ev) => {
+      const dx = (ev.clientX - startX) / scale;
+      const dy = (ev.clientY - startY) / scale;
+      el.x = Math.round(origX + dx);
+      el.y = Math.round(origY + dy);
+      updateCanvasElementPosition(idx, el);
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      markDirty();
+      renderProps();
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  }
+
+  function updateCanvasElementPosition(idx, el) {
+    const node = document.querySelector(`#canvas .el[data-index="${idx}"]`);
+    if (!node) return;
+    node.style.left = el.x + 'px';
+    node.style.top = el.y + 'px';
+  }
+
+  function startResize(e, idx, dir) {
+    if (readOnly) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    const el = slides[currentSlide].elements[idx];
+    if (!el) return;
+
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const orig = { x: el.x, y: el.y, w: el.w, h: el.h };
+
+    const onMove = (ev) => {
+      const dx = (ev.clientX - startX) / scale;
+      const dy = (ev.clientY - startY) / scale;
+
+      let x = orig.x;
+      let y = orig.y;
+      let w = orig.w;
+      let h = orig.h;
+
+      if (dir.includes('e')) w = orig.w + dx;
+      if (dir.includes('s')) h = orig.h + dy;
+      if (dir.includes('w')) {
+        x = orig.x + dx;
+        w = orig.w - dx;
+      }
+      if (dir.includes('n')) {
+        y = orig.y + dy;
+        h = orig.h - dy;
+      }
+
+      if (w < 24) {
+        if (dir.includes('w')) x = orig.x + orig.w - 24;
+        w = 24;
+      }
+      if (h < 24) {
+        if (dir.includes('n')) y = orig.y + orig.h - 24;
+        h = 24;
+      }
+
+      el.x = Math.round(x);
+      el.y = Math.round(y);
+      el.w = Math.round(w);
+      el.h = Math.round(h);
+
+      updateCanvasElementBox(idx, el);
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      markDirty();
+      renderCanvas();
+      renderProps();
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  }
+
+  function updateCanvasElementBox(idx, el) {
+    const node = document.querySelector(`#canvas .el[data-index="${idx}"]`);
+    if (!node) return;
+    node.style.left = el.x + 'px';
+    node.style.top = el.y + 'px';
+    node.style.width = el.w + 'px';
+    node.style.height = el.h + 'px';
+  }
+
+  /* ============================================================
+     ДОБАВЛЕНИЕ ЭЛЕМЕНТОВ
+     ============================================================ */
+  function addElement(type) {
+    if (readOnly) return;
+    if (!slides[currentSlide]) return;
+
+    let el;
+    if (type === 'text') {
+      el = {
+        type: 'text',
+        x: 140,
+        y: 260,
+        w: 900,
+        h: 120,
+        text: 'Новый текст',
+        fontSize: 40,
+        color: '#ffffff',
+        bold: true,
+        italic: false,
+        align: 'center'
+      };
+    } else if (type === 'image') {
+      el = {
+        type: 'image',
+        x: 340,
+        y: 160,
+        w: 600,
+        h: 380,
+        src: ''
+      };
+    } else {
+      return;
+    }
+
+    slides[currentSlide].elements.push(el);
+    selectedEl = slides[currentSlide].elements.length - 1;
+    markDirty();
+    renderAll();
+
+    if (type === 'image') {
+      triggerImageUpload();
+    }
+  }
+
+  function deleteSelected() {
+    if (readOnly) return;
+    if (selectedEl === null) {
+      toast('Выберите элемент');
+      return;
+    }
+    slides[currentSlide].elements.splice(selectedEl, 1);
+    selectedEl = null;
+    markDirty();
+    renderAll();
+  }
+
+  /* ============================================================
+     ЗАГРУЗКА КАРТИНОК
+     ============================================================ */
+  function triggerImageUpload() {
+    if (readOnly) return;
+    const input = document.getElementById('imageInput');
+    input.value = '';
+    input.onchange = onImageFileSelected;
+    input.click();
+  }
+
+  async function onImageFileSelected(e) {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+
+    try {
+      const dataUrl = await readFileAsDataUrl(f);
+      const compressed = await recompressDataUrl(dataUrl, 1400, 0.82);
+
+      if (selectedEl !== null && slides[currentSlide].elements[selectedEl] &&
+          slides[currentSlide].elements[selectedEl].type === 'image') {
+        slides[currentSlide].elements[selectedEl].src = compressed;
+      } else {
+        const el = {
+          type: 'image',
+          x: 340,
+          y: 160,
+          w: 600,
+          h: 380,
+          src: compressed
+        };
+        slides[currentSlide].elements.push(el);
+        selectedEl = slides[currentSlide].elements.length - 1;
+      }
+
+      markDirty();
+      renderAll();
+    } catch (err) {
+      console.error(err);
+      toast('Не удалось загрузить картинку');
+    }
+  }
+
+  function readFileAsDataUrl(f) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(f);
+    });
+  }
+
+  /* ============================================================
+     ПАНЕЛЬ СВОЙСТВ
+     ============================================================ */
+  function renderProps() {
+    const panel = document.getElementById('propsPanel');
+    const slide = slides[currentSlide];
+
+    if (selectedEl === null || !slide.elements[selectedEl]) {
+      panel.innerHTML = `
+        <h4>Слайд</h4>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.45">
+          ${readOnly ? 'Режим просмотра. Редактирование недоступно.' : 'Выберите элемент на слайде, чтобы настроить его.'}
+        </p>
+        <h4>Всего слайдов</h4>
+        <p style="font-size:13px;font-weight:600">${slides.length}</p>
+        <div class="prop-actions">
+          <button class="tool-btn" onclick="openBgModal()">🎨 Настроить фон</button>
+        </div>
+      `;
+      return;
+    }
+
+    const el = slide.elements[selectedEl];
+    const isText = el.type === 'text';
+    const isImage = el.type === 'image';
+
+    panel.innerHTML = `
+      <h4>Положение</h4>
+      <div class="prop-grid-2">
+        <div class="prop-row"><label>X</label><input type="number" id="propX" value="${Math.round(el.x)}"></div>
+        <div class="prop-row"><label>Y</label><input type="number" id="propY" value="${Math.round(el.y)}"></div>
+      </div>
+      <div class="prop-grid-2">
+        <div class="prop-row"><label>Ширина</label><input type="number" id="propW" value="${Math.round(el.w)}"></div>
+        <div class="prop-row"><label>Высота</label><input type="number" id="propH" value="${Math.round(el.h)}"></div>
+      </div>
+
+      ${isText ? `
+        <h4>Текст</h4>
+        <div class="prop-row">
+          <label>Содержимое</label>
+          <textarea id="propText">${escapeHtml(el.text || '')}</textarea>
+        </div>
+        <div class="prop-grid-2">
+          <div class="prop-row"><label>Размер</label><input type="number" id="propFontSize" min="8" max="300" value="${el.fontSize || 32}"></div>
+          <div class="prop-row"><label>Цвет</label><input type="color" id="propColor" value="${el.color || '#1a1f36'}"></div>
+        </div>
+        <div class="prop-row">
+          <label>Начертание</label>
+          <div class="prop-toggle">
+            <button id="btnBold" class="${el.bold ? 'active' : ''}" onclick="toggleTextStyle('bold')">B</button>
+            <button id="btnItalic" class="${el.italic ? 'active' : ''}" style="font-style:italic" onclick="toggleTextStyle('italic')">I</button>
+          </div>
+        </div>
+        <div class="prop-row">
+          <label>Выравнивание</label>
+          <div class="prop-toggle">
+            <button data-align="left" class="${(el.align || 'left') === 'left' ? 'active' : ''}" onclick="setTextAlign('left')">⯇</button>
+            <button data-align="center" class="${el.align === 'center' ? 'active' : ''}" onclick="setTextAlign('center')">≡</button>
+            <button data-align="right" class="${el.align === 'right' ? 'active' : ''}" onclick="setTextAlign('right')">⯈</button>
+          </div>
+        </div>
+      ` : ''}
+
+      ${isImage ? `
+        <h4>Картинка</h4>
+        <div class="prop-actions">
+          <button class="tool-btn" onclick="triggerImageUpload()">🖼 Заменить</button>
+        </div>
+      ` : ''}
+
+      <h4>Порядок слоёв</h4>
+      <div class="prop-actions">
+        <button class="tool-btn" onclick="moveLayer(-1)">↑ Выше</button>
+        <button class="tool-btn" onclick="moveLayer(1)">↓ Ниже</button>
+      </div>
+
+      <h4>Действия</h4>
+      <div class="prop-actions">
+        <button class="tool-btn primary" onclick="applyProps()">Применить</button>
+        <button class="tool-btn danger" onclick="deleteSelected()">🗑 Удалить</button>
+      </div>
+    `;
+
+    if (isText) {
+      const textEl = document.getElementById('propText');
+      if (textEl) {
+        textEl.oninput = () => {
+          el.text = textEl.value;
+          markDirty();
+          renderCanvas();
+        };
+      }
+    }
+
+    const inputs = ['propX', 'propY', 'propW', 'propH', 'propFontSize', 'propColor'];
+    inputs.forEach(id => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      input.onchange = () => applyProps();
+    });
+  }
+
+  function applyProps() {
+    if (readOnly || selectedEl === null) return;
+    const el = slides[currentSlide].elements[selectedEl];
+    if (!el) return;
+
+    const x = document.getElementById('propX');
+    const y = document.getElementById('propY');
+    const w = document.getElementById('propW');
+    const h = document.getElementById('propH');
+
+    if (x) el.x = Number(x.value) || 0;
+    if (y) el.y = Number(y.value) || 0;
+    if (w) el.w = Math.max(24, Number(w.value) || 24);
+    if (h) el.h = Math.max(24, Number(h.value) || 24);
+
+    if (el.type === 'text') {
+      const text = document.getElementById('propText');
+      const size = document.getElementById('propFontSize');
+      const color = document.getElementById('propColor');
+      if (text) el.text = text.value;
+      if (size) el.fontSize = Math.max(8, Number(size.value) || 32);
+      if (color) el.color = color.value;
+    }
+
+    markDirty();
+    renderCanvas();
+    renderProps();
+  }
+
+  function toggleTextStyle(prop) {
+    if (readOnly || selectedEl === null) return;
+    const el = slides[currentSlide].elements[selectedEl];
+    if (!el || el.type !== 'text') return;
+    el[prop] = !el[prop];
+    markDirty();
+    renderCanvas();
+    renderProps();
+  }
+
+  function setTextAlign(align) {
+    if (readOnly || selectedEl === null) return;
+    const el = slides[currentSlide].elements[selectedEl];
+    if (!el || el.type !== 'text') return;
+    el.align = align;
+    markDirty();
+    renderCanvas();
+    renderProps();
+  }
+
+  function moveLayer(dir) {
+    if (readOnly || selectedEl === null) return;
+    const arr = slides[currentSlide].elements;
+    const target = selectedEl + dir;
+    if (target < 0 || target >= arr.length) return;
+    const tmp = arr[selectedEl];
+    arr[selectedEl] = arr[target];
+    arr[target] = tmp;
+    selectedEl = target;
+    markDirty();
+    renderCanvas();
+    renderProps();
+  }
+
+  /* ============================================================
+     ФОН СЛАЙДА
+     ============================================================ */
+  let pendingBgImage = null;
+
+  function openBgModal() {
+    if (readOnly) {
+      toast('Режим просмотра');
+      return;
+    }
+    const bg = slides[currentSlide].background || DEFAULT_BG;
+    pendingBgImage = bg.type === 'image' ? bg.value : null;
+
+    document.getElementById('bgType').value = bg.type || 'gradient';
+    document.getElementById('bgGradient').value =
+      bg.type === 'gradient' ? bg.value : DEFAULT_BG.value;
+    document.getElementById('bgColor').value =
+      bg.type === 'color' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(bg.value || '')
+        ? bg.value : '#667eea';
+
+    updateBgPreview();
+    onBgTypeChange();
+    document.getElementById('bgModal').classList.add('open');
+  }
+
+  function closeBgModal() {
+    document.getElementById('bgModal').classList.remove('open');
+    pendingBgImage = null;
+  }
+
+  function onBgTypeChange() {
+    const type = document.getElementById('bgType').value;
+    document.getElementById('bgColorRow').style.display = type === 'color' ? '' : 'none';
+    document.getElementById('bgGradientRow').style.display = type === 'gradient' ? '' : 'none';
+    document.getElementById('bgImageRow').style.display = type === 'image' ? '' : 'none';
+    updateBgPreview();
+  }
+
+  function onBgColorInput() {
+    const color = document.getElementById('bgColor').value;
+    document.getElementById('bgGradient').value =
+      `linear-gradient(135deg, ${color}, #1a1f36)`;
+    updateBgPreview();
+  }
+
+  async function onBgImageFile(e) {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    try {
+      const dataUrl = await readFileAsDataUrl(f);
+      pendingBgImage = await recompressDataUrl(dataUrl, 1400, 0.8);
+      updateBgPreview();
+    } catch (err) {
+      console.error(err);
+      toast('Не удалось загрузить фон');
+    }
+  }
+
+  function updateBgPreview() {
+    const type = document.getElementById('bgType').value;
+    const preview = document.getElementById('bgImagePreview');
+    if (!preview) return;
+
+    if (type !== 'image' || !pendingBgImage) {
+      preview.innerHTML = '';
+      return;
+    }
+    preview.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = pendingBgImage;
+    img.style.width = '100%';
+    img.style.maxHeight = '150px';
+    img.style.objectFit = 'cover';
+    img.style.borderRadius = '10px';
+    img.style.border = '1px solid var(--border)';
+    preview.appendChild(img);
+  }
+
+  function applyBg() {
+    if (readOnly) return;
+    const type = document.getElementById('bgType').value;
+    let value = '';
+
+    if (type === 'color') {
+      value = document.getElementById('bgColor').value || '#ffffff';
+    } else if (type === 'gradient') {
+      value = document.getElementById('bgGradient').value.trim() || DEFAULT_BG.value;
+    } else if (type === 'image') {
+      if (!pendingBgImage) {
+        toast('Загрузите картинку для фона');
+        return;
+      }
+      value = pendingBgImage;
+    }
+
+    slides[currentSlide].background = { type, value };
+    markDirty();
+    closeBgModal();
+    renderAll();
+  }
+
+  /* ============================================================
+     ПОДЕЛИТЬСЯ
+     ============================================================ */
+  async function prepareSlidesForShare(srcSlides) {
+    const result = clone(srcSlides || []);
+    for (const s of result) {
+      if (s.background && s.background.type === 'image' &&
+          s.background.value && s.background.value.startsWith('data:image/') &&
+          !s.background.value.startsWith('data:image/svg+xml')) {
+        try {
+          s.background.value = await recompressDataUrl(s.background.value, 900, 0.72);
+        } catch (e) {}
+      }
+      if (Array.isArray(s.elements)) {
+        for (const el of s.elements) {
+          if (el.type === 'image' && el.src &&
+              el.src.startsWith('data:image/') &&
+              !el.src.startsWith('data:image/svg+xml')) {
+            try {
+              el.src = await recompressDataUrl(el.src, 800, 0.72);
+            } catch (e) {}
+          }
+        }
+      }
+    }
+    return result;
+  }
+
+  async function openShareModal() {
+    if (!file) return;
+    toast('Готовим ссылку…');
+
+    try {
+      const preparedSlides = await prepareSlidesForShare(slides);
+      currentSharePayload = {
+        title: file.title || 'Презентация',
+        color: file.color ?? 0,
+        slides: preparedSlides,
+        sharedAt: Date.now(),
+        author: file.owner || ''
+      };
+
+      const compressed = await compressString(JSON.stringify(currentSharePayload));
+      const url = new URL('editor.html', location.href);
+      url.hash = 'p=' + compressed;
+      const link = url.href;
+
+      document.getElementById('shareLink').value = link;
+      document.getElementById('shareOpen').href = link;
+      document.getElementById('shareModal').classList.add('open');
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось подготовить ссылку');
+    }
+  }
+
+  function closeShareModal() {
+    document.getElementById('shareModal').classList.remove('open');
+  }
+
+  function copyShareLink() {
+    const input = document.getElementById('shareLink');
+    if (!input || !input.value) return;
+    input.select();
+    input.setSelectionRange(0, input.value.length);
+
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch (e) {}
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(input.value)
+        .then(() => toast('Ссылка скопирована'))
+        .catch(() => toast(copied ? 'Ссылка скопирована' : 'Не удалось скопировать'));
+    } else {
+      toast(copied ? 'Ссылка скопирована' : 'Не удалось скопировать');
+    }
+  }
+
+  function downloadShareHtml() {
+    exportStandaloneHtml();
+  }
+
+  function downloadShareJson() {
+    const payload = currentSharePayload || {
+      title: file.title || 'Презентация',
+      color: file.color ?? 0,
+      slides,
+      exportedAt: Date.now(),
+      author: file.owner || ''
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = safeFileName(payload.title) + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('JSON сохранён');
+  }
+
+  /* ============================================================
+     ГЕНЕРАЦИЯ АВТОНОМНОГО HTML
+     ============================================================ */
+  function buildStandaloneHtml(payload) {
+    const json = JSON.stringify(payload).replace(/</g, '\\u003c');
+    const safeTitle = escapeHtml(payload.title || 'Презентация');
+
+    return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${safeTitle} — WordPoint</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#05070d;color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+  .top{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+  .title{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw}
+  .top-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .tbtn{padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tbtn:hover{background:rgba(255,255,255,.18)}
+  .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:0}
+  .slide{width:1280px;height:720px;position:relative;flex-shrink:0;transform-origin:center center;overflow:hidden;background:#fff;box-shadow:0 20px 80px rgba(0,0,0,.65);border-radius:4px}
+  .el{position:absolute;border-radius:4px}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);color:#fff;cursor:pointer;font-size:26px;display:grid;place-items:center;z-index:10}
+  .nav:hover{background:rgba(255,255,255,.18)}
+  .nav:disabled{opacity:.25;cursor:default}
+  .nav.prev{left:16px}.nav.next{right:16px}
+  .bottom{position:absolute;left:0;right:0;bottom:0;z-index:10;padding:14px 20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+  .counter{padding:5px 12px;border-radius:20px;background:rgba(0,0,0,.45);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+  .progress{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#ff7a45,#e44d26);transition:width .25s ease;z-index:11}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="title" id="title"></div>
+    <div class="top-btns">
+      <button class="tbtn" id="fsBtn">⛶ На весь экран</button>
+      <button class="tbtn" id="copyJson">📋 Скопировать JSON</button>
+      <button class="tbtn" id="downloadJson">⬇ Скачать .json</button>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <button class="nav prev" id="prev">‹</button>
+    <div class="slide" id="slide"></div>
+    <button class="nav next" id="next">›</button>
+  </div>
+  <div class="bottom"><span class="counter" id="counter">1 / 1</span></div>
+  <div class="progress" id="progress"></div>
+
+<script id="wp-data" type="application/json">${json}<\/script>
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('wp-data').textContent);
+  var slides = data.slides || [];
+  var idx = 0;
+  var stage = document.getElementById('stage');
+  var slideEl = document.getElementById('slide');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  document.getElementById('title').textContent = data.title || 'Презентация';
+  document.title = (data.title || 'Презентация') + ' — WordPoint';
+
+  function bgCSS(bg){
+    if(!bg) return '#fff';
+    if(bg.type === 'color') return bg.value;
+    if(bg.type === 'gradient') return bg.value;
+    if(bg.type === 'image') return 'url("' + bg.value + '") center/cover no-repeat';
+    return '#fff';
+  }
+
+  function renderEl(el){
+    var div = document.createElement('div');
+    div.className = 'el';
+    div.style.left = el.x + 'px';
+    div.style.top = el.y + 'px';
+    div.style.width = el.w + 'px';
+    div.style.height = el.h + 'px';
+
+    if(el.type === 'text'){
+      div.style.display = 'flex';
+      div.style.alignItems = 'center';
+      div.style.padding = '6px 10px';
+      div.style.lineHeight = '1.25';
+      div.style.wordBreak = 'break-word';
+      div.style.whiteSpace = 'pre-wrap';
+      div.style.fontSize = (el.fontSize || 32) + 'px';
+      div.style.color = el.color || '#1a1f36';
+      div.style.fontWeight = el.bold ? '700' : '400';
+      div.style.fontStyle = el.italic ? 'italic' : 'normal';
+      div.style.justifyContent = el.align === 'center' ? 'center' : el.align === 'right' ? 'flex-end' : 'flex-start';
+      var inner = document.createElement('div');
+      inner.style.width = '100%';
+      inner.style.textAlign = el.align || 'left';
+      inner.style.whiteSpace = 'pre-wrap';
+      inner.textContent = el.text || 'Текст';
+      div.appendChild(inner);
+    } else if(el.type === 'image'){
+      var img = document.createElement('img');
+      img.src = el.src;
+      img.draggable = false;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'cover';
+      img.style.display = 'block';
+      div.appendChild(img);
+    }
+    return div;
+  }
+
+  function render(){
+    if(!slides.length) return;
+    var s = slides[idx];
+    slideEl.style.background = bgCSS(s.background);
+    slideEl.innerHTML = '';
+    (s.elements || []).forEach(function(el){ slideEl.appendChild(renderEl(el)); });
+    counter.textContent = (idx + 1) + ' / ' + slides.length;
+    progress.style.width = ((idx + 1) / slides.length * 100) + '%';
+    document.getElementById('prev').disabled = idx <= 0;
+    document.getElementById('next').disabled = idx >= slides.length - 1;
+    fit();
+  }
+
+  function fit(){
+    var r = stage.getBoundingClientRect();
+    var availW = Math.max(200, r.width - 140);
+    var availH = Math.max(120, r.height - 80);
+    var sc = Math.min(availW / 1280, availH / 720);
+    slideEl.style.transform = 'scale(' + sc + ')';
+  }
+  window.addEventListener('resize', fit);
+
+  document.getElementById('prev').onclick = function(){ if(idx > 0){ idx--; render(); } };
+  document.getElementById('next').onclick = function(){ if(idx < slides.length - 1){ idx++; render(); } };
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter'){
+      e.preventDefault();
+      if(idx < slides.length - 1){ idx++; render(); }
+    } else if(e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace'){
+      e.preventDefault();
+      if(idx > 0){ idx--; render(); }
+    } else if(e.key === 'Home'){ idx = 0; render(); }
+    else if(e.key === 'End'){ idx = slides.length - 1; render(); }
+  });
+
+  var touchX = null;
+  stage.addEventListener('touchstart', function(e){
+    if(e.touches.length === 1) touchX = e.touches[0].clientX;
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if(Math.abs(dx) > 50){
+      if(dx < 0 && idx < slides.length - 1){ idx++; render(); }
+      else if(dx > 0 && idx > 0){ idx--; render(); }
+    }
+  }, {passive:true});
+
+  stage.addEventListener('click', function(e){
+    if(e.target && e.target.closest && e.target.closest('.nav')) return;
+    if(idx < slides.length - 1){ idx++; render(); }
+  });
+
+  document.getElementById('fsBtn').onclick = function(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(function(){});
+  };
+
+  document.getElementById('copyJson').onclick = function(){
+    var txt = JSON.stringify(data, null, 2);
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).catch(function(){});
+    }
+  };
+
+  document.getElementById('downloadJson').onclick = function(){
+    var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (data.title || 'presentation') + '.json';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  };
+
+  render();
+})();
+<\/script>
+</body>
+</html>`;
+  }
+
+  function exportStandaloneHtml() {
+    if (!file || !slides.length) {
+      toast('Нет данных для экспорта');
+      return;
+    }
+
+    const payload = {
+      title: file.title || 'Презентация',
+      color: file.color ?? 0,
+      slides: slides,
+      exportedAt: Date.now(),
+      author: file.owner || ''
+    };
+
+    try {
+      const html = buildStandaloneHtml(payload);
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = safeFileName(payload.title) + '.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('HTML-файл сохранён');
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось сгенерировать HTML');
+    }
+  }
+
+  /* ============================================================
+     СОХРАНИТЬ КОПИЮ
+     ============================================================ */
+  async function saveCopy() {
+    if (!file) return;
+
+    const copy = clone(file);
+    copy.id = uid('pres');
+    copy.title = (file.title || 'Презентация') + ' (копия)';
+    copy.date = Date.now();
+    copy.slides = clone(slides);
+
+    try {
+      if (typeof DB !== 'undefined') {
+        await DB.put(copy);
+      }
+      toast('Копия сохранена');
+    } catch (e) {
+      console.error(e);
+      toast('Не удалось сохранить копию');
+    }
+  }
+
+  /* ============================================================
+     РЕЖИМ ПОКАЗА
+     ============================================================ */
+  function startPresentation() {
+    if (!slides.length) return;
+    presIndex = currentSlide;
+    document.getElementById('presTitle').textContent = file.title || 'Презентация';
+    document.getElementById('presOverlay').classList.add('open');
+    renderPresentation();
+    bindPresKeys();
+  }
+
+  function stopPresentation() {
+    document.getElementById('presOverlay').classList.remove('open');
+    unbindPresKeys();
+  }
+
+  function renderPresentation() {
+    const slide = slides[presIndex];
+    if (!slide) return;
+
+    const slideEl = document.getElementById('presSlide');
+    slideEl.style.background = bgToCss(slide.background);
+    slideEl.innerHTML = '';
+
+    (slide.elements || []).forEach(el => {
+      const div = buildElementNode(el, -1, false);
+      slideEl.appendChild(div);
+    });
+
+    document.getElementById('presCounter').textContent =
+      (presIndex + 1) + ' / ' + slides.length;
+    document.getElementById('presProgress').style.width =
+      ((presIndex + 1) / slides.length * 100) + '%';
+    document.getElementById('presPrev').disabled = presIndex <= 0;
+    document.getElementById('presNext').disabled = presIndex >= slides.length - 1;
+
+    fitPresentation();
+  }
+
+  function fitPresentation() {
+    const stage = document.getElementById('presStage');
+    const slideEl = document.getElementById('presSlide');
+    if (!stage || !slideEl) return;
+
+    const r = stage.getBoundingClientRect();
+    const availW = Math.max(200, r.width - 140);
+    const availH = Math.max(120, r.height - 80);
+    const sc = Math.min(availW / SLIDE_W, availH / SLIDE_H);
+    slideEl.style.transform = `scale(${sc})`;
+  }
+
+  function bindPresKeys() {
+    unbindPresKeys();
+    document.getElementById('presPrev').onclick = () => {
+      if (presIndex > 0) {
+        presIndex--;
+        renderPresentation();
+      }
+    };
+    document.getElementById('presNext').onclick = () => {
+      if (presIndex < slides.length - 1) {
+        presIndex++;
+        renderPresentation();
+      }
+    };
+
+    presKeyHandler = (e) => {
+      if (!document.getElementById('presOverlay').classList.contains('open')) return;
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') {
+        e.preventDefault();
+        if (presIndex < slides.length - 1) {
+          presIndex++;
+          renderPresentation();
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        if (presIndex > 0) {
+          presIndex--;
+          renderPresentation();
+        }
+      } else if (e.key === 'Escape') {
+        stopPresentation();
+      } else if (e.key === 'Home') {
+        presIndex = 0;
+        renderPresentation();
+      } else if (e.key === 'End') {
+        presIndex = slides.length - 1;
+        renderPresentation();
+      }
+    };
+    document.addEventListener('keydown', presKeyHandler);
+
+    const stage = document.getElementById('presStage');
+    let touchX = null;
+    stage.ontouchstart = (e) => {
+      if (e.touches.length === 1) touchX = e.touches[0].clientX;
+    };
+    stage.ontouchend = (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0 && presIndex < slides.length - 1) {
+          presIndex++;
+          renderPresentation();
+        } else if (dx > 0 && presIndex > 0) {
+          presIndex--;
+          renderPresentation();
+        }
+      }
+    };
+    stage.onclick = (e) => {
+      if (e.target && e.target.closest && e.target.closest('.pres-nav')) return;
+      if (presIndex < slides.length - 1) {
+        presIndex++;
+        renderPresentation();
+      }
+    };
+  }
+
+  function unbindPresKeys() {
+    if (presKeyHandler) {
+      document.removeEventListener('keydown', presKeyHandler);
+      presKeyHandler = null;
+    }
+  }
+
+  /* ============================================================
+     ГЛОБАЛЬНЫЕ СОБЫТИЯ
+     ============================================================ */
+  function bindGlobalEvents() {
+    const titleInput = document.getElementById('titleInput');
+    titleInput.addEventListener('input', () => {
+      if (readOnly || !file) return;
+      file.title = titleInput.value;
+      markDirty();
+    });
+
+    window.addEventListener('resize', () => {
+      fitCanvas();
+      if (document.getElementById('presOverlay').classList.contains('open')) {
+        fitPresentation();
+      }
+    });
+
+    document.getElementById('canvas').addEventListener('click', () => {
+      if (selectedEl !== null) {
+        selectedEl = null;
+        renderCanvas();
+        renderProps();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('presOverlay').classList.contains('open')) return;
+      if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.target && e.target.isContentEditable) return;
+
+      if ((e.key === 'Delete' || e.key === 'Backspace') && selectedEl !== null && !readOnly) {
+        e.preventDefault();
+        deleteSelected();
+      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight' ||
+                  e.key === 'ArrowUp' || e.key === 'ArrowDown') &&
+                 selectedEl !== null && !readOnly) {
+        e.preventDefault();
+        const el = slides[currentSlide].elements[selectedEl];
+        if (!el) return;
+        const step = e.shiftKey ? 10 : 1;
+        if (e.key === 'ArrowLeft') el.x -= step;
+        if (e.key === 'ArrowRight') el.x += step;
+        if (e.key === 'ArrowUp') el.y -= step;
+        if (e.key === 'ArrowDown') el.y += step;
+        updateCanvasElementPosition(selectedEl, el);
+        markDirty();
+        renderProps();
+      }
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (dirty && file && !readOnly && typeof DB !== 'undefined') {
+        try { DB.put(Object.assign({}, file, { slides, date: Date.now() })); } catch (e) {}
+      }
+    });
+  }
+
+  /* ============================================================
+     СТАРТ
+     ============================================================ */
+  init().catch(err => {
+    console.error(err);
+    toast('Ошибка запуска редактора');
+  });
 </script>
 </body>
 </html>
